@@ -72,5 +72,4 @@ player. Everything below "In the Beta" is built but still being tested. Plans ca
 - War and diplomacy: armies, war camps, alliances, peace and trade deals
 - Multiplayer
 
-## Left out on purpose
-- Concrete Mixer, Enchanter, Netherworker and the Mystical Site from MineColonies: Vintage Story has nothing to match them.
+
