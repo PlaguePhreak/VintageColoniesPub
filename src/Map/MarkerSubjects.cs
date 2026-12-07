@@ -29,10 +29,10 @@ public sealed record MarkerSubject(string Category, string Key, string Name, str
 /// <summary>
 /// Every ore, fruit, vegetable, grain, animal, trader and story location the game has, its own and other mods',
 /// each with a waypoint icon. The list is made from the loaded blocks, items, creatures and worldgen files, the
-/// same way on the server and on every player's game, so both sides name the icons alike. Things with a picture
-/// of their own (textures/icons/worldmap/vc-*.svg or textures/icons/vcart/*.svg, from tools/icons) use it; the
-/// rest get their kind's picture with a letter. The client adds the icons to the game's waypoint list
-/// (RegisterIcons), so players can use them for their own waypoints too.
+/// same way on the server and on every player's game, so both sides name the icons alike. Each gets a picture
+/// for its kind (textures/icons/vcart/*.svg, drawn by tools/icons/make_icons.py) with letters in the corner where
+/// several share one: the ore picture with "Cu" is copper. The client adds the icons, and the marker kinds'
+/// icons, to the game's waypoint list (RegisterIcons), so players can use them for their own waypoints too.
 /// </summary>
 public static class MarkerSubjects
 {
@@ -202,7 +202,8 @@ public static class MarkerSubjects
     {
         public string Category = "", Key = "", Name = "";
         public AssetLocation Art = null!;
-        public bool OwnArt;
+        /// <summary>Letters that always go with this thing (an ore's element), or null to pick them.</summary>
+        public string? Badge;
     }
 
     static Catalogue Build(ICoreAPI api)
@@ -243,25 +244,19 @@ public static class MarkerSubjects
             Add(Story, code, () => Lang.GetIfExists("createacolony:story-" + code) ?? Pretty(code));
         }
 
-        // Pictures: the worldmap icons are waypoint icons already; the vcart ones only pictures.
-        var worldmap = Names(api, "textures/icons/worldmap/");
-        var art = Names(api, "textures/icons/vcart/");
-        foreach (var f in found.Values) FindArt(f, worldmap, art);
+        foreach (var f in found.Values) FindArt(f);
 
         // Things that share a picture get letters to tell them apart, unless only one has it.
         var subjects = new List<MarkerSubject>();
         foreach (var group in found.Values.GroupBy(f => f.Category + "|" + f.Art))
         {
             var members = group.OrderBy(f => f.Key, StringComparer.Ordinal).ToList();
-            bool needLetters = members.Count > 1 || !members[0].OwnArt;
-            var badges = needLetters ? Badges(members) : null;
+            var free = members.Where(f => f.Badge == null).ToList();
+            var badges = free.Count > 1 ? Badges(free) : null;
             foreach (var f in members)
             {
-                bool isWaypointIcon = f.Art.Path.StartsWith("textures/icons/worldmap/") && f.Art.Domain == "createacolony";
-                string icon = !needLetters && isWaypointIcon
-                    ? f.Art.Path["textures/icons/worldmap/".Length..^".svg".Length]
-                    : "vc-" + f.Category + "-" + f.Key;
-                subjects.Add(new MarkerSubject(f.Category, f.Key, f.Name, icon, f.Art, badges?[f] ?? ""));
+                string badge = f.Badge ?? (badges != null && badges.TryGetValue(f, out var letters) ? letters : "");
+                subjects.Add(new MarkerSubject(f.Category, f.Key, f.Name, "vc-" + f.Category + "-" + f.Key, f.Art, badge));
             }
         }
 
@@ -274,53 +269,41 @@ public static class MarkerSubjects
         return catalogue;
     }
 
-    static HashSet<string> Names(ICoreAPI api, string folder) =>
-        new(api.Assets.GetMany(folder, "createacolony", false).Select(a => a.Name[..a.Name.IndexOf('.')]));
-
-    /// <summary>Picture names to try first, where the thing's own name does not find one.</summary>
-    static readonly Dictionary<string, string> ArtAliases = new()
+    static readonly HashSet<string> FishKeys = new() { "salmon", "trout", "bass", "perch", "pike", "cod", "carp", "eel", "catfish", "herring", "tuna" };
+    static readonly HashSet<string> DangerKeys = new()
     {
-        ["blueberry"] = "vc-blueberries", ["cranberry"] = "vc-cranberries", ["cherry"] = "vc-cherry",
-        ["blackcurrant"] = "currant", ["redcurrant"] = "currant", ["whitecurrant"] = "currant",
-        ["spelt"] = "vc-wheat", ["rye"] = "vc-wheat", ["amaranth"] = "grain", ["onion"] = "vc-onion",
-        ["boar"] = "vc-boar", ["pig"] = "vc-pig", ["hare"] = "hare", ["salmon"] = "vc-fish", ["fish"] = "vc-fish",
-        ["tobiascave"] = "cave", ["devastationarea"] = "devastation", ["village"] = "village",
+        "wolf", "bear", "hyena", "drifter", "locust", "shiver", "bowtorn", "eidolon", "erel", "bell", "lion", "tiger", "panther", "spider"
     };
 
     /// <summary>
-    /// Finds the thing's picture by its key alone, never by its name, which is in the player's language: the
-    /// server and every player must pick the same picture, since that decides the icon's name.
+    /// Picks the thing's picture by its kind and key alone, never by its name, which is in the player's language:
+    /// the server and every player must pick the same picture, since that decides the icon's letters.
     /// </summary>
-    static void FindArt(Found f, HashSet<string> worldmap, HashSet<string> art)
+    static void FindArt(Found f)
     {
-        AssetLocation? Try(string name)
+        string picture;
+        switch (f.Category)
         {
-            if (name.StartsWith("vc-")) return worldmap.Contains(name) ? Worldmap(name) : null;
-            foreach (string n in new[] { name, name + "s", name + "es", name.EndsWith("y") ? name[..^1] + "ies" : name })
-            {
-                if (worldmap.Contains("vc-" + n)) return Worldmap("vc-" + n);
-            }
-            return art.Contains(name) && !name.StartsWith("base-") ? new AssetLocation("createacolony", "textures/icons/vcart/" + name + ".svg") : null;
+            case Ore:
+                var look = ColonyManager.OreLook(f.Key);
+                picture = look?.Art ?? "ore";
+                if (look is { Badge.Length: > 0 }) f.Badge = look.Value.Badge;
+                break;
+            case Fruit:
+                picture = f.Key.Contains("berr") || f.Key.Contains("currant") ? "berries" : "fruit";
+                break;
+            case Vegetable: picture = "vegetable"; break;
+            case Grain: picture = "grain"; break;
+            case Animal:
+                picture = FishKeys.Contains(f.Key) || f.Key.Contains("fish") ? "fish" : DangerKeys.Contains(f.Key) ? "danger" : "animal";
+                break;
+            case Trader: picture = "trader"; break;
+            default: picture = "ruins"; break;
         }
-
-        var tries = new List<string>();
-        if (f.Category == Ore && ColonyManager.OreElementIcon(f.Key) is { } element) tries.Add(element);
-        if (ArtAliases.TryGetValue(f.Key, out var alias)) tries.Add(alias);
-        var parts = f.Key.Split('-', '_');
-        tries.Add(f.Key);
-        tries.AddRange(parts.Reverse());
-        foreach (string t in tries)
-        {
-            if (Try(t) is { } loc) { f.Art = loc; f.OwnArt = true; return; }
-        }
-        // A picture whose name is in the thing's ("redapple" has "apple").
-        string? inside = art.Where(a => !a.StartsWith("base-") && a.Length >= 4 && f.Key.Contains(a)).OrderByDescending(a => a.Length).FirstOrDefault();
-        if (inside != null) { f.Art = new AssetLocation("createacolony", "textures/icons/vcart/" + inside + ".svg"); f.OwnArt = true; return; }
-        f.Art = new AssetLocation("createacolony", "textures/icons/vcart/base-" + f.Category + ".svg");
-        f.OwnArt = false;
+        f.Art = Picture(picture);
     }
 
-    static AssetLocation Worldmap(string name) => new("createacolony", "textures/icons/worldmap/" + name + ".svg");
+    static AssetLocation Picture(string name) => new("createacolony", "textures/icons/vcart/" + name + ".svg");
 
     /// <summary>Letters for things that share a picture: the first letter of each name, more where two match.</summary>
     static Dictionary<Found, string> Badges(List<Found> members)
@@ -379,13 +362,16 @@ public static class MarkerSubjects
     // ---- The client: the icons in the game's waypoint list --------------------------------------
 
     /// <summary>
-    /// Adds every thing's icon to the game's waypoint icons, with its name as the Add waypoint window's name
-    /// suggestion. Icons the game has already (our worldmap ones) are left as they are.
+    /// Adds every thing's icon and every marker kind's icon to the game's waypoint icons, with its name as the Add
+    /// waypoint window's name suggestion. Icons the game has already are left as they are.
     /// </summary>
     public static void RegisterIcons(ICoreClientAPI capi, WaypointMapLayer layer)
     {
         var lang = Lang.AvailableLanguages.TryGetValue(Lang.CurrentLocale, out var current) ? current.GetAllEntries() : null;
-        foreach (var subject in All(capi))
+        // The marker kinds' own icons (vc-copper, vc-wolf...), which markers without a thing of their own use.
+        var kindIcons = ColonyManager.MarkerIconLooks.Select(i => new MarkerSubject("kind", i.Key,
+            Lang.GetIfExists("game:wpSuggestion-" + i.Key) ?? i.Key, i.Key, Picture(i.Value.Art), i.Value.Badge));
+        foreach (var subject in All(capi).Concat(kindIcons))
         {
             if (layer.WaypointIcons.ContainsKey(subject.Icon)) continue;
             var s = subject;
@@ -399,7 +385,7 @@ public static class MarkerSubjects
         SortIcons(capi, layer);
     }
 
-    // The icons of tools/icons/marker_icons.py by group, for the order of the waypoint list.
+    // The marker kinds' icons (ColonyManager.Markers) by group, for the order of the waypoint list.
     static readonly HashSet<string> FoodIcons = new()
     {
         "turnip", "cabbage", "carrot", "parsnip", "cherry", "onion", "pear", "pumpkin", "berries", "strawberry", "wheat",

@@ -4,7 +4,7 @@ A Vintage Story mod inspired by MineColonies. Found a colony, recruit settlers, 
 on its own: settlers build, farm, hunt, craft, haul and stand guard, and a Mayor plans the town.
 
 ## Status
-- **Beta, in testing.** The current build is 0.227.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
+- **Beta, in testing.** The current build is 0.228.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
 - Most features are built but are still being tested in long games, so expect bugs.
 - Single player comes first. Multiplayer is planned for later.
 
