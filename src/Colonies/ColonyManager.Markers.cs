@@ -39,7 +39,7 @@ public partial class ColonyManager
 
     static readonly Dictionary<string, MarkerKind> Kinds = new[]
     {
-        // Ore, by element.
+        // Ore, by the More Map Icons element icon.
         new MarkerKind("ore-cuprum", "ore", "vc-copper", "pick", White),
         new MarkerKind("ore-tin", "ore", "vc-tin", "pick", White),
         new MarkerKind("ore-plumbum", "ore", "vc-lead", "pick", White),
@@ -159,68 +159,15 @@ public partial class ColonyManager
         return "ore-any";
     }
 
-    /// <summary>The picture and corner letters for an ore ("nativecopper" is the ore picture with "Cu"), or null.</summary>
-    public static (string Art, string Badge)? OreLook(string ore)
+    /// <summary>The element icon for an ore ("nativecopper" is vc-copper), or null.</summary>
+    public static string? OreElementIcon(string ore)
     {
         foreach (var (orePart, kind) in OreParts)
         {
-            if (ore.Contains(orePart)) return IconLooks.TryGetValue(Kinds[kind].Icon, out var look) ? look : null;
+            if (ore.Contains(orePart)) return Kinds[kind].Icon;
         }
         return null;
     }
-
-    /// <summary>
-    /// What each marker icon is drawn from (0.228.0): a picture in textures/icons/vcart/ (made by
-    /// tools/icons/make_icons.py) and the letters put in its corner. Map.MarkerSubjects adds these icons to the
-    /// game's waypoint list when the game starts. The last few are names only older saves use, so markers put
-    /// down before 0.228.0 keep a picture.
-    /// </summary>
-    static readonly Dictionary<string, (string Art, string Badge)> IconLooks = new()
-    {
-        // Ore, by the element.
-        ["vc-copper"] = ("ore", "Cu"), ["vc-tin"] = ("ore", "Sn"), ["vc-lead"] = ("ore", "Pb"), ["vc-zinc"] = ("ore", "Zn"),
-        ["vc-bismuth"] = ("ore", "Bi"), ["vc-iron"] = ("ore", "Fe"), ["vc-meteoriciron"] = ("ore", "Fe*"),
-        ["vc-gold"] = ("ore", "Au"), ["vc-silver"] = ("ore", "Ag"), ["vc-chromium"] = ("ore", "Cr"), ["vc-titanium"] = ("ore", "Ti"),
-        ["vc-nickel"] = ("ore", "Ni"), ["vc-uranium"] = ("ore", "U"), ["vc-manganese"] = ("ore", "Mn"), ["vc-aluminum"] = ("ore", "Al"),
-        ["vc-sulfur"] = ("ore", "S"), ["vc-borax"] = ("ore", "B"), ["vc-fluorite"] = ("ore", "F"), ["vc-phosphorus"] = ("ore", "P"),
-        ["vc-potassium"] = ("ore", "K"), ["vc-ingots"] = ("ore", ""),
-        ["vc-blackcoal"] = ("coal", "B"), ["vc-browncoal"] = ("coal", "Br"),
-        ["vc-quartz"] = ("crystal", "Q"), ["vc-olivine"] = ("crystal", "O"), ["vc-saltpeter"] = ("crystal", "Sp"), ["vc-salt"] = ("crystal", "Sa"),
-        // Clay and soil.
-        ["vc-blueclay"] = ("clay", "B"), ["vc-redclay"] = ("clay", "R"), ["vc-fireclay"] = ("clay", "F"),
-        ["vc-peat"] = ("soil", "P"), ["vc-terrapreta"] = ("soil", "T"),
-        // Traders.
-        ["vc-agriculturetrader"] = ("trader", "Ag"), ["vc-artisantrader"] = ("trader", "Ar"), ["vc-buildingtrader"] = ("trader", "B"),
-        ["vc-clothingtrader"] = ("trader", "Cl"), ["vc-commoditiestrader"] = ("trader", "Co"), ["vc-furnituretrader"] = ("trader", "F"),
-        ["vc-luxuriestrader"] = ("trader", "L"), ["vc-survivalgoodstrader"] = ("trader", "S"), ["vc-treasuretrader"] = ("trader", "T"),
-        ["vc-trader"] = ("trader", ""),
-        // Animals and danger.
-        ["vc-chicken"] = ("animal", "C"), ["vc-boar"] = ("animal", "B"), ["vc-goat"] = ("animal", "G"), ["vc-horse"] = ("animal", "H"),
-        ["vc-deer"] = ("animal", "D"), ["vc-fish"] = ("fish", ""),
-        ["vc-wolf"] = ("danger", "W"), ["vc-bear"] = ("danger", "B"), ["vc-spider"] = ("danger", "S"), ["vc-deadly"] = ("danger", ""),
-        // Landmarks.
-        ["vc-translocator"] = ("spiral", ""), ["vc-ruins"] = ("ruins", ""), ["vc-mountains"] = ("mountain", ""),
-        // What the Gatherer finds.
-        ["vc-blueberries"] = ("berries", "B"), ["vc-cranberries"] = ("berries", "C"), ["vc-berries"] = ("berries", ""),
-        ["vc-apple"] = ("fruit", "A"), ["vc-cherry"] = ("fruit", "C"), ["vc-pear"] = ("fruit", "P"), ["vc-fruittree"] = ("fruit", ""),
-        ["vc-mushrooms"] = ("mushroom", ""), ["vc-poisonousmushrooms"] = ("mushroom", "!"),
-        ["vc-carrot"] = ("vegetable", "C"), ["vc-parsnip"] = ("vegetable", "P"), ["vc-onion"] = ("vegetable", "O"),
-        ["vc-turnip"] = ("vegetable", "T"), ["vc-cabbage"] = ("vegetable", "Ca"), ["vc-pumpkin"] = ("vegetable", "Pu"),
-        ["vc-sprout"] = ("vegetable", ""), ["vc-wheat"] = ("grain", ""),
-        ["vc-cattail"] = ("reeds", ""), ["vc-resin"] = ("resin", ""), ["vc-bees"] = ("bees", ""), ["vc-plant"] = ("herbs", ""),
-        ["vc-coral"] = ("shells", ""), ["vc-stones"] = ("stones", ""),
-        // A settler fell here.
-        ["vc-rip"] = ("grave", ""),
-        // Only in saves from before 0.228.0, where a thing had a picture of its own.
-        ["vc-pig"] = ("animal", "P"), ["vc-strawberry"] = ("berries", "S"), ["vc-coal"] = ("coal", ""),
-        ["vc-amethyst"] = ("crystal", "A"), ["vc-rosequartz"] = ("crystal", "R"), ["vc-smokyquartz"] = ("crystal", "S"),
-        ["vc-diamond"] = ("crystal", "D"), ["vc-emerald"] = ("crystal", "E"), ["vc-peridot"] = ("crystal", "P"),
-        ["vc-platinum"] = ("ore", "Pt"), ["vc-rhodium"] = ("ore", "Rh"), ["vc-sodium"] = ("ore", "Na"), ["vc-soil"] = ("soil", ""),
-        ["vc-ruins2"] = ("ruins", ""),
-    };
-
-    /// <summary>Every marker icon by name, with its picture and corner letters (see IconLooks).</summary>
-    public static IReadOnlyDictionary<string, (string Art, string Badge)> MarkerIconLooks => IconLooks;
 
     public static string MarkerGroup(string kind) => Kinds.TryGetValue(kind, out var k) ? k.Group : "";
 
