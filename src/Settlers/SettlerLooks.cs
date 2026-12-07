@@ -15,7 +15,7 @@ namespace CreateAColony.Settlers;
 /// - the skin parts of the player character creator (skin, eyes, hair, beard...) and its "extraskinnable"
 ///   behavior, so each settler gets a random player look the way a new player does.
 /// Clothes come from the "seraphinventory" behavior in the settler files (see ColonyManager.Gear.cs).
-/// If the player's entity cannot be read, settlers keep the older villager model written in their files.
+/// If the player's entity cannot be read, settlers have no model and the log says why.
 /// </summary>
 public class SettlerLooks : ModSystem
 {
@@ -27,8 +27,6 @@ public class SettlerLooks : ModSystem
     static readonly string[] RestlessSkins = { "createacolony:entity/humanoid/restless/skin1", "createacolony:entity/humanoid/restless/skin2", "createacolony:entity/humanoid/restless/skin3" };
     static readonly HashSet<string> RestlessEyes = new() { "sand", "opal", "smokyquartz", "bitter-lemon", "citron" };
     static readonly HashSet<string> RestlessFaces = new() { "angry", "upset", "tired", "very-sad" };
-    /// <summary>Animation source: the settler model whose animations (balanced-idle, balanced-walk...) the settler files use.</summary>
-    const string AnimationSource = "createacolony:shapes/entity/humanoid/settler-male.json";
     /// <summary>
     /// The player's model, for the client: the game only loads entity types (player.json) on the server, which sends
     /// them to the client later, so the client builds the settler model from the player model at its usual place.
@@ -53,7 +51,7 @@ public class SettlerLooks : ModSystem
         }
         catch (Exception e)
         {
-            api.Logger.Error("[createacolony] Could not give settlers the player's look, they keep the villager model: {0}", e);
+            api.Logger.Error("[createacolony] Could not give settlers the player's look, they will be invisible: {0}", e);
             PlayerLook = false;
         }
     }
@@ -65,7 +63,7 @@ public class SettlerLooks : ModSystem
         var player = FindPlayerType(api);
         if (player == null)
         {
-            api.Logger.Warning("[createacolony] The player entity type was not found; settlers keep the villager model.");
+            api.Logger.Error("[createacolony] The player entity type was not found; settlers will be invisible.");
             return false;
         }
         var client = player["client"] as JObject;
@@ -75,7 +73,7 @@ public class SettlerLooks : ModSystem
             ?? (client?["texture"] is JObject single ? new JObject { [(string?)attributes?["mainTextureCode"] ?? "seraph"] = single } : null);
         if (shapeBase == null || textures == null || attributes?["skinnableParts"] == null)
         {
-            api.Logger.Warning("[createacolony] The player entity type has no model, textures or skin parts where expected; settlers keep the villager model.");
+            api.Logger.Error("[createacolony] The player entity type has no model, textures or skin parts where expected; settlers will be invisible.");
             return false;
         }
 
@@ -149,8 +147,7 @@ public class SettlerLooks : ModSystem
     }
 
     /// <summary>
-    /// Writes the settler shape: the player's model plus the settler animations it lacks, keeping only the
-    /// bones the player model has. False if the player's model could not be read.
+    /// Writes the settler shape: the player's own model and animations. False if the player's model could not be read.
     /// </summary>
     static bool BuildShape(ICoreAPI api, string shapeBase, bool quiet = false)
     {
@@ -159,7 +156,7 @@ public class SettlerLooks : ModSystem
         var target = api.Assets.TryGet(new AssetLocation(SettlerShape));
         if (playerShape == null || target == null)
         {
-            if (!quiet) api.Logger.Warning("[createacolony] Player model {0} not found; settlers keep the villager model.", location);
+            if (!quiet) api.Logger.Error("[createacolony] Player model {0} not found; settlers will be invisible.", location);
             return false;
         }
 
@@ -170,11 +167,6 @@ public class SettlerLooks : ModSystem
             {
                 if ((string?)anim["code"] is { } code) SettlerAnimations.PlayerAnimations.Add(code);
             }
-        }
-        if (api.Assets.TryGet(new AssetLocation(AnimationSource)) is { } source)
-        {
-            int added = SettlerAnimations.MergeAnimations(shape, JObject.Parse(source.ToText()));
-            api.Logger.Notification("[createacolony] Added {0} settler animations to the player model.", added);
         }
         if (shape["textures"] is JObject shapeTextures) shape["textures"] = TexturesWithDomain(shapeTextures);
         target.Data = Encoding.UTF8.GetBytes(shape.ToString(Newtonsoft.Json.Formatting.None));

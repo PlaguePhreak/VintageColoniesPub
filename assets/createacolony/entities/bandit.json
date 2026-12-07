@@ -12,7 +12,7 @@
 	},
 	"client": {
 		"renderer": "Shape",
-		"shape": { "base": "createacolony:entity/humanoid/settler-{sex}" },
+		"shape": { "base": "createacolony:entity/humanoid/settler-seraph" },
 		"textures": { "skin1": { "base": "game:entity/humanoid/villagerbody/skin/normal3" } },
 		"behaviors": [
 			{ "code": "settlerhands" },
@@ -23,10 +23,10 @@
 			{ "code": "interpolateposition" }
 		],
 		"animations": [
-			{ "code": "idle", "animation": "balanced-idle", "blendMode": "average", "triggeredBy": { "defaultAnim": true } },
-			{ "code": "walk", "animation": "balanced-walk", "blendMode": "average" },
-			{ "code": "die", "animation": "balanced-die", "animationSpeed": 1.75, "weight": 10, "blendMode": "addAverage" },
-			{ "code": "hurt", "animation": "balanced-hurt", "animationSpeed": 2, "blendMode": "addAverage" }
+			{ "code": "idle", "animation": "idle", "blendMode": "average", "triggeredBy": { "defaultAnim": true } },
+			{ "code": "walk", "animation": "walk", "blendMode": "average" },
+			{ "code": "die", "animation": "die", "animationSpeed": 1.75, "weight": 10, "blendMode": "addAverage" },
+			{ "code": "hurt", "animation": "hurt", "animationSpeed": 2, "blendMode": "addAverage" }
 		]
 	},
 	"server": {

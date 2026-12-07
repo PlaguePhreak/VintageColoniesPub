@@ -16,8 +16,8 @@
 		"renderer": "Shape",
 		// A settler's child: the adult settler model drawn smaller. Grows up into a settler (see ColonyManager.Families.cs).
 		"size": 0.62,
-		// Humanoid model from VS Village (MIT), see THIRD_PARTY_NOTICES.md. Uses vanilla skin textures.
-		"shape": { "base": "createacolony:entity/humanoid/settler-{sex}" },
+		// The player's own model, built when the game loads (SettlerLooks.cs).
+		"shape": { "base": "createacolony:entity/humanoid/settler-seraph" },
 		"textures": { "skin1": { "base": "game:entity/humanoid/villagerbody/skin/normal3" } },
 		"behaviors": [
 			{ "code": "settlerhands" },
@@ -28,14 +28,14 @@
 			{ "code": "interpolateposition" }
 		],
 		"animations": [
-			{ "code": "idle", "animation": "balanced-idle", "blendMode": "average", "triggeredBy": { "defaultAnim": true } },
-			{ "code": "walk", "animation": "balanced-walk", "blendMode": "average" },
-			{ "code": "sleep", "animation": "balanced-lie", "blendMode": "average", "weight": 10 },
-			{ "code": "shelter", "animation": "balanced-sitfloor", "blendMode": "average", "weight": 10 },
-			{ "code": "eat", "animation": "balanced-holdbelly-idle", "blendMode": "average", "weight": 5 },
-			{ "code": "build", "animation": "balanced-hit", "blendMode": "average", "weight": 5 },
-			{ "code": "die", "animation": "balanced-die", "animationSpeed": 1.75, "weight": 10, "blendMode": "addAverage" },
-			{ "code": "hurt", "animation": "balanced-hurt", "animationSpeed": 2, "blendMode": "addAverage" }
+			{ "code": "idle", "animation": "idle", "blendMode": "average", "triggeredBy": { "defaultAnim": true } },
+			{ "code": "walk", "animation": "walk", "blendMode": "average" },
+			{ "code": "sleep", "animation": "lie", "blendMode": "average", "weight": 10 },
+			{ "code": "shelter", "animation": "sitflooridle", "blendMode": "average", "weight": 10 },
+			{ "code": "eat", "animation": "eat", "blendMode": "average", "weight": 5 },
+			{ "code": "build", "animation": "interactstatic", "blendMode": "average", "weight": 5 },
+			{ "code": "die", "animation": "die", "animationSpeed": 1.75, "weight": 10, "blendMode": "addAverage" },
+			{ "code": "hurt", "animation": "hurt", "animationSpeed": 2, "blendMode": "addAverage" }
 		]
 	},
 	"server": {
