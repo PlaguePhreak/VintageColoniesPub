@@ -3,7 +3,7 @@
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
 ## Beta 1.0 (1.0.0)
-- First Beta release, single-player.
+- First Beta release, single-player. The download is named createacolony_B1.0.0.zip (B for Beta).
 - Raids and the Restless (zombies) are off in new colonies. Turn them on with the Raids button and the Restless
   button on the Town Hall's Settings tab. Colonies from older worlds keep their own settings.
 

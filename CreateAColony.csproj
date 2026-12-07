@@ -31,11 +31,15 @@
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <ModVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/modinfo.json')), '"version":\s*"([^"]+)"').Groups[1].Value)</ModVersion>
+      <!-- "B" marks a Beta release in the zip name (createacolony_B1.0.0.zip). modinfo.json keeps plain numbers, because the
+           game and the mod site read the version from there. Clear this for the full release. -->
+      <ReleaseTag>B</ReleaseTag>
+      <ZipName>createacolony_$(ReleaseTag)$(ModVersion).zip</ZipName>
     </PropertyGroup>
     <MakeDir Directories="$(MSBuildProjectDirectory)/Releases" />
-    <Delete Files="$(MSBuildProjectDirectory)/Releases/createacolony_$(ModVersion).zip" />
-    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="$(MSBuildProjectDirectory)/Releases/createacolony_$(ModVersion).zip" />
-    <Message Importance="high" Text="Mod zip: Releases/createacolony_$(ModVersion).zip" />
+    <Delete Files="$(MSBuildProjectDirectory)/Releases/$(ZipName)" />
+    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="$(MSBuildProjectDirectory)/Releases/$(ZipName)" />
+    <Message Importance="high" Text="Mod zip: Releases/$(ZipName)" />
   </Target>
 
 </Project>
