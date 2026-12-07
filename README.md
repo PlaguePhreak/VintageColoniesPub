@@ -22,7 +22,6 @@ Each one adds something extra. Install them yourself from their own pages.
 - Better Ruins (the Explorer loots ruins)
 - Primitive Survival (traps, fish traps and jerky)
 - Stone Bake Oven, Food Shelves, Expanded Foods and A Culinary Artillery (the Cook uses them)
-- More Map Icons (colony map markers)
 - Smithing Plus (the Blacksmith repairs tools; not fully tested)
 
 The mod will not start alongside VS Village.
