@@ -2,6 +2,11 @@
 
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
+## Beta 1.0 (1.0.0)
+- First Beta release, single-player.
+- Raids and the Restless (zombies) are off in new colonies. Turn them on with the Raids button and the Restless
+  button on the Town Hall's Settings tab. Colonies from older worlds keep their own settings.
+
 ## 0.229.0 (development build)
 - The map marker icons are back to the earlier set made from game-icons.net pictures, credited in the README and
   THIRD_PARTY_NOTICES.md. The 0.228.0 icons are gone.

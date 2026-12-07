@@ -798,8 +798,12 @@ public partial class ColonyManager : ModSystem
             AutoHiring = true,
             AutoHousing = true,
             StartingFood = Config.StartingFoodDays > 0,
-            StartingHelp = Config.StartingHelpItems is { Length: > 0 }
+            StartingHelp = Config.StartingHelpItems is { Length: > 0 },
+            // Beta 1.0 (PlaguePhreak): raids start off (1) unless the config says otherwise; the Town Hall turns them on.
+            RaidMode = Config.RaidsOnInNewColonies ? 0 : 1
         };
+        // Beta 1.0 (PlaguePhreak): the Restless start switched off too; the Town Hall turns them on.
+        if (!Config.RestlessOnInNewColonies) colony.RaidRacesOff.Add(RestlessFaction);
         colony.Members.Add(new ColonyMember { PlayerUid = founder.PlayerUID, LastKnownName = founder.PlayerName, Role = ColonyRole.Owner });
         colony.Events.Add(new ColonyEvent { TotalDays = colony.FoundedTotalDays, Key = "event-founded", Args = { founder.PlayerName } });
 
