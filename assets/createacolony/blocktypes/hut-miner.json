@@ -1,0 +1,33 @@
+{
+	"code": "hut-miner",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "miner",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Miner's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a mine cart full of copper ore on a piece of track, a pickaxe leaning on it.
+	"shape": { "base": "createacolony:block/hut-miner" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"anvil": { "base": "game:block/metal/anvil/iron" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"ore": { "base": "createacolony:block/scenes/ore" },
+		"planks": { "base": "game:block/wood/planks/aged1" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

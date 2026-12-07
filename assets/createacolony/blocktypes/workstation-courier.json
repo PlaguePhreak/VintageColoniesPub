@@ -1,0 +1,36 @@
+{
+	"code": "workstation-courier",
+	"class": "BlockWorkStation",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "courierstation",
+		// A work station: it goes inside the Warehouse and shows what the couriers are doing. Its few slots are not warehouse storage.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 4 },
+		"quantityColumns": { "hut": 4 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The Courier's Station. Scene model (0.225.0, tools/models/hut_scenes.py): a hand cart loaded with crates, a sack and a parcel.
+	"shape": { "base": "createacolony:block/workstation-courier" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"crate": { "base": "game:block/wood/crate/aged-sides" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"label": { "base": "game:block/wood/crate/label-building" },
+		"paper": { "base": "game:block/cloth/paper/blank-small" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"rope": { "base": "game:block/cloth/reedrope" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

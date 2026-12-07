@@ -1,0 +1,37 @@
+{
+	"code": "hut-weaponsmith",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "weaponsmith",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Weaponsmith's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a grindstone in a trough with a crank, a sword leaning on it and a painted shield behind.
+	"shape": { "base": "createacolony:block/hut-weaponsmith" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"grind": { "base": "game:block/stone/grindstone/sandstone" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

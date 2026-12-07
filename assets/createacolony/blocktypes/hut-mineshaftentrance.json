@@ -1,0 +1,30 @@
+{
+	"code": "hut-mineshaftentrance",
+	"class": "BlockColonyHut",
+	"attributes": {
+		"buildingType": "mineshaftentrance"
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Put at a mine's entrance; several Miner's Huts can work the one mine through it. No storage of its own.
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a stone collar round a dark shaft, a timber frame with a pulley, rope and ore bucket, a lantern and a ladder.
+	"shape": { "base": "createacolony:block/hut-mineshaftentrance" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bucket": { "base": "game:block/wood/bucket/aged-sides" },
+		"candle": { "base": "game:block/candle" },
+		"charcoal": { "base": "game:block/coal/charcoal" },
+		"cobble": { "base": "game:block/stone/cobblestone/granite1" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"ore": { "base": "createacolony:block/scenes/ore" },
+		"rope": { "base": "game:block/cloth/reedrope" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

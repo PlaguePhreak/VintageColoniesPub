@@ -1,0 +1,37 @@
+{
+	"code": "waypoint",
+	"variantgroups": [ { "code": "type", "states": ["mine", "quarry", "front", "ground", "kiln", "garden", "beehive", "charcoalpit"] } ],
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "cube",
+	// Put in a Miner's Hut or Quarry blueprint to mark where the mine shaft or the quarry pit goes. Builders
+	// leave it out (the spot is cleared), and the miner or quarrier digs there. Each kind is a cube (0.225.0,
+	// tools/models/marker_models.py): a wooden post with a band of its colour, and its symbol on a cloth on top.
+	// "front" (0.199.0, "Front of build"): put it on the ground just outside the front door of any build. It tells
+	// the mod which side is the front, so the Mayor and the wand turn the building's front the right way.
+	// "ground" (0.201.0, "Ground floor marker"): put it on the ground of the yard or path, anywhere in the build. Its
+	// height is where the ground is: the build is set down so that level meets the land, and builders clear
+	// everything above it inside the outline. Without one, the front marker's height is used, else the hut block's.
+	// "kiln" (0.209.14, "Pit kiln marker"): put it in the ground of a Potter's Hut build, in place of the ground block
+	// the potter digs out for a pit kiln. Several are fine. The builder leaves the land there alone.
+	// "garden" (0.211.0, "Garden marker"): put it in the ground of a home's fenced garden, in place of each ground block of
+	// the garden. The builder leaves the land there alone, and the family that lives in the home makes a garden of it.
+	// "beehive" (0.213.31, "Beehive marker"): put it in the ground of an Apiary build, in place of the ground block a hive
+	// should stand on. The builder leaves the land there alone, and the Beekeeper sets its hives on top of these spots first.
+	// "charcoalpit" (0.214.3, "Charcoal pit marker"): put it in the ground of a Charcoal Burner's Hut build, in place of each
+	// ground block the burner may dig out for its pit. Touching markers are one pit area: the burner digs a square pit as
+	// wide as the need asks, up to the widest square that fits in the markers, and as deep as the game's pit allows (11).
+	// The builder leaves the land there alone.
+	"texturesByType": {
+		"*-mine": { "all": { "base": "createacolony:block/markers/waypoint-mine-side" }, "up": { "base": "createacolony:block/markers/waypoint-mine-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-quarry": { "all": { "base": "createacolony:block/markers/waypoint-quarry-side" }, "up": { "base": "createacolony:block/markers/waypoint-quarry-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-front": { "all": { "base": "createacolony:block/markers/waypoint-front-side" }, "up": { "base": "createacolony:block/markers/waypoint-front-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-ground": { "all": { "base": "createacolony:block/markers/waypoint-ground-side" }, "up": { "base": "createacolony:block/markers/waypoint-ground-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-kiln": { "all": { "base": "createacolony:block/markers/waypoint-kiln-side" }, "up": { "base": "createacolony:block/markers/waypoint-kiln-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-garden": { "all": { "base": "createacolony:block/markers/waypoint-garden-side" }, "up": { "base": "createacolony:block/markers/waypoint-garden-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-beehive": { "all": { "base": "createacolony:block/markers/waypoint-beehive-side" }, "up": { "base": "createacolony:block/markers/waypoint-beehive-top" }, "down": { "base": "game:block/wood/debarked/aged" } },
+		"*-charcoalpit": { "all": { "base": "createacolony:block/markers/waypoint-charcoalpit-side" }, "up": { "base": "createacolony:block/markers/waypoint-charcoalpit-top" }, "down": { "base": "game:block/wood/debarked/aged" } }
+	},
+	"resistance": 1,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

@@ -1,0 +1,16 @@
+{
+	"code": "dropoff",
+	"class": "BlockDropOff",
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "cube",
+	// Placed next to a chest; couriers empty that chest into the warehouse. A cube (0.225.0, tools/models/marker_models.py):
+	// a wooden post with a blue band, and an arrow into a tray on top.
+	"textures": {
+		"all": { "base": "createacolony:block/markers/dropoff-side" },
+		"down": { "base": "game:block/wood/planks/aged1" },
+		"up": { "base": "createacolony:block/markers/dropoff-top" }
+	},
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

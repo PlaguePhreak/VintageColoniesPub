@@ -1,0 +1,33 @@
+{
+	"code": "hut-tailor",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "tailor",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Tailor's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): an upright loom with a half-woven cloth, spools of thread, folded cloth and scissors.
+	"shape": { "base": "createacolony:block/hut-tailor" },
+	"textures": {
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

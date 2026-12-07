@@ -1,0 +1,40 @@
+{
+	"code": "hut-archive",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "archive",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Archive. Scene model (0.225.0, tools/models/hut_scenes.py): a bookshelf with scrolls and a candle on top, a crate of scrolls, ink and a quill.
+	"shape": { "base": "createacolony:block/hut-archive" },
+	"textures": {
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"candle": { "base": "game:block/candle" },
+		"ceramic": { "base": "game:block/clay/ceramic" },
+		"crate": { "base": "game:block/wood/crate/aged-sides" },
+		"ember": { "base": "game:block/coal/ember" },
+		"paper": { "base": "game:block/cloth/paper/blank-small" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"shelf1": { "base": "game:block/wood/bookshelves/shelf1" },
+		"shelf2": { "base": "game:block/wood/bookshelves/shelf2" },
+		"shelfside": { "base": "game:block/wood/bookshelves/sides" },
+		"shelftop": { "base": "game:block/wood/bookshelves/updown" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

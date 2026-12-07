@@ -1,0 +1,59 @@
+{
+	"code": "hut-stonemason",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "stonemason",
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": {
+			"hut": 25
+		},
+		"quantityColumns": {
+			"hut": 5
+		},
+		"dialogTitleLangCode": {
+			"hut": "createacolony:hut-storage"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"vintagecolonies": [
+			"*"
+		]
+	},
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Stonemason's Hut. Its storage holds the stone and the finished pieces. Scene model (0.225.0, tools/models/hut_scenes.py): a stone block cut into a step with a chisel, a mallet, chips and a finished pillar.
+	"shape": {
+		"base": "createacolony:block/hut-stonemason"
+	},
+	"textures": {
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"gravel": { "base": "game:block/stone/gravel/granite" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"limestone": { "base": "game:block/stone/polishedrock/limestone" },
+		"polished": { "base": "game:block/stone/polishedrock/granite" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"emitSideAo": {
+		"all": false
+	},
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": {
+		"place": "game:block/planks",
+		"break": "game:block/planks",
+		"hit": "game:block/planks"
+	}
+}

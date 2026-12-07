@@ -1,0 +1,39 @@
+{
+	"code": "townhall",
+	"class": "BlockTownHall",
+	"entityClass": "TownHall",
+	"attributes": {
+		// 0.215.0: the Town Hall's own storage (starting food goes here); chests inside the Town Hall build add more.
+		"defaultType": "townhall",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "townhall": 25 },
+		"quantityColumns": { "townhall": 5 },
+		"dialogTitleLangCode": { "townhall": "createacolony:townhall-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a lectern with the open colony ledger, a bell in a frame and the colony banner.
+	"shape": { "base": "createacolony:block/townhall" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"banner": { "base": "createacolony:item/rallybanner/banner" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"cobble": { "base": "game:block/stone/cobblestone/granite1" },
+		"gold": { "base": "game:block/metal/ingot/gold" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"ledgercover": { "base": "createacolony:item/books/ledger-cover" },
+		"pages": { "base": "createacolony:item/books/pages" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"tableside": { "base": "game:block/wood/table/aged/sides" },
+		"tabletop": { "base": "game:block/wood/table/aged/top" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 3,
+	"maxStackSize": 1,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

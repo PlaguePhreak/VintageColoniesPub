@@ -1,0 +1,35 @@
+{
+	"code": "hut-tavern",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "tavern",
+		// The Tavern's own storage: rusty gears left here pay for recruits too.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Tavern. Scene model (0.225.0, tools/models/hut_scenes.py): a barrel with a brass tap and foaming mugs, a stool with a mug and dice.
+	"shape": { "base": "createacolony:block/hut-tavern" },
+	"textures": {
+		"barrel": { "base": "game:block/wood/barrel/sides" },
+		"barreltop": { "base": "game:block/wood/barrel/top-lid" },
+		"bone": { "base": "game:block/creature/bone" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"honey": { "base": "game:block/reed/beehive/honeycomb" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

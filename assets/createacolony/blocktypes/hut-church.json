@@ -1,0 +1,39 @@
+{
+	"code": "hut-church",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "church",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Church. Scene model (0.225.0, tools/models/hut_scenes.py): a stone altar with a cloth, two candles and an open book, and a kneeling bench.
+	"shape": { "base": "createacolony:block/hut-church" },
+	"textures": {
+		"altarfront": { "base": "game:block/stone/altar/front" },
+		"altarside": { "base": "game:block/stone/altar/left" },
+		"altartop": { "base": "game:block/stone/altar/top" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"candle": { "base": "game:block/candle" },
+		"ember": { "base": "game:block/coal/ember" },
+		"gold": { "base": "game:block/metal/ingot/gold" },
+		"ledgercover": { "base": "createacolony:item/books/ledger-cover" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"pages": { "base": "createacolony:item/books/pages" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

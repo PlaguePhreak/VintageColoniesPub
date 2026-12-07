@@ -1,0 +1,36 @@
+{
+	"code": "hut-butcher",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "butcher",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Butcher's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a chopping block with a cleaver and a cut of meat, hams and sausages hanging behind.
+	"shape": { "base": "createacolony:block/hut-butcher" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"bone": { "base": "game:block/creature/bone" },
+		"bucket": { "base": "game:block/wood/bucket/aged-sides" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"rawmeat": { "base": "game:item/food/meat/raw" },
+		"smoked": { "base": "game:item/food/meat/smoked" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

@@ -1,0 +1,34 @@
+{
+	"code": "hut-armourer",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "armourer",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Armourer's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): an armour stand with a chain shirt, shoulder plates and a helmet, greaves and rivets.
+	"shape": { "base": "createacolony:block/hut-armourer" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"chain": { "base": "game:block/metal/armor-generic/chain-iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"plate": { "base": "game:block/metal/armor-generic/iron" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

@@ -1,0 +1,3867 @@
+{
+  "code": "ages",
+  "order": 1,
+  "scope": "player",
+  "icon": "game:axe-flint",
+  "chapters": [
+    {
+      "code": "stone",
+      "quests": [
+        {
+          "code": "stone-flint",
+          "x": 0.0,
+          "y": 3.47,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 3,
+              "code": "game:flint|game:stone-chert|game:stone-obsidian|game:stone-granite|game:stone-andesite|game:stone-basalt|game:stone-peridotite",
+              "text": "objective-text-knapstones"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-forage",
+          "x": 0.0,
+          "y": 4.86,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "@food",
+              "text": "objective-text-anyfood"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-sticks",
+          "x": 1.51,
+          "y": 3.47,
+          "shape": "square",
+          "requires": [
+            "stone-flint"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:stick"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-ground",
+          "x": 0.0,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "stone-sticks"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "groundstorage"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-spearh",
+          "x": 3.03,
+          "y": -1.39,
+          "shape": "square",
+          "requires": [
+            "stone-sticks"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:spearhead-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-spear",
+          "x": 4.54,
+          "y": -1.39,
+          "shape": "square",
+          "requires": [
+            "stone-spearh"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:spear-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-hunt",
+          "x": 6.05,
+          "y": -1.39,
+          "shape": "square",
+          "requires": [
+            "stone-spear"
+          ],
+          "objectives": [
+            {
+              "type": "kill",
+              "code": "animal|huntable|predator"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "stone-skin",
+          "x": 7.57,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "stone-hunt"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-raw-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-catch",
+          "x": 10.59,
+          "y": 0.69,
+          "shape": "square",
+          "requires": [
+            "stone-hunt",
+            "stone-fire"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:redmeat-cooked|game:bushmeat-cooked|game:poultry-cooked|*:*meat*charred*|*:*charred*meat*",
+              "text": "objective-line-stone-catch-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-axeh",
+          "x": 3.03,
+          "y": 0.69,
+          "shape": "square",
+          "requires": [
+            "stone-sticks"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axehead-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-axe",
+          "x": 4.54,
+          "y": 0.69,
+          "shape": "square",
+          "requires": [
+            "stone-axeh"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axe-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-chop",
+          "x": 6.05,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "stone-axe"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:log-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-fw",
+          "x": 6.05,
+          "y": 1.39,
+          "shape": "square",
+          "requires": [
+            "stone-axe"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:firewood"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-knifeh",
+          "x": 3.03,
+          "y": 3.47,
+          "shape": "square",
+          "requires": [
+            "stone-sticks"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:knifeblade-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:flint",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "stone-knife",
+          "x": 4.54,
+          "y": 3.47,
+          "shape": "square",
+          "requires": [
+            "stone-knifeh"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:knife-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-grass",
+          "x": 6.05,
+          "y": 2.78,
+          "shape": "square",
+          "requires": [
+            "stone-knife"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:drygrass"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:drygrass",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "stone-cat",
+          "x": 6.05,
+          "y": 4.86,
+          "shape": "square",
+          "requires": [
+            "stone-knife"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:cattailtops"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-starter",
+          "x": 7.57,
+          "y": 2.78,
+          "shape": "square",
+          "requires": [
+            "stone-grass"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:firestarter"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-fire",
+          "x": 9.08,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "stone-starter",
+            "stone-fw"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "firepit-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:firewood",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "stone-torch",
+          "x": 10.59,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "stone-fire"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:torch-*",
+              "text": "objective-text-torch"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-bed",
+          "x": 7.57,
+          "y": 3.61,
+          "shape": "square",
+          "requires": [
+            "stone-grass"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:bed-hay-*",
+              "text": "objective-text-haybed"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "stone-basket",
+          "x": 7.57,
+          "y": 5.07,
+          "shape": "square",
+          "requires": [
+            "stone-cat"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:basket-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-chest",
+          "x": 9.08,
+          "y": 5.07,
+          "shape": "square",
+          "requires": [
+            "stone-basket"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:stationarybasket-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:stationarybasket-east",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-rope",
+          "x": 7.57,
+          "y": 5.9,
+          "shape": "square",
+          "requires": [
+            "stone-cat"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:rope"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-heal",
+          "x": 7.57,
+          "y": 6.74,
+          "shape": "square",
+          "requires": [
+            "stone-cat"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:poultice-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-shovh",
+          "x": 3.03,
+          "y": 7.64,
+          "shape": "square",
+          "requires": [
+            "stone-sticks"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shovelhead-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-shov",
+          "x": 4.54,
+          "y": 7.64,
+          "shape": "square",
+          "requires": [
+            "stone-shovh"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shovel-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-dirt",
+          "x": 6.05,
+          "y": 7.64,
+          "shape": "square",
+          "requires": [
+            "stone-shov"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 16,
+              "code": "game:soil-*",
+              "text": "objective-text-anysoil"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-packed",
+          "x": 7.57,
+          "y": 7.64,
+          "shape": "square",
+          "requires": [
+            "stone-dirt"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:packeddirt"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "stone-shelter",
+          "x": 9.08,
+          "y": 7.64,
+          "shape": "square",
+          "requires": [
+            "stone-packed"
+          ],
+          "objectives": [
+            {
+              "type": "room"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "clay",
+      "quests": [
+        {
+          "code": "clay-clay",
+          "x": 0.0,
+          "y": 2.08,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 16,
+              "code": "game:clay-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:clay-blue",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "clay-brick",
+          "x": 1.82,
+          "y": -0.33,
+          "shape": "square",
+          "requires": [
+            "clay-clay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:rawbrick-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-storage",
+          "x": 1.82,
+          "y": 1.0,
+          "shape": "square",
+          "requires": [
+            "clay-clay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:storagevessel-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-cook",
+          "x": 1.82,
+          "y": 3.0,
+          "shape": "square",
+          "requires": [
+            "clay-clay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:claypot-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-bowl",
+          "x": 3.63,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "clay-cook"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bowl-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-crock",
+          "x": 3.63,
+          "y": 3.5,
+          "shape": "square",
+          "requires": [
+            "clay-cook"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:crock-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-kiln",
+          "x": 5.45,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "clay-storage",
+            "clay-bowl",
+            "clay-crock",
+            "stone-starter"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "pitkiln*",
+              "text": "objective-line-clay-kiln-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            },
+            {
+              "code": "game:firewood",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "clay-firebrick",
+          "x": 7.26,
+          "y": -0.33,
+          "shape": "square",
+          "requires": [
+            "clay-brick",
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:burnedbrick-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-moulds",
+          "x": 7.26,
+          "y": 0.67,
+          "shape": "square",
+          "requires": [
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:crucible-*-fired|game:crucible-*-smelted",
+              "text": "objective-text-firedcrucible"
+            },
+            {
+              "type": "obtain",
+              "code": "game:toolmold-*-fired-*|game:ingotmold-*-fired",
+              "text": "objective-text-firedmould"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:nugget-nativecopper",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "code": "clay-farm",
+          "x": 7.26,
+          "y": 1.5,
+          "shape": "square",
+          "requires": [
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:wateringcan-*-fired",
+              "text": "objective-text-firedcan"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-liquid",
+          "x": 7.26,
+          "y": 2.33,
+          "shape": "square",
+          "requires": [
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:jug-*-fired",
+              "text": "objective-text-firedjug"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-camp",
+          "x": 7.26,
+          "y": 3.17,
+          "shape": "square",
+          "requires": [
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:claypot-*-fired|game:claypot-*-cooked",
+              "text": "objective-text-firedpot"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-cstore",
+          "x": 7.26,
+          "y": 4.0,
+          "shape": "square",
+          "requires": [
+            "clay-kiln"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "storagevessel-*-fired",
+              "text": "objective-text-firedvessel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-store",
+          "x": 10.9,
+          "y": 3.17,
+          "shape": "square",
+          "requires": [
+            "clay-camp"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:grain-*|game:vegetable-*|game:fruit-*|game:redmeat-*|game:bushmeat-*|game:poultry-*|game:bread-*|game:flour-*",
+              "text": "objective-line-clay-store-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-fclay",
+          "x": 1.82,
+          "y": 5.33,
+          "shape": "square",
+          "requires": [
+            "clay-clay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clay-fire"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-oven",
+          "x": 3.63,
+          "y": 5.33,
+          "shape": "square",
+          "requires": [
+            "clay-fclay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clayoven-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "clay-setup",
+          "x": 5.45,
+          "y": 5.33,
+          "shape": "square",
+          "requires": [
+            "clay-oven"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "clayoven*",
+              "text": "objective-line-clay-setup-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "copper",
+      "quests": [
+        {
+          "code": "copper-surface",
+          "x": 1.82,
+          "y": -0.9,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:nugget-nativecopper|game:nugget-malachite",
+              "text": "objective-line-copper-surface-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-pan",
+          "x": 0.0,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pan-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-panning",
+          "x": 1.82,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-pan"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pan-*"
+            },
+            {
+              "type": "obtain",
+              "code": "game:nugget-nativecopper|game:nugget-malachite",
+              "text": "objective-line-copper-panning-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-nuggets",
+          "x": 3.63,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-surface",
+            "copper-panning"
+          ],
+          "requiresAny": true,
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 20,
+              "code": "game:nugget-nativecopper|game:nugget-malachite",
+              "text": "objective-line-copper-nuggets-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-pit",
+          "x": 1.82,
+          "y": 1.04,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "charcoalpit|charcoalpile-*",
+              "text": "objective-line-copper-pit-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-charcoal",
+          "x": 3.63,
+          "y": 1.04,
+          "shape": "square",
+          "requires": [
+            "copper-pit"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:charcoal"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:charcoal",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "copper-smelt",
+          "x": 5.45,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-nuggets",
+            "copper-charcoal",
+            "copper-tongs",
+            "clay-moulds"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ingot-copper|game:*head-copper|game:knifeblade-copper",
+              "text": "objective-line-copper-smelt-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "copper-tools",
+          "x": 8.48,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-moulds"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:crucible-*-fired|game:crucible-*-smelted",
+              "text": "objective-line-copper-tools-0"
+            },
+            {
+              "type": "obtain",
+              "code": "game:toolmold-*-fired-*",
+              "text": "objective-line-copper-tools-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            },
+            {
+              "code": "game:nugget-nativecopper",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "code": "copper-pickaxe",
+          "x": 10.67,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pickaxehead-copper|game:pickaxe-copper|game:pickaxe-*copper",
+              "text": "objective-line-copper-pickaxe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-mine",
+          "x": 12.49,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-pickaxe"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*nativecopper*|game:ore-*malachite*",
+              "text": "objective-line-copper-mine-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-propick",
+          "x": 10.23,
+          "y": -1.28,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:prospectingpickhead-copper|game:prospectingpick-copper|game:prospectingpick-*copper",
+              "text": "objective-line-copper-propick-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-prospect",
+          "x": 12.05,
+          "y": -1.28,
+          "shape": "square",
+          "requires": [
+            "copper-propick"
+          ],
+          "objectives": [
+            {
+              "type": "break",
+              "code": "game:prospectingpick-*@",
+              "text": "objective-line-copper-prospect-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-hammer",
+          "x": 10.23,
+          "y": 1.28,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hammerhead-copper|game:hammer-copper|game:hammer-*copper",
+              "text": "objective-line-copper-hammer-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-axe",
+          "x": 9.11,
+          "y": -2.06,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axehead-copper|game:axe-copper|game:axe-*copper",
+              "text": "objective-line-copper-axe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-knife",
+          "x": 7.72,
+          "y": -2.02,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:knifeblade-copper|game:knife-copper|game:knife-*copper",
+              "text": "objective-line-copper-knife-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-shovel",
+          "x": 9.11,
+          "y": 2.06,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shovelhead-copper|game:shovel-copper|game:shovel-*copper",
+              "text": "objective-line-copper-shovel-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-hoe",
+          "x": 7.72,
+          "y": 2.02,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoehead-copper|game:hoe-copper|game:hoe-*copper",
+              "text": "objective-line-copper-hoe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-ingots",
+          "x": 6.36,
+          "y": 3.19,
+          "shape": "square",
+          "requires": [
+            "copper-smelt"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 4,
+              "code": "game:ingot-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-copper",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-anvil",
+          "x": 8.17,
+          "y": 3.19,
+          "shape": "square",
+          "requires": [
+            "copper-ingots"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:anvil-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "copper-forge",
+          "x": 4.54,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "copper-charcoal"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:forge"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-smith",
+          "x": 10.29,
+          "y": 4.72,
+          "shape": "square",
+          "requires": [
+            "copper-anvil",
+            "copper-forge",
+            "copper-hammer"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "anvil-*",
+              "text": "objective-line-copper-smith-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "forge",
+              "text": "objective-line-copper-smith-1"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hammer-*",
+              "text": "objective-line-copper-smith-2"
+            },
+            {
+              "type": "obtain",
+              "code": "game:ingot-copper",
+              "text": "objective-line-copper-smith-3"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            },
+            {
+              "code": "game:ingot-copper",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "copper-saw",
+          "x": 12.41,
+          "y": 1.39,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:sawblade-copper|game:saw-copper|game:saw-*copper",
+              "text": "objective-line-copper-saw-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-shears",
+          "x": 12.41,
+          "y": 2.22,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shears-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-scythe",
+          "x": 12.41,
+          "y": 3.06,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:scythehead-copper|game:scythe-copper|game:scythe-*copper",
+              "text": "objective-line-copper-scythe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-chisel",
+          "x": 12.41,
+          "y": 3.89,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:chiselhead-copper|game:chisel-copper|game:chisel-*copper",
+              "text": "objective-line-copper-chisel-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-armour",
+          "x": 12.41,
+          "y": 8.06,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-copper",
+              "text": "objective-line-copper-armour-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-master",
+          "x": 17.86,
+          "y": 3.89,
+          "shape": "square",
+          "requires": [
+            "copper-breakore",
+            "copper-digmine",
+            "copper-tin",
+            "copper-saw",
+            "copper-shears",
+            "copper-scythe",
+            "copper-chisel",
+            "copper-nails",
+            "copper-lantern",
+            "copper-arrowheads",
+            "copper-armour"
+          ],
+          "rail": 16.19,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:hammer-copper",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-copper",
+              "count": 8
+            },
+            {
+              "code": "game:charcoal",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "code": "copper-tongs",
+          "x": 3.63,
+          "y": -1.11,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:tongs"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-coal",
+          "x": 5.15,
+          "y": 1.81,
+          "shape": "square",
+          "requires": [
+            "copper-charcoal"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-lignite|game:ore-bituminouscoal|game:ore-anthracite",
+              "text": "objective-line-copper-coal-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-moulds",
+          "x": 6.96,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-smelt"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:toolmold-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-breakore",
+          "x": 14.3,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-mine"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 40,
+              "code": "game:nugget-nativecopper|game:nugget-malachite",
+              "text": "objective-line-copper-breakore-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-digmine",
+          "x": 13.86,
+          "y": -1.28,
+          "shape": "square",
+          "requires": [
+            "copper-prospect"
+          ],
+          "objectives": [
+            {
+              "type": "depth",
+              "count": 15
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-tin",
+          "x": 13.86,
+          "y": -2.15,
+          "shape": "square",
+          "requires": [
+            "copper-prospect"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:nugget-cassiterite"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-falx",
+          "x": 6.36,
+          "y": -1.6,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bladehead-falx-copper|game:blade-falx-copper",
+              "text": "objective-line-copper-falx-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-spear",
+          "x": 6.36,
+          "y": -2.5,
+          "shape": "square",
+          "requires": [
+            "copper-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:spearhead-copper|game:spear-copper|game:spear-*copper",
+              "text": "objective-line-copper-spear-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-nails",
+          "x": 12.41,
+          "y": 4.72,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalnailsandstrips-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-plates",
+          "x": 12.41,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalplate-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:metalplate-copper",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-arrowheads",
+          "x": 12.41,
+          "y": 7.22,
+          "shape": "square",
+          "requires": [
+            "copper-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:arrowhead-copper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "copper-lantern",
+          "x": 14.23,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "copper-plates"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "filter": "material=copper",
+              "code": "game:lantern-*",
+              "text": "objective-text-copperlantern"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "bronze",
+      "quests": [
+        {
+          "code": "bronze-tinnug",
+          "x": 1.82,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "copper-tin"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 20,
+              "code": "game:nugget-cassiterite",
+              "text": "objective-line-bronze-tinnug-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-tinbronze",
+          "x": 3.63,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-tinnug"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*-tinbronze",
+              "text": "objective-line-bronze-tinbronze-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "bronze-gold",
+          "x": 0.0,
+          "y": -1.39,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*nativegold*|game:nugget-nativegold",
+              "text": "objective-line-bronze-gold-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-silver",
+          "x": 0.0,
+          "y": -2.22,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*nativesilver*|game:nugget-nativesilver",
+              "text": "objective-line-bronze-silver-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-blackbronze",
+          "x": 3.63,
+          "y": -1.81,
+          "shape": "square",
+          "requires": [
+            "bronze-gold",
+            "bronze-silver"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*-blackbronze",
+              "text": "objective-line-bronze-blackbronze-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "bronze-bism",
+          "x": 0.0,
+          "y": 1.04,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*bismuthinite*|game:nugget-bismuthinite",
+              "text": "objective-line-bronze-bism-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-zinc",
+          "x": 0.0,
+          "y": 1.88,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*sphalerite*|game:nugget-sphalerite",
+              "text": "objective-line-bronze-zinc-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-bisbronze",
+          "x": 3.63,
+          "y": 1.46,
+          "shape": "square",
+          "requires": [
+            "bronze-bism",
+            "bronze-zinc"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*-bismuthbronze",
+              "text": "objective-line-bronze-bisbronze-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "bronze-brass",
+          "x": 1.82,
+          "y": 2.71,
+          "shape": "square",
+          "requires": [
+            "bronze-zinc"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*-brass",
+              "text": "objective-line-bronze-brass-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-bronze",
+          "x": 5.75,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-tinbronze",
+            "bronze-blackbronze",
+            "bronze-bisbronze"
+          ],
+          "requiresAny": true,
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*-tinbronze|game:*-bismuthbronze|game:*-blackbronze",
+              "text": "objective-line-bronze-bronze-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "bronze-tools",
+          "x": 8.48,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-bronze"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:toolmold-*-fired-*",
+              "text": "objective-line-bronze-tools-0"
+            },
+            {
+              "type": "obtain",
+              "code": "game:ingot-*bronze",
+              "text": "objective-line-bronze-tools-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            },
+            {
+              "code": "game:ingot-tinbronze",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-pickaxe",
+          "x": 10.67,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pickaxehead-*bronze|game:pickaxe-*bronze",
+              "text": "objective-line-bronze-pickaxe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-iron",
+          "x": 12.49,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-pickaxe"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ore-*limonite*|game:nugget-limonite|game:ore-*hematite*|game:nugget-hematite|game:ore-*magnetite*|game:nugget-magnetite",
+              "text": "objective-line-bronze-iron-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-propick",
+          "x": 10.23,
+          "y": -1.28,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:prospectingpickhead-*bronze|game:prospectingpick-*bronze",
+              "text": "objective-line-bronze-propick-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-deep",
+          "x": 12.05,
+          "y": -1.28,
+          "shape": "square",
+          "requires": [
+            "bronze-propick"
+          ],
+          "objectives": [
+            {
+              "type": "break",
+              "count": 5,
+              "code": "game:prospectingpick-*bronze@",
+              "text": "objective-line-bronze-deep-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-hammer",
+          "x": 10.23,
+          "y": 1.28,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hammerhead-*bronze|game:hammer-*bronze",
+              "text": "objective-line-bronze-hammer-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-axe",
+          "x": 9.11,
+          "y": -2.06,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axehead-*bronze|game:axe-*bronze",
+              "text": "objective-line-bronze-axe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-knife",
+          "x": 7.72,
+          "y": -2.02,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:knifeblade-*bronze|game:knife-*bronze",
+              "text": "objective-line-bronze-knife-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-shovel",
+          "x": 9.11,
+          "y": 2.06,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shovelhead-*bronze|game:shovel-*bronze",
+              "text": "objective-line-bronze-shovel-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-hoe",
+          "x": 7.72,
+          "y": 2.02,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoehead-*bronze|game:hoe-*bronze",
+              "text": "objective-line-bronze-hoe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-falx",
+          "x": 6.36,
+          "y": -1.6,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bladehead-falx-*bronze|game:blade-falx-*bronze",
+              "text": "objective-line-bronze-falx-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-spear",
+          "x": 6.36,
+          "y": -2.5,
+          "shape": "square",
+          "requires": [
+            "bronze-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:spearhead-*bronze|game:spear-*bronze",
+              "text": "objective-line-bronze-spear-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-ingots",
+          "x": 6.36,
+          "y": 3.19,
+          "shape": "square",
+          "requires": [
+            "bronze-bronze"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 4,
+              "code": "game:ingot-*bronze",
+              "text": "objective-line-bronze-ingots-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-tinbronze",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-anvil",
+          "x": 8.17,
+          "y": 3.19,
+          "shape": "square",
+          "requires": [
+            "bronze-ingots"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:anvil-*bronze",
+              "text": "objective-line-bronze-anvil-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "bronze-smith",
+          "x": 10.29,
+          "y": 4.72,
+          "shape": "square",
+          "requires": [
+            "bronze-anvil",
+            "bronze-hammer"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "anvil-*bronze",
+              "text": "objective-line-bronze-smith-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "forge",
+              "text": "objective-line-bronze-smith-1"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hammer-*",
+              "text": "objective-line-bronze-smith-2"
+            },
+            {
+              "type": "obtain",
+              "code": "game:ingot-*bronze",
+              "text": "objective-line-bronze-smith-3"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            },
+            {
+              "code": "game:ingot-tinbronze",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "bronze-saw",
+          "x": 12.41,
+          "y": 2.22,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:sawblade-*bronze|game:saw-*bronze",
+              "text": "objective-line-bronze-saw-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-chisel",
+          "x": 12.41,
+          "y": 3.06,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:chiselhead-*bronze|game:chisel-*bronze",
+              "text": "objective-line-bronze-chisel-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-shears",
+          "x": 12.41,
+          "y": 3.89,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shears-*bronze",
+              "text": "objective-line-bronze-shears-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-scythe",
+          "x": 12.41,
+          "y": 4.72,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:scythehead-*bronze|game:scythe-*bronze",
+              "text": "objective-line-bronze-scythe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-plates",
+          "x": 12.41,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalplate-*bronze",
+              "text": "objective-line-bronze-plates-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-lantern",
+          "x": 14.23,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "bronze-plates"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "filter": "material=*bronze",
+              "code": "game:lantern-*",
+              "text": "objective-text-bronzelantern"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-chain",
+          "x": 12.41,
+          "y": 6.39,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalchain-*bronze",
+              "text": "objective-line-bronze-chain-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-chainarm",
+          "x": 14.23,
+          "y": 6.39,
+          "shape": "square",
+          "requires": [
+            "bronze-chain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-chain-*bronze",
+              "text": "objective-line-bronze-chainarm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-scales",
+          "x": 12.41,
+          "y": 7.22,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalscale-*bronze",
+              "text": "objective-line-bronze-scales-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-scalearm",
+          "x": 14.23,
+          "y": 7.22,
+          "shape": "square",
+          "requires": [
+            "bronze-scales"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-scale-*bronze",
+              "text": "objective-line-bronze-scalearm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-arrow",
+          "x": 12.41,
+          "y": 8.06,
+          "shape": "square",
+          "requires": [
+            "bronze-smith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:arrowhead-*bronze",
+              "text": "objective-line-bronze-arrow-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "bronze-master",
+          "x": 17.86,
+          "y": 3.89,
+          "shape": "square",
+          "requires": [
+            "bronze-iron",
+            "bronze-deep",
+            "bronze-saw",
+            "bronze-chisel",
+            "bronze-shears",
+            "bronze-scythe",
+            "bronze-lantern",
+            "bronze-chainarm",
+            "bronze-scalearm",
+            "bronze-arrow"
+          ],
+          "rail": 16.19,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:hammer-tinbronze",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-tinbronze",
+              "count": 8
+            },
+            {
+              "code": "game:charcoal",
+              "count": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "iron",
+      "quests": [
+        {
+          "code": "iron-crush",
+          "x": 1.97,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "bronze-iron"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 20,
+              "code": "game:nugget-limonite|game:nugget-hematite|game:nugget-magnetite",
+              "text": "objective-line-iron-crush-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-fireclay",
+          "x": 0.0,
+          "y": 1.04,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clay-fire"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-bloomery",
+          "x": 2.42,
+          "y": 1.04,
+          "shape": "square",
+          "requires": [
+            "iron-fireclay"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "bloomerybase*|bloomery*",
+              "text": "objective-line-iron-bloomery-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-fuel",
+          "x": 2.42,
+          "y": -1.04,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 40,
+              "code": "game:charcoal"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:charcoal",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "code": "iron-bloom",
+          "x": 4.84,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "iron-crush",
+            "iron-bloomery",
+            "iron-fuel"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ironbloom"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "iron-work",
+          "x": 6.96,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "iron-bloom"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ingot-iron"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-iron",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-flux",
+          "x": 6.96,
+          "y": -1.04,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:powder-borax|game:borax|game:crushed-borax|game:powderedborax",
+              "text": "objective-line-iron-flux-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-ianvil",
+          "x": 9.08,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "iron-work",
+            "iron-flux"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:anvil-iron"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "iron-tools",
+          "x": 13.02,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "iron-ianvil"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "anvil-*",
+              "text": "objective-line-iron-tools-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "forge",
+              "text": "objective-line-iron-tools-1"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hammer-*",
+              "text": "objective-line-iron-tools-2"
+            },
+            {
+              "type": "obtain",
+              "code": "game:ingot-iron",
+              "text": "objective-line-iron-tools-3"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            },
+            {
+              "code": "game:ingot-iron",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "iron-arms",
+          "x": 13.02,
+          "y": 2.5,
+          "shape": "square",
+          "requires": [
+            "iron-ianvil"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "anvil-*",
+              "text": "objective-line-iron-arms-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "forge",
+              "text": "objective-line-iron-arms-1"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hammer-*",
+              "text": "objective-line-iron-arms-2"
+            },
+            {
+              "type": "obtain",
+              "count": 2,
+              "code": "game:ingot-iron",
+              "text": "objective-line-iron-arms-3"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            },
+            {
+              "code": "game:ingot-iron",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "iron-pickaxe",
+          "x": 15.21,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pickaxehead-*iron|game:pickaxe-*iron",
+              "text": "objective-line-iron-pickaxe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-propick",
+          "x": 14.77,
+          "y": -4.2,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:prospectingpickhead-*iron|game:prospectingpick-*iron",
+              "text": "objective-line-iron-propick-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-hammer",
+          "x": 14.77,
+          "y": -1.63,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hammerhead-*iron|game:hammer-*iron",
+              "text": "objective-line-iron-hammer-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-axe",
+          "x": 13.65,
+          "y": -4.98,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axehead-*iron|game:axe-*iron",
+              "text": "objective-line-iron-axe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-knife",
+          "x": 12.26,
+          "y": -4.94,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:knifeblade-*iron|game:knife-*iron",
+              "text": "objective-line-iron-knife-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-shovel",
+          "x": 13.65,
+          "y": -0.85,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shovelhead-*iron|game:shovel-*iron",
+              "text": "objective-line-iron-shovel-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-hoe",
+          "x": 12.26,
+          "y": -0.9,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoehead-*iron|game:hoe-*iron",
+              "text": "objective-line-iron-hoe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-saw",
+          "x": 10.9,
+          "y": -4.51,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:sawblade-*iron|game:saw-*iron",
+              "text": "objective-line-iron-saw-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-scythe",
+          "x": 10.9,
+          "y": -5.42,
+          "shape": "square",
+          "requires": [
+            "iron-tools"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:scythehead-*iron|game:scythe-*iron",
+              "text": "objective-line-iron-scythe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-falx",
+          "x": 15.74,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bladehead-falx-*iron|game:blade-falx-*iron",
+              "text": "objective-line-iron-falx-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-spear",
+          "x": 15.74,
+          "y": 1.67,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:spearhead-*iron|game:spear-*iron",
+              "text": "objective-line-iron-spear-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-arrow",
+          "x": 15.74,
+          "y": 2.5,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:arrowhead-*iron",
+              "text": "objective-line-iron-arrow-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-chain",
+          "x": 15.74,
+          "y": 3.33,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalchain-*iron",
+              "text": "objective-line-iron-chain-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-chainarm",
+          "x": 17.71,
+          "y": 3.33,
+          "shape": "square",
+          "requires": [
+            "iron-chain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-chain-*iron",
+              "text": "objective-line-iron-chainarm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-scales",
+          "x": 15.74,
+          "y": 4.17,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalscale-*iron",
+              "text": "objective-line-iron-scales-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-scalearm",
+          "x": 17.71,
+          "y": 4.17,
+          "shape": "square",
+          "requires": [
+            "iron-scales"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-scale-*iron",
+              "text": "objective-line-iron-scalearm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-plates",
+          "x": 15.74,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "iron-arms"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalplate-*iron",
+              "text": "objective-line-iron-plates-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-platearm",
+          "x": 17.71,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "iron-plates"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-plate-*iron",
+              "text": "objective-line-iron-platearm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-rbrick",
+          "x": 0.0,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-fireclay"
+          ],
+          "noLine": [
+            "iron-fireclay"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:refractorybrick-fired-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-fdoor",
+          "x": 1.97,
+          "y": 6.46,
+          "shape": "square",
+          "requires": [
+            "iron-work"
+          ],
+          "noLine": [
+            "iron-work"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metaldoor-*|game:irondoor*|game:*furnacedoor*",
+              "text": "objective-line-iron-fdoor-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-coffin",
+          "x": 1.97,
+          "y": 8.26,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "stonecoffinsection-*|stonecoffin*",
+              "text": "objective-line-iron-coffin-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-furnace",
+          "x": 4.24,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-rbrick",
+            "iron-fdoor",
+            "iron-coffin"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "refractorybricks-*|refractorybrick*|firebrick*",
+              "text": "objective-line-iron-furnace-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-carb",
+          "x": 6.51,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-furnace",
+            "iron-work"
+          ],
+          "noLine": [
+            "iron-work"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "stonecoffinsection-*",
+              "text": "objective-text-coffin"
+            },
+            {
+              "type": "blocknear",
+              "code": "stonecoffinlid-*",
+              "text": "objective-text-coffinlid"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-blister",
+          "x": 8.48,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-carb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ingot-blistersteel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "iron-steel",
+          "x": 10.44,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-blister"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:ingot-steel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "code": "iron-sanvil",
+          "x": 12.41,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-steel"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:anvil-steel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "code": "iron-ssmith",
+          "x": 14.38,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-sanvil"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "anvil-iron|anvil-steel|anvil-meteoriciron",
+              "text": "objective-line-iron-ssmith-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "forge",
+              "text": "objective-line-iron-ssmith-1"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hammer-*",
+              "text": "objective-line-iron-ssmith-2"
+            },
+            {
+              "type": "obtain",
+              "code": "game:ingot-steel",
+              "text": "objective-line-iron-ssmith-3"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 6
+            },
+            {
+              "code": "game:ingot-steel",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "iron-spick",
+          "x": 16.65,
+          "y": 6.53,
+          "shape": "square",
+          "requires": [
+            "iron-ssmith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pickaxehead-steel|game:pickaxe-steel",
+              "text": "objective-line-iron-spick-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-saxe",
+          "x": 16.65,
+          "y": 7.36,
+          "shape": "square",
+          "requires": [
+            "iron-ssmith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:axehead-steel|game:axe-*steel",
+              "text": "objective-line-iron-saxe-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-sfalx",
+          "x": 16.65,
+          "y": 8.19,
+          "shape": "square",
+          "requires": [
+            "iron-ssmith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bladehead-falx-steel|game:blade-falx-steel",
+              "text": "objective-line-iron-sfalx-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-splates",
+          "x": 16.65,
+          "y": 9.03,
+          "shape": "square",
+          "requires": [
+            "iron-ssmith"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:metalplate-steel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-sarm",
+          "x": 18.62,
+          "y": 9.03,
+          "shape": "square",
+          "requires": [
+            "iron-splates"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-plate-*steel",
+              "text": "objective-line-iron-sarm-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "iron-master",
+          "x": 23.01,
+          "y": 2.78,
+          "shape": "square",
+          "requires": [
+            "iron-pickaxe",
+            "iron-propick",
+            "iron-falx",
+            "iron-spear",
+            "iron-arrow",
+            "iron-chainarm",
+            "iron-scalearm",
+            "iron-platearm",
+            "iron-spick",
+            "iron-saxe",
+            "iron-sfalx",
+            "iron-sarm"
+          ],
+          "rail": 21.19,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 15
+            },
+            {
+              "code": "game:hammer-steel",
+              "count": 1
+            },
+            {
+              "code": "game:ingot-steel",
+              "count": 4
+            },
+            {
+              "code": "game:charcoal",
+              "count": 32
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

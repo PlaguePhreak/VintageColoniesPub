@@ -1,0 +1,38 @@
+{
+	"code": "hut-farmer",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "farmer",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a raised bed of ripening crops, a hay bale with a hoe and a seed sack.
+	"shape": { "base": "createacolony:block/hut-farmer" },
+	"textures": {
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"farmland": { "base": "game:block/soil/ferthigh" },
+		"hay": { "base": "game:block/hay/normal-side" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leaf": { "base": "game:block/cloth/basic/green" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"soil": { "base": "game:block/soil/fertmedium" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

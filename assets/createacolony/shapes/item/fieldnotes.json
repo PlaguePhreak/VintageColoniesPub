@@ -1,0 +1,623 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"cover": "createacolony:item/books/notes-cover",
+		"coverfront": "createacolony:item/books/notes-front",
+		"coverback": "createacolony:item/books/notes-cover",
+		"pages": "createacolony:item/books/pages",
+		"twine": "game:block/cloth/reedrope",
+		"charcoal": "game:block/coal/charcoal"
+	},
+	"elements": [
+		{
+			"name": "CoverBottom",
+			"from": [
+				4,
+				0,
+				3
+			],
+			"to": [
+				12,
+				0.5,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						15.5,
+						12,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						15.5,
+						12,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#cover",
+					"uv": [
+						3,
+						15.5,
+						13,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#cover",
+					"uv": [
+						3,
+						15.5,
+						13,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						3,
+						12,
+						13
+					]
+				},
+				"down": {
+					"texture": "#coverback",
+					"uv": [
+						4,
+						3,
+						12,
+						13
+					]
+				}
+			}
+		},
+		{
+			"name": "Pages",
+			"from": [
+				4.3,
+				0.5,
+				3.5
+			],
+			"to": [
+				11.5,
+				1.5,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#pages",
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					]
+				},
+				"south": {
+					"texture": "#pages",
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					]
+				},
+				"east": {
+					"texture": "#pages",
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					]
+				},
+				"west": {
+					"texture": "#pages",
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					]
+				}
+			}
+		},
+		{
+			"name": "CoverTop",
+			"from": [
+				4,
+				1.5,
+				3
+			],
+			"to": [
+				12,
+				2,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						14,
+						12,
+						14.5
+					]
+				},
+				"south": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						14,
+						12,
+						14.5
+					]
+				},
+				"east": {
+					"texture": "#cover",
+					"uv": [
+						3,
+						14,
+						13,
+						14.5
+					]
+				},
+				"west": {
+					"texture": "#cover",
+					"uv": [
+						3,
+						14,
+						13,
+						14.5
+					]
+				},
+				"up": {
+					"texture": "#coverfront",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#cover",
+					"uv": [
+						4,
+						3,
+						12,
+						13
+					]
+				}
+			}
+		},
+		{
+			"name": "Spine",
+			"from": [
+				3.5,
+				0,
+				3
+			],
+			"to": [
+				4,
+				2,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#cover",
+					"uv": [
+						0,
+						0,
+						1,
+						6
+					]
+				},
+				"south": {
+					"texture": "#cover",
+					"uv": [
+						0,
+						0,
+						1,
+						6
+					]
+				},
+				"east": {
+					"texture": "#cover",
+					"uv": [
+						3,
+						14,
+						13,
+						16
+					]
+				},
+				"west": {
+					"texture": "#cover",
+					"uv": [
+						0,
+						6,
+						16,
+						10
+					]
+				},
+				"up": {
+					"texture": "#cover",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				},
+				"down": {
+					"texture": "#cover",
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "TwineTop",
+			"from": [
+				3.4,
+				2,
+				7.6
+			],
+			"to": [
+				12.1,
+				2.15,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						13.85,
+						12.1,
+						14.0
+					]
+				},
+				"south": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						13.85,
+						12.1,
+						14.0
+					]
+				},
+				"east": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						13.85,
+						8.4,
+						14.0
+					]
+				},
+				"west": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						13.85,
+						8.4,
+						14.0
+					]
+				},
+				"up": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						7.6,
+						12.1,
+						8.4
+					]
+				},
+				"down": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						7.6,
+						12.1,
+						8.4
+					]
+				}
+			}
+		},
+		{
+			"name": "TwineBottom",
+			"from": [
+				3.4,
+				-0.15,
+				7.6
+			],
+			"to": [
+				12.1,
+				0,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						0,
+						12.1,
+						0.15
+					]
+				},
+				"south": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						0,
+						12.1,
+						0.15
+					]
+				},
+				"east": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						0,
+						8.4,
+						0.15
+					]
+				},
+				"west": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						0,
+						8.4,
+						0.15
+					]
+				},
+				"up": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						7.6,
+						12.1,
+						8.4
+					]
+				},
+				"down": {
+					"texture": "#twine",
+					"uv": [
+						3.4,
+						7.6,
+						12.1,
+						8.4
+					]
+				}
+			}
+		},
+		{
+			"name": "TwineEnd",
+			"from": [
+				12,
+				-0.15,
+				7.6
+			],
+			"to": [
+				12.15,
+				2.15,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#twine",
+					"uv": [
+						12,
+						13.7,
+						12.15,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#twine",
+					"uv": [
+						12,
+						13.7,
+						12.15,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						13.7,
+						8.4,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#twine",
+					"uv": [
+						7.6,
+						13.7,
+						8.4,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#twine",
+					"uv": [
+						12,
+						7.6,
+						12.15,
+						8.4
+					]
+				},
+				"down": {
+					"texture": "#twine",
+					"uv": [
+						12,
+						7.6,
+						12.15,
+						8.4
+					]
+				}
+			}
+		},
+		{
+			"name": "TwineKnot",
+			"from": [
+				11.8,
+				2,
+				7.3
+			],
+			"to": [
+				12.6,
+				2.4,
+				8.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#twine",
+					"uv": [
+						11.8,
+						13.6,
+						12.6,
+						14.0
+					]
+				},
+				"south": {
+					"texture": "#twine",
+					"uv": [
+						11.8,
+						13.6,
+						12.6,
+						14.0
+					]
+				},
+				"east": {
+					"texture": "#twine",
+					"uv": [
+						7.3,
+						13.6,
+						8.7,
+						14.0
+					]
+				},
+				"west": {
+					"texture": "#twine",
+					"uv": [
+						7.3,
+						13.6,
+						8.7,
+						14.0
+					]
+				},
+				"up": {
+					"texture": "#twine",
+					"uv": [
+						11.8,
+						7.3,
+						12.6,
+						8.7
+					]
+				},
+				"down": {
+					"texture": "#twine",
+					"uv": [
+						11.8,
+						7.3,
+						12.6,
+						8.7
+					]
+				}
+			}
+		},
+		{
+			"name": "Charcoal",
+			"from": [
+				5,
+				2.15,
+				9.5
+			],
+			"to": [
+				11.5,
+				2.75,
+				10.1
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						5,
+						13.25,
+						11.5,
+						13.85
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						5,
+						13.25,
+						11.5,
+						13.85
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						9.5,
+						13.25,
+						10.1,
+						13.85
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						9.5,
+						13.25,
+						10.1,
+						13.85
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						5,
+						9.5,
+						11.5,
+						10.1
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						5,
+						9.5,
+						11.5,
+						10.1
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				2,
+				9.8
+			],
+			"rotationY": 12
+		}
+	]
+}

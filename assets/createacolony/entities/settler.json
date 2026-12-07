@@ -1,0 +1,141 @@
+{
+	"code": "settler",
+	"class": "EntitySettler",
+	"variantGroups": [{ "code": "sex", "states": ["male", "female"] }],
+	"canClimb": true,
+	"eyeHeight": 1.6,
+	"hitboxSize": { "x": 0.6, "y": 1.85 },
+	"deadHitboxSize": { "x": 0.75, "y": 0.5 },
+	// SettlerLooks (src/Settlers/SettlerLooks.cs) copies the player's model, textures and skin parts
+	// (the player character creator) in here when the game loads, and adds the "extraskinnable" behavior.
+	// What is written below is only the fallback if the player's entity cannot be read.
+	"attributes": {
+		"mainTextureCode": "skin1",
+		// 0.216.1 (PlaguePhreak): an animal a settler kills drops full meat and hides, as for a player. The game cuts
+		// any kill by a creature to its killer's deathByMultiplier (0.4 when the killer has none).
+		"deathByMultiplier": 1
+	},
+	"client": {
+		"renderer": "Shape",
+		// Humanoid model from VS Village (MIT), see THIRD_PARTY_NOTICES.md. Uses vanilla skin textures.
+		"shape": { "base": "createacolony:entity/humanoid/settler-{sex}" },
+		"textures": { "skin1": { "base": "game:entity/humanoid/villagerbody/skin/normal3" } },
+		"behaviors": [
+			{ "code": "settlerhands" },
+			{ "code": "seraphinventory" },
+			{ "code": "nametag", "showtagonlywhentargeted": true },
+			{ "code": "repulseagents" },
+			{ "code": "controlledphysics", "stepHeight": 1.1 },
+			{ "code": "interpolateposition" }
+		],
+		"animations": [
+			{ "code": "idle", "animation": "balanced-idle", "blendMode": "average", "triggeredBy": { "defaultAnim": true } },
+			{ "code": "walk", "animation": "balanced-walk", "blendMode": "average" },
+			{ "code": "sleep", "animation": "balanced-lie", "blendMode": "average", "weight": 10 },
+			{ "code": "shelter", "animation": "balanced-sitfloor", "blendMode": "average", "weight": 10 },
+			{ "code": "eat", "animation": "balanced-holdbelly-idle", "blendMode": "average", "weight": 5 },
+			{ "code": "build", "animation": "balanced-hit", "blendMode": "average", "weight": 5 },
+			{ "code": "die", "animation": "balanced-die", "animationSpeed": 1.75, "weight": 10, "blendMode": "addAverage" },
+			{ "code": "hurt", "animation": "balanced-hurt", "animationSpeed": 2, "blendMode": "addAverage" }
+		]
+	},
+	"server": {
+		"behaviors": [
+			{ "code": "settlerhands" },
+			{ "code": "seraphinventory" },
+			{ "code": "nametag", "showtagonlywhentargeted": true },
+			{ "code": "repulseagents" },
+			{ "code": "controlledphysics", "stepHeight": 1.1 },
+			{ "code": "health", "currenthealth": 20, "maxhealth": 20 },
+			{ "code": "colonycitizen" },
+			{ "code": "settlerneeds" },
+			{
+				"code": "taskai",
+				"aitasks": [
+					// Highest priority wins. Job work sits between eating and wandering; each job task only runs for its own job.
+					// Runs from a creature that hurt it (not guards): home or to a guard, see AiTaskSettlerFlee.
+					// Armed, with no guard near: fights the creature that hurt it instead of running, see AiTaskSettlerDefend.
+					{ "code": "settlerdefend", "animation": "sprint", "priority": 3.6, "movespeed": 0.03 },
+					{ "code": "settlerflee", "animation": "sprint", "priority": 3.5, "movespeed": 0.034 },
+					// Badly hurt (not guards, who pull back to their tower): goes home to bed until healed, see AiTaskSettlerRecover.
+					{ "code": "settlerrecover", "animation": "walk", "priority": 3.2, "movespeed": 0.016 },
+					// A fire on the colony's land: settlers near it put it out with a watering can, see AiTaskSettlerFirefight.
+					{ "code": "settlerfirefight", "animation": "sprint", "priority": 3.1, "movespeed": 0.03 },
+					// Freezing (cold for hours): goes to warm up by a fire, see AiTaskSettlerWarmUp (0.210.4).
+					{ "code": "settlerwarmup", "animation": "walk", "priority": 2.9, "movespeed": 0.02 },
+					// In a raid with "Militia fights raids" on: armed settlers gather at the Town Hall and fight (0.214.0), see AiTaskSettlerMilitia.
+					{ "code": "settlermilitia", "animation": "sprint", "priority": 3.05, "movespeed": 0.03 },
+					{ "code": "settlershelter", "animation": "walk", "priority": 3.0, "movespeed": 0.025 },
+					{ "code": "settlerwatch", "animation": "walk", "priority": 2.05, "movespeed": 0.02 },
+					{ "code": "settlersleep", "animation": "walk", "priority": 2.0, "movespeed": 0.018 },
+					{ "code": "settlereat", "animation": "walk", "priority": 1.5, "movespeed": 0.02 },
+					// A light to carry in the dark: a free lantern, else a torch, from the hut or the warehouse, see AiTaskSettlerLight.
+					{ "code": "settlerlight", "animation": "walk", "priority": 1.4, "movespeed": 0.02 },
+					// D2 (PlaguePhreak 6 Dec): a cracked vessel within 8 blocks of a settler out working is broken and its loot taken to storage, see AiTaskSettlerLoot.
+					{ "code": "settlerloot", "animation": "walk", "priority": 1.35, "movespeed": 0.02 },
+					// Now and then: put up a painting, rack or shelf at home (any settler near home), see AiTaskSettlerDecorate.
+					{ "code": "settlerdecorate", "animation": "walk", "priority": 1.3, "movespeed": 0.02 },
+					// On a service day: go to the Church for the service (AiTaskSettlerWorship).
+					{ "code": "settlerworship", "animation": "walk", "priority": 1.28, "movespeed": 0.02 },
+					{ "code": "settlertavern", "animation": "walk", "priority": 1.27, "movespeed": 0.02 },
+					// Settlers without a job: look after their home first, then help with hauling (settlercourier).
+					{ "code": "settlerchores", "animation": "walk", "priority": 1.25, "movespeed": 0.02 },
+					{ "code": "settlercourier", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerbuilder", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerforester", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerfarmer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerpotter", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlercook", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerprospector", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerminer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerprospectorminer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerquarrier", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlersmelter", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerblacksmith", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerarmourer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerweaponsmith", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlersawyer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlercraftsman", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlertailor", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerjeweller", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerminter", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlermarkettrader", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlertavernkeeper", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerresearcher", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerhealer", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerpriest", "animation": "walk", "priority": 1.2, "movespeed": 0.018 },
+					{ "code": "settlerexplorer", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlergatherer", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerhunter", "animation": "walk", "priority": 1.2, "movespeed": 0.025 },
+					{ "code": "settlerbutcher", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerchickenherder", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerswineherd", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlershepherd", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlergoatherd", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerherdsman", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlertanner", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerbeekeeper", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerundertaker", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlercharcoalburner", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerstonemason", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerfletcher", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerbaker", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerfisher", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlercomposter", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlerteacher", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					// 0.217.8: the Cook's Apprentice (grown settlers with that job).
+					{ "code": "settlerapprentice", "animation": "walk", "priority": 1.2, "movespeed": 0.022 },
+					{ "code": "settlerguard", "animation": "walk", "priority": 1.2, "movespeed": 0.024 },
+					{ "code": "settlerbailiff", "animation": "walk", "priority": 1.2, "movespeed": 0.02 },
+					{ "code": "settlervisitor", "animation": "walk", "priority": 1.1, "movespeed": 0.02 },
+					// Not the game's "wander": it walks straight into walls and teleports settlers back to where they spawned.
+					// Nothing else to do: swap torches that went out or burned out, see AiTaskSettlerTorchCare.
+					{ "code": "settlertorchcare", "animation": "walk", "priority": 1.05, "movespeed": 0.02 },
+					{ "code": "settleridle", "priority": 1.0, "movespeed": 0.012, "animation": "walk", "strollRadius": 6 },
+					{ "code": "lookaround", "priority": 0.5 }
+				]
+			}
+		]
+	},
+	"sounds": {}
+}

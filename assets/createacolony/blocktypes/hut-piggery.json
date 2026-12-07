@@ -1,0 +1,33 @@
+{
+	"code": "hut-piggery",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "piggery",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Piggery. Scene model (0.225.0, tools/models/hut_scenes.py): a feed trough and a piglet.
+	"shape": { "base": "createacolony:block/hut-piggery" },
+	"textures": {
+		"black": { "base": "game:block/black" },
+		"earth": { "base": "game:block/soil/fertlow" },
+		"feed": { "base": "game:block/wood/trough/large/grain-mixed" },
+		"pig": { "base": "createacolony:block/scenes/pig" },
+		"pinkdark": { "base": "createacolony:block/scenes/pig-dark" },
+		"trough": { "base": "game:block/wood/trough/large/wood" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

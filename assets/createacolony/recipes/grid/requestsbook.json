@@ -1,0 +1,11 @@
+{
+	// Colony Requests Book (0.219.0, PlaguePhreak): the same cost as a book in the game, 2 leather and 8 parchment.
+	"ingredientPattern": "L,P,L",
+	"ingredients": {
+		"L": { "type": "item", "code": "game:leather-normal-*" },
+		"P": { "type": "item", "code": "game:paper-parchment", "quantity": 8 }
+	},
+	"width": 1,
+	"height": 3,
+	"output": { "type": "item", "code": "createacolony:requestsbook" }
+}

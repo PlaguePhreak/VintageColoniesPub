@@ -1,0 +1,13 @@
+{
+	// The Royal Mint only exists with the Coinage mod (0.177.0): patches/coinage.json turns this recipe on.
+	// The comment sits inside the object: a comment before the { makes the game's patcher read the comment as the file (0.225.1).
+	"enabled": false,
+	"ingredientPattern": "PXP,PXP,PPP",
+	"ingredients": {
+		"P": { "type": "item", "code": "game:plank-*" },
+		"X": { "type": "item", "code": "game:ingot-copper" }
+	},
+	"width": 3,
+	"height": 3,
+	"output": { "type": "block", "code": "createacolony:hut-mint" }
+}

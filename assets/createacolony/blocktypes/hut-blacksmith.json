@@ -1,0 +1,36 @@
+{
+	"code": "hut-blacksmith",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "blacksmith",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Blacksmith's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): an anvil on a stump with a glowing bar in tongs, a hammer, a quench bucket and coal.
+	"shape": { "base": "createacolony:block/hut-blacksmith" },
+	"textures": {
+		"anvil": { "base": "game:block/metal/anvil/iron" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"barrel": { "base": "game:block/wood/barrel/sides" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"charcoal": { "base": "game:block/coal/charcoal" },
+		"ember": { "base": "game:block/coal/ember" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

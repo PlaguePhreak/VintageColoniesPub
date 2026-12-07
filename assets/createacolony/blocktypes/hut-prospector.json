@@ -1,0 +1,41 @@
+{
+	"code": "hut-prospector",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "prospector",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Prospector's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a stump with rock samples and a sieve, a pan of gravel with nuggets, a pick and a sample sack.
+	"shape": { "base": "createacolony:block/hut-prospector" },
+	"textures": {
+		"andesite": { "base": "game:block/stone/rock/andesite1" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"copper": { "base": "game:block/metal/ingot/copper" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"gold": { "base": "game:block/metal/ingot/gold" },
+		"gravel": { "base": "game:block/stone/gravel/granite" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"ore": { "base": "createacolony:block/scenes/ore" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"stone": { "base": "game:block/stone/rock/granite1" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

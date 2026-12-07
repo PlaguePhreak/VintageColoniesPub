@@ -1,0 +1,37 @@
+{
+	"code": "hut-gatherer",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "gatherer",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a stump with a basket of berries, mushrooms and a flower.
+	"shape": { "base": "createacolony:block/hut-gatherer" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"brown": { "base": "game:block/cloth/linen/brown" },
+		"gold": { "base": "game:block/metal/ingot/gold" },
+		"leaf": { "base": "game:block/cloth/basic/green" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

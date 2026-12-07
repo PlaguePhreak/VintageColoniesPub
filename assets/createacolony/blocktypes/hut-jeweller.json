@@ -1,0 +1,40 @@
+{
+	"code": "hut-jeweller",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "jeweller",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Jeweller's Workshop. Scene model (0.225.0, tools/models/hut_scenes.py): a small table with a velvet cloth, a cut gem, a ruby ring, a magnifier and a jewel box.
+	"shape": { "base": "createacolony:block/hut-jeweller" },
+	"textures": {
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"candle": { "base": "game:block/candle" },
+		"chest": { "base": "game:block/wood/chest/aged/sides" },
+		"chestlid": { "base": "game:block/wood/chest/aged/lid" },
+		"ember": { "base": "game:block/coal/ember" },
+		"emerald": { "base": "game:block/stone/gem/emerald" },
+		"gold": { "base": "game:block/metal/ingot/gold" },
+		"legs": { "base": "game:block/wood/table/aged/legs" },
+		"quartz": { "base": "game:block/stone/gem/quartz" },
+		"ruby": { "base": "game:block/stone/gem/ruby" },
+		"tableside": { "base": "game:block/wood/table/aged/sides" },
+		"tabletop": { "base": "game:block/wood/table/aged/top" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

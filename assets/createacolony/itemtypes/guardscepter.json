@@ -1,0 +1,11 @@
+{
+	"code": "guardscepter",
+	"class": "ItemGuardScepter",
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"maxstacksize": 1,
+	"shape": { "base": "createacolony:item/guardscepter" },
+	"guiTransform": { "rotation": { "x": 0, "y": 0, "z": -45 }, "origin": { "x": 0.5, "y": 0.5, "z": 0.5 }, "scale": 2.2 },
+	"fpHandTransform": { "translation": { "x": 0, "y": 0.1, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": 1.6 },
+	"tpHandTransform": { "translation": { "x": -0.8, "y": -0.1, "z": -0.6 }, "rotation": { "x": 0, "y": 0, "z": -20 }, "scale": 0.8 },
+	"groundTransform": { "rotation": { "x": 90, "y": 0, "z": 0 }, "origin": { "x": 0.5, "y": 0.5, "z": 0.5 }, "scale": 2 }
+}

@@ -1,0 +1,37 @@
+{
+	"code": "hut-hunter",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "hunter",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Hunter's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a rack with a hunting bow and antlers, a quiver of arrows and a deer pelt on the ground.
+	"shape": { "base": "createacolony:block/hut-hunter" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bone": { "base": "game:block/creature/bone" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"fur": { "base": "game:block/cloth/fur/brown" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

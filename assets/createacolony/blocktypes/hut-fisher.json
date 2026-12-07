@@ -1,0 +1,60 @@
+{
+	"code": "hut-fisher",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "fisher",
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": {
+			"hut": 25
+		},
+		"quantityColumns": {
+			"hut": 5
+		},
+		"dialogTitleLangCode": {
+			"hut": "createacolony:hut-storage"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"vintagecolonies": [
+			"*"
+		]
+	},
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Fisher's Hut. Its storage holds the fishing pole and the bait. Scene model (0.225.0, tools/models/hut_scenes.py): a barrel with fish on its lid, a propped fishing rod with a fish on the line, and a creel of fish.
+	"shape": {
+		"base": "createacolony:block/hut-fisher"
+	},
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"barrel": { "base": "game:block/wood/barrel/sides" },
+		"barreltop": { "base": "game:block/wood/barrel/top-lid" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"fish": { "base": "createacolony:block/scenes/fish" },
+		"leather": { "base": "game:block/leather/plain" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"emitSideAo": {
+		"all": false
+	},
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": {
+		"place": "game:block/planks",
+		"break": "game:block/planks",
+		"hit": "game:block/planks"
+	}
+}

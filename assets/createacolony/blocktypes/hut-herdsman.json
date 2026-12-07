@@ -1,0 +1,33 @@
+{
+	"code": "hut-herdsman",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "herdsman",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Herdsman's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a hay bale with a shepherd's crook, a cow bell and a coiled halter rope.
+	"shape": { "base": "createacolony:block/hut-herdsman" },
+	"textures": {
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"hay": { "base": "game:block/hay/normal-side" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"leather": { "base": "game:block/leather/plain" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"rope": { "base": "game:block/cloth/reedrope" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

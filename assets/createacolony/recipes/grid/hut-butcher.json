@@ -1,0 +1,13 @@
+{
+	// The Butcher's Hut only exists with the Butchering mod (0.225.0, PlaguePhreak 2026-12-07): patches/butchering.json turns this recipe on.
+	// The comment sits inside the object: a comment before the { makes the game's patcher read the comment as the file (0.225.1).
+	"enabled": false,
+	"ingredientPattern": "P_P,PKP,PPP",
+	"ingredients": {
+		"P": { "type": "item", "code": "game:plank-*" },
+		"K": { "type": "item", "code": "game:knife-*", "isTool": true }
+	},
+	"width": 3,
+	"height": 3,
+	"output": { "type": "block", "code": "createacolony:hut-butcher" }
+}

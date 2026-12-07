@@ -1,0 +1,1205 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"altarfront": "game:block/stone/altar/front",
+		"altarside": "game:block/stone/altar/left",
+		"altartop": "game:block/stone/altar/top",
+		"brass": "game:block/metal/ingot/brass",
+		"candle": "game:block/candle",
+		"ember": "game:block/coal/ember",
+		"gold": "game:block/metal/ingot/gold",
+		"ledgercover": "createacolony:item/books/ledger-cover",
+		"oak": "game:block/wood/planks/oak1",
+		"pages": "createacolony:item/books/pages",
+		"red": "game:block/cloth/linen/red",
+		"white": "game:block/cloth/linen/white"
+	},
+	"elements": [
+		{
+			"name": "Altar",
+			"from": [
+				2.4,
+				0,
+				3.6
+			],
+			"to": [
+				13.6,
+				8.6,
+				9.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#altarside",
+					"uv": [
+						2.4,
+						7.4,
+						13.6,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#altarfront",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#altarside",
+					"uv": [
+						3.6,
+						7.4,
+						9.6,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#altarside",
+					"uv": [
+						3.6,
+						7.4,
+						9.6,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#altartop",
+					"uv": [
+						2.4,
+						3.6,
+						13.6,
+						9.6
+					]
+				},
+				"down": {
+					"texture": "#altarside",
+					"uv": [
+						2.4,
+						3.6,
+						13.6,
+						9.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Cloth",
+			"from": [
+				2.0,
+				8.6,
+				3.2
+			],
+			"to": [
+				14.0,
+				9.0,
+				10.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#white",
+					"uv": [
+						2.0,
+						7.0,
+						14.0,
+						7.4
+					]
+				},
+				"south": {
+					"texture": "#white",
+					"uv": [
+						2.0,
+						7.0,
+						14.0,
+						7.4
+					]
+				},
+				"east": {
+					"texture": "#white",
+					"uv": [
+						3.2,
+						7.0,
+						10.0,
+						7.4
+					]
+				},
+				"west": {
+					"texture": "#white",
+					"uv": [
+						3.2,
+						7.0,
+						10.0,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#white",
+					"uv": [
+						2.0,
+						3.2,
+						14.0,
+						10.0
+					]
+				},
+				"down": {
+					"texture": "#white",
+					"uv": [
+						2.0,
+						3.2,
+						14.0,
+						10.0
+					]
+				}
+			}
+		},
+		{
+			"name": "ClothFront",
+			"from": [
+				5.0,
+				5.0,
+				9.8
+			],
+			"to": [
+				11.0,
+				9.0,
+				10.1
+			],
+			"faces": {
+				"north": {
+					"texture": "#red",
+					"uv": [
+						5.0,
+						7.0,
+						11.0,
+						11.0
+					]
+				},
+				"south": {
+					"texture": "#red",
+					"uv": [
+						5.0,
+						7.0,
+						11.0,
+						11.0
+					]
+				},
+				"east": {
+					"texture": "#red",
+					"uv": [
+						9.8,
+						7.0,
+						10.1,
+						11.0
+					]
+				},
+				"west": {
+					"texture": "#red",
+					"uv": [
+						9.8,
+						7.0,
+						10.1,
+						11.0
+					]
+				},
+				"up": {
+					"texture": "#red",
+					"uv": [
+						5.0,
+						9.8,
+						11.0,
+						10.1
+					]
+				},
+				"down": {
+					"texture": "#red",
+					"uv": [
+						5.0,
+						9.8,
+						11.0,
+						10.1
+					]
+				}
+			}
+		},
+		{
+			"name": "ClothTrim",
+			"from": [
+				5.0,
+				5.0,
+				10.1
+			],
+			"to": [
+				11.0,
+				5.6,
+				10.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#gold",
+					"uv": [
+						5.0,
+						10.4,
+						11.0,
+						11.0
+					]
+				},
+				"south": {
+					"texture": "#gold",
+					"uv": [
+						5.0,
+						10.4,
+						11.0,
+						11.0
+					]
+				},
+				"east": {
+					"texture": "#gold",
+					"uv": [
+						10.1,
+						10.4,
+						10.2,
+						11.0
+					]
+				},
+				"west": {
+					"texture": "#gold",
+					"uv": [
+						10.1,
+						10.4,
+						10.2,
+						11.0
+					]
+				},
+				"up": {
+					"texture": "#gold",
+					"uv": [
+						5.0,
+						10.1,
+						11.0,
+						10.2
+					]
+				},
+				"down": {
+					"texture": "#gold",
+					"uv": [
+						5.0,
+						10.1,
+						11.0,
+						10.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Holder1",
+			"from": [
+				2.8,
+				9.0,
+				4.6
+			],
+			"to": [
+				4.4,
+				9.6,
+				6.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#brass",
+					"uv": [
+						2.8,
+						6.4,
+						4.4,
+						7.0
+					]
+				},
+				"south": {
+					"texture": "#brass",
+					"uv": [
+						2.8,
+						6.4,
+						4.4,
+						7.0
+					]
+				},
+				"east": {
+					"texture": "#brass",
+					"uv": [
+						4.6,
+						6.4,
+						6.2,
+						7.0
+					]
+				},
+				"west": {
+					"texture": "#brass",
+					"uv": [
+						4.6,
+						6.4,
+						6.2,
+						7.0
+					]
+				},
+				"up": {
+					"texture": "#brass",
+					"uv": [
+						2.8,
+						4.6,
+						4.4,
+						6.2
+					]
+				},
+				"down": {
+					"texture": "#brass",
+					"uv": [
+						2.8,
+						4.6,
+						4.4,
+						6.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Candle1",
+			"from": [
+				3.1,
+				9.6,
+				4.9
+			],
+			"to": [
+				4.1,
+				14.0,
+				5.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#candle",
+					"uv": [
+						3.1,
+						2.0,
+						4.1,
+						6.4
+					]
+				},
+				"south": {
+					"texture": "#candle",
+					"uv": [
+						3.1,
+						2.0,
+						4.1,
+						6.4
+					]
+				},
+				"east": {
+					"texture": "#candle",
+					"uv": [
+						4.9,
+						2.0,
+						5.9,
+						6.4
+					]
+				},
+				"west": {
+					"texture": "#candle",
+					"uv": [
+						4.9,
+						2.0,
+						5.9,
+						6.4
+					]
+				},
+				"up": {
+					"texture": "#candle",
+					"uv": [
+						3.1,
+						4.9,
+						4.1,
+						5.9
+					]
+				},
+				"down": {
+					"texture": "#candle",
+					"uv": [
+						3.1,
+						4.9,
+						4.1,
+						5.9
+					]
+				}
+			}
+		},
+		{
+			"name": "Flame1",
+			"from": [
+				3.45,
+				14.0,
+				5.25
+			],
+			"to": [
+				3.75,
+				14.8,
+				5.55
+			],
+			"faces": {
+				"north": {
+					"texture": "#ember",
+					"uv": [
+						3.45,
+						1.2,
+						3.75,
+						2.0
+					]
+				},
+				"south": {
+					"texture": "#ember",
+					"uv": [
+						3.45,
+						1.2,
+						3.75,
+						2.0
+					]
+				},
+				"east": {
+					"texture": "#ember",
+					"uv": [
+						5.25,
+						1.2,
+						5.55,
+						2.0
+					]
+				},
+				"west": {
+					"texture": "#ember",
+					"uv": [
+						5.25,
+						1.2,
+						5.55,
+						2.0
+					]
+				},
+				"up": {
+					"texture": "#ember",
+					"uv": [
+						3.45,
+						5.25,
+						3.75,
+						5.55
+					]
+				},
+				"down": {
+					"texture": "#ember",
+					"uv": [
+						3.45,
+						5.25,
+						3.75,
+						5.55
+					]
+				}
+			}
+		},
+		{
+			"name": "Holder2",
+			"from": [
+				11.6,
+				9.0,
+				4.6
+			],
+			"to": [
+				13.2,
+				9.6,
+				6.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#brass",
+					"uv": [
+						11.6,
+						6.4,
+						13.2,
+						7.0
+					]
+				},
+				"south": {
+					"texture": "#brass",
+					"uv": [
+						11.6,
+						6.4,
+						13.2,
+						7.0
+					]
+				},
+				"east": {
+					"texture": "#brass",
+					"uv": [
+						4.6,
+						6.4,
+						6.2,
+						7.0
+					]
+				},
+				"west": {
+					"texture": "#brass",
+					"uv": [
+						4.6,
+						6.4,
+						6.2,
+						7.0
+					]
+				},
+				"up": {
+					"texture": "#brass",
+					"uv": [
+						11.6,
+						4.6,
+						13.2,
+						6.2
+					]
+				},
+				"down": {
+					"texture": "#brass",
+					"uv": [
+						11.6,
+						4.6,
+						13.2,
+						6.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Candle2",
+			"from": [
+				11.9,
+				9.6,
+				4.9
+			],
+			"to": [
+				12.9,
+				14.0,
+				5.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#candle",
+					"uv": [
+						11.9,
+						2.0,
+						12.9,
+						6.4
+					]
+				},
+				"south": {
+					"texture": "#candle",
+					"uv": [
+						11.9,
+						2.0,
+						12.9,
+						6.4
+					]
+				},
+				"east": {
+					"texture": "#candle",
+					"uv": [
+						4.9,
+						2.0,
+						5.9,
+						6.4
+					]
+				},
+				"west": {
+					"texture": "#candle",
+					"uv": [
+						4.9,
+						2.0,
+						5.9,
+						6.4
+					]
+				},
+				"up": {
+					"texture": "#candle",
+					"uv": [
+						11.9,
+						4.9,
+						12.9,
+						5.9
+					]
+				},
+				"down": {
+					"texture": "#candle",
+					"uv": [
+						11.9,
+						4.9,
+						12.9,
+						5.9
+					]
+				}
+			}
+		},
+		{
+			"name": "Flame2",
+			"from": [
+				12.25,
+				14.0,
+				5.25
+			],
+			"to": [
+				12.55,
+				14.8,
+				5.55
+			],
+			"faces": {
+				"north": {
+					"texture": "#ember",
+					"uv": [
+						12.25,
+						1.2,
+						12.55,
+						2.0
+					]
+				},
+				"south": {
+					"texture": "#ember",
+					"uv": [
+						12.25,
+						1.2,
+						12.55,
+						2.0
+					]
+				},
+				"east": {
+					"texture": "#ember",
+					"uv": [
+						5.25,
+						1.2,
+						5.55,
+						2.0
+					]
+				},
+				"west": {
+					"texture": "#ember",
+					"uv": [
+						5.25,
+						1.2,
+						5.55,
+						2.0
+					]
+				},
+				"up": {
+					"texture": "#ember",
+					"uv": [
+						12.25,
+						5.25,
+						12.55,
+						5.55
+					]
+				},
+				"down": {
+					"texture": "#ember",
+					"uv": [
+						12.25,
+						5.25,
+						12.55,
+						5.55
+					]
+				}
+			}
+		},
+		{
+			"name": "BookL",
+			"from": [
+				5.2,
+				9.0,
+				5.2
+			],
+			"to": [
+				8.0,
+				9.6,
+				8.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.0,
+						7.0
+					]
+				},
+				"south": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.0,
+						7.0
+					]
+				},
+				"east": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.8,
+						7.0
+					]
+				},
+				"west": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.8,
+						7.0
+					]
+				},
+				"up": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						5.2,
+						8.0,
+						8.8
+					]
+				},
+				"down": {
+					"texture": "#ledgercover",
+					"uv": [
+						5.2,
+						5.2,
+						8.0,
+						8.8
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				9,
+				7
+			],
+			"rotationZ": 8
+		},
+		{
+			"name": "BookR",
+			"from": [
+				8.0,
+				9.0,
+				5.2
+			],
+			"to": [
+				10.8,
+				9.6,
+				8.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#pages",
+					"uv": [
+						8.0,
+						6.4,
+						10.8,
+						7.0
+					]
+				},
+				"south": {
+					"texture": "#pages",
+					"uv": [
+						8.0,
+						6.4,
+						10.8,
+						7.0
+					]
+				},
+				"east": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.8,
+						7.0
+					]
+				},
+				"west": {
+					"texture": "#pages",
+					"uv": [
+						5.2,
+						6.4,
+						8.8,
+						7.0
+					]
+				},
+				"up": {
+					"texture": "#pages",
+					"uv": [
+						8.0,
+						5.2,
+						10.8,
+						8.8
+					]
+				},
+				"down": {
+					"texture": "#ledgercover",
+					"uv": [
+						8.0,
+						5.2,
+						10.8,
+						8.8
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				9,
+				7
+			],
+			"rotationZ": -8
+		},
+		{
+			"name": "Ribbon",
+			"from": [
+				7.8,
+				6.6,
+				8.6
+			],
+			"to": [
+				8.2,
+				9.4,
+				8.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#red",
+					"uv": [
+						7.8,
+						6.6,
+						8.2,
+						9.4
+					]
+				},
+				"south": {
+					"texture": "#red",
+					"uv": [
+						7.8,
+						6.6,
+						8.2,
+						9.4
+					]
+				},
+				"east": {
+					"texture": "#red",
+					"uv": [
+						8.6,
+						6.6,
+						8.8,
+						9.4
+					]
+				},
+				"west": {
+					"texture": "#red",
+					"uv": [
+						8.6,
+						6.6,
+						8.8,
+						9.4
+					]
+				},
+				"up": {
+					"texture": "#red",
+					"uv": [
+						7.8,
+						8.6,
+						8.2,
+						8.8
+					]
+				},
+				"down": {
+					"texture": "#red",
+					"uv": [
+						7.8,
+						8.6,
+						8.2,
+						8.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Bench",
+			"from": [
+				2.4,
+				2.4,
+				12.0
+			],
+			"to": [
+				13.6,
+				3.4,
+				14.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						2.4,
+						12.6,
+						13.6,
+						13.6
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						2.4,
+						12.6,
+						13.6,
+						13.6
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						12.6,
+						14.6,
+						13.6
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						12.6,
+						14.6,
+						13.6
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						2.4,
+						12.0,
+						13.6,
+						14.6
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						2.4,
+						12.0,
+						13.6,
+						14.6
+					]
+				}
+			}
+		},
+		{
+			"name": "BenchLegL",
+			"from": [
+				3.0,
+				0,
+				12.4
+			],
+			"to": [
+				4.0,
+				2.4,
+				14.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						3.0,
+						13.6,
+						4.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						3.0,
+						13.6,
+						4.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						12.4,
+						13.6,
+						14.2,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						12.4,
+						13.6,
+						14.2,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						3.0,
+						12.4,
+						4.0,
+						14.2
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						3.0,
+						12.4,
+						4.0,
+						14.2
+					]
+				}
+			}
+		},
+		{
+			"name": "BenchLegR",
+			"from": [
+				12.0,
+				0,
+				12.4
+			],
+			"to": [
+				13.0,
+				2.4,
+				14.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						13.6,
+						13.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						13.6,
+						13.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						12.4,
+						13.6,
+						14.2,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						12.4,
+						13.6,
+						14.2,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						12.4,
+						13.0,
+						14.2
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						12.0,
+						12.4,
+						13.0,
+						14.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Cushion",
+			"from": [
+				4.4,
+				3.4,
+				12.4
+			],
+			"to": [
+				11.6,
+				4.0,
+				14.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#red",
+					"uv": [
+						4.4,
+						12.0,
+						11.6,
+						12.6
+					]
+				},
+				"south": {
+					"texture": "#red",
+					"uv": [
+						4.4,
+						12.0,
+						11.6,
+						12.6
+					]
+				},
+				"east": {
+					"texture": "#red",
+					"uv": [
+						12.4,
+						12.0,
+						14.2,
+						12.6
+					]
+				},
+				"west": {
+					"texture": "#red",
+					"uv": [
+						12.4,
+						12.0,
+						14.2,
+						12.6
+					]
+				},
+				"up": {
+					"texture": "#red",
+					"uv": [
+						4.4,
+						12.4,
+						11.6,
+						14.2
+					]
+				},
+				"down": {
+					"texture": "#red",
+					"uv": [
+						4.4,
+						12.4,
+						11.6,
+						14.2
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,62 @@
+{
+	"code": "hut-fletcher",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "fletcher",
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": {
+			"hut": 25
+		},
+		"quantityColumns": {
+			"hut": 5
+		},
+		"dialogTitleLangCode": {
+			"hut": "createacolony:hut-storage"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"vintagecolonies": [
+			"*"
+		]
+	},
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Fletcher's Hut. Its storage holds sticks, flint, feathers and arrowheads. Scene model (0.225.0, tools/models/hut_scenes.py): a basket of arrows with a bow stave leaning on it, feathers on a stump, a bundle of shafts.
+	"shape": {
+		"base": "createacolony:block/hut-fletcher"
+	},
+	"textures": {
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"flint": { "base": "game:block/stone/flint" },
+		"gray": { "base": "game:block/cloth/linen/gray" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"emitSideAo": {
+		"all": false
+	},
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": {
+		"place": "game:block/planks",
+		"break": "game:block/planks",
+		"hit": "game:block/planks"
+	}
+}

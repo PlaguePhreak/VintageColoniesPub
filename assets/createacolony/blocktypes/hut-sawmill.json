@@ -1,0 +1,34 @@
+{
+	"code": "hut-sawmill",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "sawmill",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Sawmill. Scene model (0.225.0, tools/models/hut_scenes.py): a log on two sawhorses with a two-man saw in the cut, sawdust and planks.
+	"shape": { "base": "createacolony:block/hut-sawmill" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

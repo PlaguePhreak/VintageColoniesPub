@@ -1,0 +1,36 @@
+{
+	"code": "hut-chickencoop",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "chickencoop",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Chicken Coop. Scene model (0.225.0, tools/models/hut_scenes.py): a little coop with a ramp, a hen, and a nest box with eggs in the hay.
+	"shape": { "base": "createacolony:block/hut-chickencoop" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"black": { "base": "game:block/black" },
+		"egg": { "base": "game:block/wood/henbox/egg" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"henbox": { "base": "game:block/wood/henbox/sides" },
+		"orange": { "base": "game:block/cloth/linen/orange" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"wool": { "base": "game:block/cloth/wool/white1" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

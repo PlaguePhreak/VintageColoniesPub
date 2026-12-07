@@ -1,0 +1,3 @@
+Put this building's WorldEdit exports here, named level1.json, level2.json and so on up to level5.json.
+Only level 1 needs the Ground floor marker (buried in the ground layer) and the Front of build marker.
+You can delete this text file.

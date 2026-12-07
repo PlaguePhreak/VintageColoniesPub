@@ -1,0 +1,35 @@
+{
+	"code": "hut-apiary",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "apiary",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Apiary. Scene model (0.225.0, tools/models/hut_scenes.py): a straw skep on a stand with bees, a honey pot and a honeycomb.
+	"shape": { "base": "createacolony:block/hut-apiary" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"black": { "base": "game:block/black" },
+		"ceramic": { "base": "game:block/clay/ceramic" },
+		"honey": { "base": "game:block/reed/beehive/honeycomb" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"skep": { "base": "game:block/reed/beehive/hive-reed" },
+		"yellow": { "base": "game:block/cloth/linen/yellow" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

@@ -1,0 +1,36 @@
+{
+	"code": "hut-residence",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "residence",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a small bed with a plaid quilt, a stool with a candle and a rug.
+	"shape": { "base": "createacolony:block/hut-residence" },
+	"textures": {
+		"bedside": { "base": "game:block/wood/bed/normal/side1" },
+		"blanket": { "base": "game:block/wood/bed/normal/blanket/blueplaid-head" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"candle": { "base": "game:block/candle" },
+		"charcoal": { "base": "game:block/coal/charcoal" },
+		"mattress": { "base": "game:block/wood/bed/normal/matress" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

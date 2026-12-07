@@ -1,0 +1,32 @@
+{
+	"code": "hut-school",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "school",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the School. Scene model (0.225.0, tools/models/hut_scenes.py): a slate board with chalk writing on an easel, and a bench with a book and a slate.
+	"shape": { "base": "createacolony:block/hut-school" },
+	"textures": {
+		"ledgercover": { "base": "createacolony:item/books/ledger-cover" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"pages": { "base": "createacolony:item/books/pages" },
+		"slate": { "base": "game:block/stone/rock/slate1" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

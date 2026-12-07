@@ -1,0 +1,35 @@
+{
+	"code": "hut-explorer",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "explorer",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Explorer's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a backpack with a bedroll, a map case, an open map with a compass, a walking stick.
+	"shape": { "base": "createacolony:block/hut-explorer" },
+	"textures": {
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"map": { "base": "createacolony:block/scenes/map" },
+		"paper": { "base": "game:block/cloth/paper/blank-small" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

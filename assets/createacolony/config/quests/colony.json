@@ -1,0 +1,3330 @@
+{
+  "code": "colony",
+  "order": 3,
+  "scope": "colony",
+  "icon": "createacolony:townhall",
+  "chapters": [
+    {
+      "code": "kingdom",
+      "quests": [
+        {
+          "code": "kingdom-q1",
+          "x": 12.93,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "colony"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-h0",
+          "x": 12.93,
+          "y": -5.75,
+          "shape": "hexagon",
+          "requires": [
+            "kingdom-q1"
+          ],
+          "objectives": [
+            {
+              "type": "colony"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q2",
+          "x": 12.93,
+          "y": -7.66,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q3",
+          "x": 12.93,
+          "y": -9.56,
+          "shape": "square",
+          "requires": [
+            "kingdom-q2"
+          ],
+          "icon": "createacolony:hut-builder",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "builder",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "builder",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q17",
+          "x": 12.93,
+          "y": -11.47,
+          "shape": "square",
+          "requires": [
+            "kingdom-q3"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-tax1",
+          "x": 12.93,
+          "y": -13.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-q17"
+          ],
+          "icon": "game:gear-rusty",
+          "objectives": [
+            {
+              "type": "event",
+              "code": "event-bailiff-taxes",
+              "text": "objective-text-firsttaxes"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q18",
+          "x": 12.93,
+          "y": -15.27,
+          "shape": "square",
+          "requires": [
+            "kingdom-tax1"
+          ],
+          "objectives": [
+            {
+              "type": "stock",
+              "code": "game:bread-*|game:grain-*|game:vegetable-*|game:redmeat-*|game:bushmeat-*|game:poultry-*|game:fruit-*|game:cheese-*|game:pickledvegetable-*",
+              "count": 200
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q4",
+          "x": 13.99,
+          "y": -8.23,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:hut-tavern",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "tavern",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q5",
+          "x": 13.99,
+          "y": -10.13,
+          "shape": "square",
+          "requires": [
+            "kingdom-q4"
+          ],
+          "objectives": [
+            {
+              "type": "event",
+              "code": "event-visitor-arrived"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q6",
+          "x": 13.99,
+          "y": -12.04,
+          "shape": "square",
+          "requires": [
+            "kingdom-q5"
+          ],
+          "icon": "createacolony:hut-residence",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "residence",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q7",
+          "x": 11.86,
+          "y": -8.23,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:hut-farmer",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "farmer",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q8",
+          "x": 11.86,
+          "y": -10.13,
+          "shape": "square",
+          "requires": [
+            "kingdom-q7"
+          ],
+          "icon": "createacolony:hut-fisher",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "fisher",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "fisher",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q13",
+          "x": 11.86,
+          "y": -12.04,
+          "shape": "square",
+          "requires": [
+            "kingdom-q8"
+          ],
+          "icon": "createacolony:hut-cook",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "cook",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "cook",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q9",
+          "x": 15.05,
+          "y": -8.8,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:hut-forester",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "forester",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q10",
+          "x": 15.05,
+          "y": -10.7,
+          "shape": "square",
+          "requires": [
+            "kingdom-q9"
+          ],
+          "icon": "createacolony:hut-miner",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "miner",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q11",
+          "x": 10.8,
+          "y": -8.8,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:hut-guardtower",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "guardtower",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q12",
+          "x": 10.8,
+          "y": -10.7,
+          "shape": "square",
+          "requires": [
+            "kingdom-q11"
+          ],
+          "icon": "createacolony:workstation-courier",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "courierstation",
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "warehouse",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q101",
+          "x": 10.8,
+          "y": -12.6,
+          "icon": "createacolony:requestsbook",
+          "requires": [
+            "kingdom-q12"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "createacolony:requestsbook"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q15",
+          "x": 16.11,
+          "y": -9.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "icon": "createacolony:hut-archive",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "archive",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "researcher",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q16",
+          "x": 16.11,
+          "y": -11.28,
+          "shape": "square",
+          "requires": [
+            "kingdom-q15"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q14",
+          "x": 9.74,
+          "y": -9.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-h0"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 8
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-h1",
+          "x": 18.4,
+          "y": -1.78,
+          "shape": "hexagon",
+          "requires": [
+            "kingdom-q1"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q38",
+          "x": 20.21,
+          "y": -2.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q42",
+          "x": 22.02,
+          "y": -2.96,
+          "shape": "square",
+          "requires": [
+            "kingdom-q38"
+          ],
+          "objectives": [
+            {
+              "type": "workhuts",
+              "count": 5,
+              "level": 2,
+              "code": ""
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q19",
+          "x": 21.08,
+          "y": -1.53,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-residence",
+          "objectives": [
+            {
+              "type": "buildings",
+              "code": "residence",
+              "count": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q20",
+          "x": 22.89,
+          "y": -2.12,
+          "shape": "square",
+          "requires": [
+            "kingdom-q19"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 15
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q34",
+          "x": 24.7,
+          "y": -2.71,
+          "shape": "square",
+          "requires": [
+            "kingdom-q20"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 25
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q39",
+          "x": 26.51,
+          "y": -3.3,
+          "shape": "square",
+          "requires": [
+            "kingdom-q34"
+          ],
+          "objectives": [
+            {
+              "type": "happiness",
+              "count": 70
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q21",
+          "x": 20.42,
+          "y": -3.55,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-builder",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "builder",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q22",
+          "x": 22.23,
+          "y": -4.14,
+          "shape": "square",
+          "requires": [
+            "kingdom-q21"
+          ],
+          "icon": "createacolony:hut-farmer",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "farmer",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q23",
+          "x": 24.05,
+          "y": -4.73,
+          "shape": "square",
+          "requires": [
+            "kingdom-q22"
+          ],
+          "icon": "createacolony:hut-miner",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "miner",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q31",
+          "x": 21.95,
+          "y": -0.7,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-healer",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "healer"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q32",
+          "x": 23.76,
+          "y": -1.29,
+          "shape": "square",
+          "requires": [
+            "kingdom-q31"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q33",
+          "x": 25.57,
+          "y": -1.88,
+          "shape": "square",
+          "requires": [
+            "kingdom-q31"
+          ],
+          "icon": "createacolony:hut-school",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "school",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "teacher",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q24",
+          "x": 20.64,
+          "y": -4.74,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-sawmill",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "sawmill",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q25",
+          "x": 22.45,
+          "y": -5.33,
+          "shape": "square",
+          "requires": [
+            "kingdom-q24"
+          ],
+          "icon": "createacolony:hut-stonemason",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "stonemason",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "stonemason",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q26",
+          "x": 24.26,
+          "y": -5.92,
+          "shape": "square",
+          "requires": [
+            "kingdom-q25"
+          ],
+          "icon": "createacolony:hut-smelter",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "smelter",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q27",
+          "x": 26.07,
+          "y": -6.51,
+          "shape": "square",
+          "requires": [
+            "kingdom-q26"
+          ],
+          "icon": "createacolony:hut-composter",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "composter",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "composter",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-charcoal1",
+          "x": 27.88,
+          "y": -7.1,
+          "shape": "square",
+          "requires": [
+            "kingdom-q27"
+          ],
+          "icon": "createacolony:hut-charcoalburner",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "charcoalburner",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "charcoalburner",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            },
+            {
+              "code": "game:charcoal",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q29",
+          "x": 22.82,
+          "y": 0.14,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-barracks",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "barracks",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q30",
+          "x": 24.63,
+          "y": -0.45,
+          "shape": "square",
+          "requires": [
+            "kingdom-q29"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q37",
+          "x": 26.45,
+          "y": -1.04,
+          "shape": "square",
+          "requires": [
+            "kingdom-q29"
+          ],
+          "objectives": [
+            {
+              "type": "event",
+              "code": "event-raid-won"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q28",
+          "x": 20.85,
+          "y": -5.93,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:hut-bakery",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "bakery",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "baker",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q40",
+          "x": 22.67,
+          "y": -6.52,
+          "shape": "square",
+          "requires": [
+            "kingdom-q28"
+          ],
+          "objectives": [
+            {
+              "type": "workhuts",
+              "count": 2,
+              "level": 1,
+              "code": "chickencoop|piggery|shepherd|goatherd|herdsman"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q41",
+          "x": 24.47,
+          "y": -7.1,
+          "shape": "square",
+          "requires": [
+            "kingdom-q40"
+          ],
+          "icon": "createacolony:hut-apiary",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "apiary",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q35",
+          "x": 23.7,
+          "y": 0.97,
+          "shape": "square",
+          "requires": [
+            "kingdom-h1"
+          ],
+          "icon": "createacolony:warehouse",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "warehouse",
+              "level": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q36",
+          "x": 25.51,
+          "y": 0.38,
+          "shape": "square",
+          "requires": [
+            "kingdom-q35"
+          ],
+          "objectives": [
+            {
+              "type": "job",
+              "code": "courier",
+              "count": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-h2",
+          "x": 16.31,
+          "y": 4.66,
+          "shape": "hexagon",
+          "requires": [
+            "kingdom-q1"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q68",
+          "x": 17.43,
+          "y": 6.2,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "objectives": [
+            {
+              "type": "workhuts",
+              "count": 3,
+              "level": 3,
+              "code": ""
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q59",
+          "x": 16.9,
+          "y": 7.28,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 40
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q60",
+          "x": 18.02,
+          "y": 8.82,
+          "shape": "square",
+          "requires": [
+            "kingdom-q59"
+          ],
+          "objectives": [
+            {
+              "type": "averagelevel",
+              "code": "residence",
+              "count": 25
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q65",
+          "x": 19.14,
+          "y": 10.36,
+          "shape": "square",
+          "requires": [
+            "kingdom-q60"
+          ],
+          "icon": "createacolony:hut-cook",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "cook",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q66",
+          "x": 20.26,
+          "y": 11.9,
+          "shape": "square",
+          "requires": [
+            "kingdom-q65"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q43",
+          "x": 18.62,
+          "y": 6.03,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "icon": "createacolony:hut-blacksmith",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "blacksmith",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q44",
+          "x": 19.74,
+          "y": 7.57,
+          "shape": "square",
+          "requires": [
+            "kingdom-q43"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q45",
+          "x": 20.86,
+          "y": 9.11,
+          "shape": "square",
+          "requires": [
+            "kingdom-q44"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q48",
+          "x": 21.98,
+          "y": 10.65,
+          "shape": "square",
+          "requires": [
+            "kingdom-q45"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q54",
+          "x": 16.38,
+          "y": 8.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "icon": "createacolony:hut-archive",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "archive",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q55",
+          "x": 17.5,
+          "y": 9.91,
+          "shape": "square",
+          "requires": [
+            "kingdom-q54"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "count": 8
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q56",
+          "x": 18.62,
+          "y": 11.45,
+          "shape": "square",
+          "requires": [
+            "kingdom-q55"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q57",
+          "x": 19.74,
+          "y": 12.99,
+          "shape": "square",
+          "requires": [
+            "kingdom-q56"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q46",
+          "x": 19.82,
+          "y": 5.87,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q47",
+          "x": 20.94,
+          "y": 7.41,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "icon": "createacolony:hut-fletcher",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "fletcher",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "fletcher",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q52",
+          "x": 22.06,
+          "y": 8.95,
+          "shape": "square",
+          "requires": [
+            "kingdom-q47"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q53",
+          "x": 23.18,
+          "y": 10.49,
+          "shape": "square",
+          "requires": [
+            "kingdom-q52"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q58",
+          "x": 15.86,
+          "y": 9.46,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q61",
+          "x": 16.98,
+          "y": 11.0,
+          "shape": "square",
+          "requires": [
+            "kingdom-q58"
+          ],
+          "icon": "createacolony:hut-barracks",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "barracks",
+              "level": 2
+            },
+            {
+              "type": "buildings",
+              "code": "guardtower",
+              "count": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q62",
+          "x": 18.09,
+          "y": 12.54,
+          "shape": "square",
+          "requires": [
+            "kingdom-q61"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q63",
+          "x": 19.21,
+          "y": 14.08,
+          "shape": "square",
+          "requires": [
+            "kingdom-q62"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q49",
+          "x": 21.01,
+          "y": 5.71,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "icon": "createacolony:hut-farmer",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "farmer",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q50",
+          "x": 22.13,
+          "y": 7.25,
+          "shape": "square",
+          "requires": [
+            "kingdom-q49"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q51",
+          "x": 23.25,
+          "y": 8.79,
+          "shape": "square",
+          "requires": [
+            "kingdom-q50"
+          ],
+          "icon": "createacolony:hut-chickencoop",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "chickencoop",
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "piggery",
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "shepherd",
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "goatherd",
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "herdsman",
+              "level": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q64",
+          "x": 15.33,
+          "y": 10.54,
+          "shape": "square",
+          "requires": [
+            "kingdom-h2"
+          ],
+          "icon": "createacolony:warehouse",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "warehouse",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q67",
+          "x": 16.45,
+          "y": 12.08,
+          "shape": "square",
+          "requires": [
+            "kingdom-q64"
+          ],
+          "icon": "createacolony:hut-builder",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "builder",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-h3",
+          "x": 9.54,
+          "y": 4.66,
+          "shape": "hexagon",
+          "requires": [
+            "kingdom-q1"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q69",
+          "x": 8.42,
+          "y": 6.2,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q90",
+          "x": 7.3,
+          "y": 7.74,
+          "shape": "square",
+          "requires": [
+            "kingdom-q69"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 5
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q71",
+          "x": 7.23,
+          "y": 6.03,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 60
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q72",
+          "x": 6.11,
+          "y": 7.57,
+          "shape": "square",
+          "requires": [
+            "kingdom-q71"
+          ],
+          "objectives": [
+            {
+              "type": "happiness",
+              "count": 85
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q77",
+          "x": 4.99,
+          "y": 9.11,
+          "shape": "square",
+          "requires": [
+            "kingdom-q72"
+          ],
+          "icon": "createacolony:hut-residence",
+          "objectives": [
+            {
+              "type": "buildings",
+              "code": "residence",
+              "count": 5,
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q86",
+          "x": 3.87,
+          "y": 10.65,
+          "shape": "square",
+          "requires": [
+            "kingdom-q77"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 80
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q80",
+          "x": 8.95,
+          "y": 7.28,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "objectives": [
+            {
+              "type": "workhuts",
+              "count": 5,
+              "level": 4,
+              "code": ""
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q81",
+          "x": 7.83,
+          "y": 8.82,
+          "shape": "square",
+          "requires": [
+            "kingdom-q80"
+          ],
+          "icon": "createacolony:warehouse",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "warehouse",
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q84",
+          "x": 6.71,
+          "y": 10.36,
+          "shape": "square",
+          "requires": [
+            "kingdom-q81"
+          ],
+          "icon": "createacolony:hut-chickencoop",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "chickencoop",
+              "level": 3
+            },
+            {
+              "type": "building",
+              "code": "piggery",
+              "level": 3
+            },
+            {
+              "type": "building",
+              "code": "shepherd",
+              "level": 3
+            },
+            {
+              "type": "building",
+              "code": "goatherd",
+              "level": 3
+            },
+            {
+              "type": "building",
+              "code": "herdsman",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q85",
+          "x": 5.59,
+          "y": 11.9,
+          "shape": "square",
+          "requires": [
+            "kingdom-q84"
+          ],
+          "icon": "createacolony:hut-builder",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "builder",
+              "level": 4
+            },
+            {
+              "type": "job",
+              "code": "builder",
+              "count": 2
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q70",
+          "x": 6.03,
+          "y": 5.87,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "icon": "createacolony:hut-archive",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "archive",
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q73",
+          "x": 4.91,
+          "y": 7.41,
+          "shape": "square",
+          "requires": [
+            "kingdom-q70"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q74",
+          "x": 3.8,
+          "y": 8.95,
+          "shape": "square",
+          "requires": [
+            "kingdom-q73"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q88",
+          "x": 2.68,
+          "y": 10.49,
+          "shape": "square",
+          "requires": [
+            "kingdom-q74"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "count": 20
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q75",
+          "x": 9.47,
+          "y": 8.37,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q76",
+          "x": 8.35,
+          "y": 9.91,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "icon": "createacolony:hut-graveyard",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "graveyard",
+              "level": 1
+            },
+            {
+              "type": "job",
+              "code": "undertaker",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q83",
+          "x": 7.23,
+          "y": 11.45,
+          "shape": "square",
+          "requires": [
+            "kingdom-q76"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q89",
+          "x": 6.12,
+          "y": 12.99,
+          "shape": "square",
+          "requires": [
+            "kingdom-q83"
+          ],
+          "objectives": [
+            {
+              "type": "event",
+              "code": "event-visitor-arrived",
+              "count": 10
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q78",
+          "x": 4.84,
+          "y": 5.71,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "icon": "createacolony:hut-barracks",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "barracks",
+              "level": 4
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q79",
+          "x": 3.72,
+          "y": 7.25,
+          "shape": "square",
+          "requires": [
+            "kingdom-q78"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q87",
+          "x": 2.6,
+          "y": 8.79,
+          "shape": "square",
+          "requires": [
+            "kingdom-q79"
+          ],
+          "icon": "createacolony:hut-guardtower",
+          "objectives": [
+            {
+              "type": "buildings",
+              "code": "guardtower",
+              "count": 6,
+              "level": 1
+            },
+            {
+              "type": "building",
+              "code": "barracks",
+              "level": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q82",
+          "x": 10.0,
+          "y": 9.46,
+          "shape": "square",
+          "requires": [
+            "kingdom-h3"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-h4",
+          "x": 7.45,
+          "y": -1.78,
+          "shape": "hexagon",
+          "requires": [
+            "kingdom-q1"
+          ],
+          "icon": "createacolony:townhall",
+          "objectives": [
+            {
+              "type": "building",
+              "code": "townhall",
+              "level": 5
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q100",
+          "x": 5.64,
+          "y": -2.37,
+          "shape": "star",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q91",
+          "x": 5.43,
+          "y": -3.55,
+          "shape": "square",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "objectives": [
+            {
+              "type": "happiness",
+              "count": 90
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q92",
+          "x": 3.62,
+          "y": -4.14,
+          "shape": "square",
+          "requires": [
+            "kingdom-q91"
+          ],
+          "objectives": [
+            {
+              "type": "settlers",
+              "count": 100
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q98",
+          "x": 1.81,
+          "y": -4.73,
+          "shape": "square",
+          "requires": [
+            "kingdom-q92"
+          ],
+          "objectives": [
+            {
+              "type": "topskill",
+              "count": 3
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q93",
+          "x": 4.77,
+          "y": -1.53,
+          "shape": "square",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "objectives": [
+            {
+              "type": "buildings",
+              "code": "",
+              "count": 10,
+              "level": 5
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q97",
+          "x": 2.96,
+          "y": -2.12,
+          "shape": "square",
+          "requires": [
+            "kingdom-q93"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "",
+              "count": 200
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q94",
+          "x": 5.21,
+          "y": -4.74,
+          "shape": "square",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q96",
+          "x": 3.4,
+          "y": -5.33,
+          "shape": "square",
+          "requires": [
+            "kingdom-q94"
+          ],
+          "objectives": [
+            {
+              "type": "age",
+              "count": 30
+            },
+            {
+              "type": "happiness",
+              "count": 80
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kingdom-q95",
+          "x": 3.9,
+          "y": -0.7,
+          "shape": "square",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "soon": true,
+          "objectives": []
+        },
+        {
+          "code": "kingdom-q99",
+          "x": 5.0,
+          "y": -5.93,
+          "shape": "square",
+          "requires": [
+            "kingdom-h4"
+          ],
+          "objectives": [
+            {
+              "type": "tour",
+              "count": 15
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "research",
+      "quests": [
+        {
+          "code": "research-scribetraining",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "scribetraining",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 0.0,
+          "y": 3.0
+        },
+        {
+          "code": "research-organizedstorage",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "organizedstorage",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "code": "research-croprotation",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "croprotation",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 0.0,
+          "y": 1.5
+        },
+        {
+          "code": "research-basicfortifications",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "basicfortifications",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 0.0,
+          "y": 4.5
+        },
+        {
+          "code": "research-herbalremedies",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "herbalremedies",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 1.2,
+          "y": 3.0
+        },
+        {
+          "code": "research-fieldnotes",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "fieldnotes",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 0.0,
+          "y": 6.0
+        },
+        {
+          "code": "research-irrigation",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "irrigation",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 4.0,
+          "y": 1.5,
+          "requires": [
+            "research-croprotation"
+          ]
+        },
+        {
+          "code": "research-specializedcraftsmen",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "specializedcraftsmen",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 5.2,
+          "y": 1.5
+        },
+        {
+          "code": "research-guardtraining",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "guardtraining",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 4.0,
+          "y": 4.5,
+          "requires": [
+            "research-basicfortifications"
+          ]
+        },
+        {
+          "code": "research-cartographersguild",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "cartographersguild",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 4.0,
+          "y": 6.0,
+          "requires": [
+            "research-fieldnotes"
+          ]
+        },
+        {
+          "code": "research-biggervillage",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "biggervillage",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 4.0,
+          "y": 3.0
+        },
+        {
+          "code": "research-colonyexpansion",
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "colonyexpansion",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "x": 4.0,
+          "y": 0.0
+        },
+        {
+          "code": "research-burialrites",
+          "x": 5.2,
+          "y": 3.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "burialrites",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-herbalremedies"
+          ]
+        },
+        {
+          "code": "research-archery",
+          "x": 5.2,
+          "y": 4.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "archery",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-guardtraining"
+          ]
+        },
+        {
+          "code": "research-roadbuilding",
+          "x": 8.0,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "roadbuilding",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-organizedstorage"
+          ]
+        },
+        {
+          "code": "research-mastermasons",
+          "x": 9.2,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "mastermasons",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-colonyexpansion"
+          ]
+        },
+        {
+          "code": "research-stonecutting",
+          "x": 10.4,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "stonecutting",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-colonyexpansion"
+          ]
+        },
+        {
+          "code": "research-cropscience",
+          "x": 8.0,
+          "y": 1.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "cropscience",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-irrigation"
+          ]
+        },
+        {
+          "code": "research-guildworkshops",
+          "x": 9.2,
+          "y": 1.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "guildworkshops",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-specializedcraftsmen"
+          ]
+        },
+        {
+          "code": "research-efficientsmelting",
+          "x": 10.4,
+          "y": 1.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "efficientsmelting",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-specializedcraftsmen"
+          ]
+        },
+        {
+          "code": "research-medicine",
+          "x": 8.0,
+          "y": 3.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "medicine",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-herbalremedies"
+          ]
+        },
+        {
+          "code": "research-schooling",
+          "x": 9.2,
+          "y": 3.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "schooling",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-scribetraining"
+          ]
+        },
+        {
+          "code": "research-townlife",
+          "x": 10.4,
+          "y": 3.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "townlife",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-biggervillage"
+          ]
+        },
+        {
+          "code": "research-drillyards",
+          "x": 8.0,
+          "y": 4.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "drillyards",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-guardtraining"
+          ]
+        },
+        {
+          "code": "research-stonewalls",
+          "x": 9.2,
+          "y": 4.5,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "stonewalls",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-basicfortifications"
+          ]
+        },
+        {
+          "code": "research-surveying",
+          "x": 8.0,
+          "y": 6.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "surveying",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-cartographersguild"
+          ]
+        },
+        {
+          "code": "research-expeditions",
+          "x": 9.2,
+          "y": 6.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "research",
+              "code": "expeditions",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ],
+          "requires": [
+            "research-fieldnotes"
+          ]
+        },
+        {
+          "code": "research-grandlibrary",
+          "x": 12.0,
+          "y": 3.0,
+          "shape": "hexagon",
+          "requires": [
+            "research-schooling"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "code": "grandlibrary",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "research-charterrealm",
+          "x": 12.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "requires": [
+            "research-roadbuilding",
+            "research-mastermasons"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "code": "charterrealm",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "research-mechanics",
+          "x": 12.0,
+          "y": 1.5,
+          "shape": "hexagon",
+          "requires": [
+            "research-guildworkshops"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "code": "mechanics",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "research-standingarmy",
+          "x": 12.0,
+          "y": 4.5,
+          "shape": "hexagon",
+          "requires": [
+            "research-drillyards",
+            "research-stonewalls"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "code": "standingarmy",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "research-atlasworld",
+          "x": 12.0,
+          "y": 6.0,
+          "shape": "hexagon",
+          "requires": [
+            "research-surveying",
+            "research-expeditions"
+          ],
+          "objectives": [
+            {
+              "type": "research",
+              "code": "atlasworld",
+              "count": 1
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "requests",
+      "icon": "game:paper-parchment",
+      "quests": [
+        {
+          "code": "request-firewood",
+          "x": 0.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:firewood",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:firewood",
+              "count": 16
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:firewood<48"
+        },
+        {
+          "code": "request-grain",
+          "x": 3.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:grain-spelt",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:grain-*",
+              "count": 16,
+              "text": "objective-text-request-grain"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:grain-*<32"
+        },
+        {
+          "code": "request-meat",
+          "x": 6.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:redmeat-raw",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:redmeat-raw|game:bushmeat-raw|game:poultry-raw",
+              "count": 8,
+              "text": "objective-text-request-meat"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:redmeat-raw|game:bushmeat-raw|game:poultry-raw<8"
+        },
+        {
+          "code": "request-boards",
+          "x": 9.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:plank-oak",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:plank-*",
+              "count": 16,
+              "text": "objective-text-request-boards"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:plank-*<24"
+        },
+        {
+          "code": "request-clay",
+          "x": 12.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:clay-blue",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:clay-*",
+              "count": 16,
+              "text": "objective-text-request-clay"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:clay-*<16"
+        },
+        {
+          "code": "request-drygrass",
+          "x": 15.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:drygrass",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:drygrass",
+              "count": 32
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:drygrass<32"
+        },
+        {
+          "code": "request-sticks",
+          "x": 18.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:stick",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:stick",
+              "count": 24
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ],
+          "need": "game:stick<24"
+        },
+        {
+          "code": "request-pickaxe",
+          "x": 21.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:pickaxe-copper",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:pickaxe-*",
+              "count": 1,
+              "text": "objective-text-request-pickaxe"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ],
+          "need": "game:pickaxe-*<1"
+        },
+        {
+          "code": "request-axe",
+          "x": 24.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:axe-felling-copper",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:axe-*",
+              "count": 1,
+              "text": "objective-text-request-axe"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ],
+          "need": "game:axe-*<1"
+        },
+        {
+          "code": "request-shovel",
+          "x": 27.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:shovel-copper",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:shovel-*",
+              "count": 1,
+              "text": "objective-text-request-shovel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ],
+          "need": "game:shovel-*<1"
+        },
+        {
+          "code": "request-hoe",
+          "x": 30.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:hoe-copper",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "deliver",
+              "code": "game:hoe-*",
+              "count": 1,
+              "text": "objective-text-request-hoe"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ],
+          "need": "game:hoe-*<1"
+        },
+        {
+          "code": "request-wolves",
+          "x": 33.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:spear-generic-flint",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "kill",
+              "code": "predator",
+              "count": 2,
+              "text": "objective-text-request-wolves"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "request-hunt",
+          "x": 36.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "game:bow-simple",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "kill",
+              "code": "animal|huntable|predator",
+              "count": 3,
+              "text": "objective-text-request-hunt"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "request-home",
+          "x": 39.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "createacolony:hut-residence",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "buildings",
+              "code": "residence",
+              "count": 1,
+              "level": 1,
+              "text": "objective-text-request-home"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "code": "request-welcome",
+          "x": 42.0,
+          "y": 0.0,
+          "shape": "hexagon",
+          "icon": "createacolony:hut-tavern",
+          "request": true,
+          "repeatable": true,
+          "objectives": [
+            {
+              "type": "settlers",
+              "code": "",
+              "count": 1,
+              "text": "objective-text-request-welcome"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

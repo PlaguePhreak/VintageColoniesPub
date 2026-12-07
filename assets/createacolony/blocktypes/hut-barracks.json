@@ -1,0 +1,37 @@
+{
+	"code": "hut-barracks",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "barracks",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Barracks. Scene model (0.225.0, tools/models/hut_scenes.py): a wall rack with two shields over crossed spears, and a straw training dummy.
+	"shape": { "base": "createacolony:block/hut-barracks" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

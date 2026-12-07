@@ -1,0 +1,18 @@
+// The Butcher's Hut only works with the Butchering mod by CaptainOats (0.225.0, PlaguePhreak 2026-12-07 06:42). Nothing of the
+// mod is bundled: these only run when it is installed, the same way patches/coinage.json turns on the Mint.
+[
+	{
+		"file": "createacolony:recipes/grid/hut-butcher.json",
+		"op": "replace",
+		"path": "/enabled",
+		"value": true,
+		"dependsOn": [ { "modid": "butchering" } ]
+	},
+	{
+		"file": "createacolony:recipes/grid/hut-butcher-firewood.json",
+		"op": "replace",
+		"path": "/enabled",
+		"value": true,
+		"dependsOn": [ { "modid": "butchering" } ]
+	}
+]

@@ -1,0 +1,1535 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"aged": "game:block/wood/debarked/aged",
+		"bark": "game:block/wood/bark/oak",
+		"bone": "game:block/creature/bone",
+		"bucket": "game:block/wood/bucket/aged-sides",
+		"iron": "game:block/metal/ingot/iron",
+		"oak": "game:block/wood/planks/oak1",
+		"rawmeat": "game:item/food/meat/raw",
+		"smoked": "game:item/food/meat/smoked",
+		"trunk": "game:block/wood/treetrunk/oak"
+	},
+	"elements": [
+		{
+			"name": "Block",
+			"from": [
+				2,
+				0,
+				5
+			],
+			"to": [
+				11,
+				8,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						8,
+						11,
+						16
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						8,
+						11,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						5,
+						8,
+						14,
+						16
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						5,
+						8,
+						14,
+						16
+					]
+				},
+				"up": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						5,
+						11,
+						14
+					]
+				}
+			}
+		},
+		{
+			"name": "Cut",
+			"from": [
+				2.8,
+				8,
+				5.8
+			],
+			"to": [
+				7.0,
+				9.4,
+				9.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#rawmeat",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "CutFat",
+			"from": [
+				2.8,
+				8,
+				9.4
+			],
+			"to": [
+				7.0,
+				9.0,
+				10.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				},
+				"west": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				},
+				"up": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					]
+				}
+			}
+		},
+		{
+			"name": "CleaverBlade",
+			"from": [
+				6.4,
+				6.6,
+				11.2
+			],
+			"to": [
+				10.4,
+				10.4,
+				11.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						6.4,
+						5.6,
+						10.4,
+						9.4
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						6.4,
+						5.6,
+						10.4,
+						9.4
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						11.2,
+						5.6,
+						11.6,
+						9.4
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						11.2,
+						5.6,
+						11.6,
+						9.4
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						6.4,
+						11.2,
+						10.4,
+						11.6
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						6.4,
+						11.2,
+						10.4,
+						11.6
+					]
+				}
+			}
+		},
+		{
+			"name": "CleaverHandle",
+			"from": [
+				10.4,
+				9.0,
+				11.1
+			],
+			"to": [
+				13.6,
+				10.0,
+				11.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						10.4,
+						6.0,
+						13.6,
+						7.0
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						10.4,
+						6.0,
+						13.6,
+						7.0
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						11.1,
+						6.0,
+						11.7,
+						7.0
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						11.1,
+						6.0,
+						11.7,
+						7.0
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						10.4,
+						11.1,
+						13.6,
+						11.7
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						10.4,
+						11.1,
+						13.6,
+						11.7
+					]
+				}
+			}
+		},
+		{
+			"name": "RackL",
+			"from": [
+				0.4,
+				0,
+				1.2
+			],
+			"to": [
+				1.4,
+				17,
+				2.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#aged",
+					"uv": [
+						0.4,
+						0,
+						1.4,
+						16
+					]
+				},
+				"south": {
+					"texture": "#aged",
+					"uv": [
+						0.4,
+						0,
+						1.4,
+						16
+					]
+				},
+				"east": {
+					"texture": "#aged",
+					"uv": [
+						1.2,
+						0,
+						2.2,
+						16
+					]
+				},
+				"west": {
+					"texture": "#aged",
+					"uv": [
+						1.2,
+						0,
+						2.2,
+						16
+					]
+				},
+				"up": {
+					"texture": "#aged",
+					"uv": [
+						0.4,
+						1.2,
+						1.4,
+						2.2
+					]
+				},
+				"down": {
+					"texture": "#aged",
+					"uv": [
+						0.4,
+						1.2,
+						1.4,
+						2.2
+					]
+				}
+			}
+		},
+		{
+			"name": "RackR",
+			"from": [
+				14.6,
+				0,
+				1.2
+			],
+			"to": [
+				15.6,
+				17,
+				2.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#aged",
+					"uv": [
+						14.6,
+						0,
+						15.6,
+						16
+					]
+				},
+				"south": {
+					"texture": "#aged",
+					"uv": [
+						14.6,
+						0,
+						15.6,
+						16
+					]
+				},
+				"east": {
+					"texture": "#aged",
+					"uv": [
+						1.2,
+						0,
+						2.2,
+						16
+					]
+				},
+				"west": {
+					"texture": "#aged",
+					"uv": [
+						1.2,
+						0,
+						2.2,
+						16
+					]
+				},
+				"up": {
+					"texture": "#aged",
+					"uv": [
+						14.6,
+						1.2,
+						15.6,
+						2.2
+					]
+				},
+				"down": {
+					"texture": "#aged",
+					"uv": [
+						14.6,
+						1.2,
+						15.6,
+						2.2
+					]
+				}
+			}
+		},
+		{
+			"name": "RackBar",
+			"from": [
+				0.2,
+				16,
+				1.6
+			],
+			"to": [
+				15.8,
+				17,
+				2.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#aged",
+					"uv": [
+						0.2,
+						15,
+						15.8,
+						16
+					]
+				},
+				"south": {
+					"texture": "#aged",
+					"uv": [
+						0.2,
+						15,
+						15.8,
+						16
+					]
+				},
+				"east": {
+					"texture": "#aged",
+					"uv": [
+						1.6,
+						15,
+						2.6,
+						16
+					]
+				},
+				"west": {
+					"texture": "#aged",
+					"uv": [
+						1.6,
+						15,
+						2.6,
+						16
+					]
+				},
+				"up": {
+					"texture": "#aged",
+					"uv": [
+						0.2,
+						1.6,
+						15.8,
+						2.6
+					]
+				},
+				"down": {
+					"texture": "#aged",
+					"uv": [
+						0.2,
+						1.6,
+						15.8,
+						2.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham1",
+			"from": [
+				2.0,
+				8.2,
+				0.8
+			],
+			"to": [
+				5.4,
+				12.200000000000001,
+				3.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham1Shank",
+			"from": [
+				2.8,
+				12.200000000000001,
+				1.4
+			],
+			"to": [
+				4.6,
+				13.4,
+				3.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham1Bone",
+			"from": [
+				3.3,
+				13.4,
+				1.9
+			],
+			"to": [
+				4.1,
+				14.3,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bone",
+					"uv": [
+						3.3,
+						1.7,
+						4.1,
+						2.6
+					]
+				},
+				"south": {
+					"texture": "#bone",
+					"uv": [
+						3.3,
+						1.7,
+						4.1,
+						2.6
+					]
+				},
+				"east": {
+					"texture": "#bone",
+					"uv": [
+						1.9,
+						1.7,
+						2.5,
+						2.6
+					]
+				},
+				"west": {
+					"texture": "#bone",
+					"uv": [
+						1.9,
+						1.7,
+						2.5,
+						2.6
+					]
+				},
+				"up": {
+					"texture": "#bone",
+					"uv": [
+						3.3,
+						1.9,
+						4.1,
+						2.5
+					]
+				},
+				"down": {
+					"texture": "#bone",
+					"uv": [
+						3.3,
+						1.9,
+						4.1,
+						2.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham1Hook",
+			"from": [
+				3.5,
+				14.3,
+				2.0
+			],
+			"to": [
+				3.9,
+				16,
+				2.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						3.5,
+						0,
+						3.9,
+						1.7
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						3.5,
+						0,
+						3.9,
+						1.7
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						2.0,
+						0,
+						2.4,
+						1.7
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						2.0,
+						0,
+						2.4,
+						1.7
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						3.5,
+						2.0,
+						3.9,
+						2.4
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						3.5,
+						2.0,
+						3.9,
+						2.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham2",
+			"from": [
+				10.4,
+				7.3999999999999995,
+				0.8
+			],
+			"to": [
+				13.8,
+				11.4,
+				3.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"south": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"east": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"west": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"up": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"down": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham2Shank",
+			"from": [
+				11.200000000000001,
+				11.4,
+				1.4
+			],
+			"to": [
+				13.0,
+				12.6,
+				3.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"south": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"east": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"west": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"up": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				},
+				"down": {
+					"texture": "#rawmeat",
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham2Bone",
+			"from": [
+				11.700000000000001,
+				12.6,
+				1.9
+			],
+			"to": [
+				12.5,
+				13.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#bone",
+					"uv": [
+						11.7,
+						2.5,
+						12.5,
+						3.4
+					]
+				},
+				"south": {
+					"texture": "#bone",
+					"uv": [
+						11.7,
+						2.5,
+						12.5,
+						3.4
+					]
+				},
+				"east": {
+					"texture": "#bone",
+					"uv": [
+						1.9,
+						2.5,
+						2.5,
+						3.4
+					]
+				},
+				"west": {
+					"texture": "#bone",
+					"uv": [
+						1.9,
+						2.5,
+						2.5,
+						3.4
+					]
+				},
+				"up": {
+					"texture": "#bone",
+					"uv": [
+						11.7,
+						1.9,
+						12.5,
+						2.5
+					]
+				},
+				"down": {
+					"texture": "#bone",
+					"uv": [
+						11.7,
+						1.9,
+						12.5,
+						2.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Ham2Hook",
+			"from": [
+				11.9,
+				13.5,
+				2.0
+			],
+			"to": [
+				12.3,
+				16,
+				2.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						11.9,
+						0,
+						12.3,
+						2.5
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						11.9,
+						0,
+						12.3,
+						2.5
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						2.0,
+						0,
+						2.4,
+						2.5
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						2.0,
+						0,
+						2.4,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						11.9,
+						2.0,
+						12.3,
+						2.4
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						11.9,
+						2.0,
+						12.3,
+						2.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Sausage0",
+			"from": [
+				7.4,
+				14.6,
+				1.5
+			],
+			"to": [
+				8.6,
+				16.0,
+				2.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Sausage1",
+			"from": [
+				7.4,
+				12.9,
+				1.5
+			],
+			"to": [
+				8.6,
+				14.3,
+				2.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Sausage2",
+			"from": [
+				7.4,
+				11.2,
+				1.5
+			],
+			"to": [
+				8.6,
+				12.6,
+				2.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Sausage3",
+			"from": [
+				7.4,
+				9.5,
+				1.5
+			],
+			"to": [
+				8.6,
+				10.9,
+				2.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"south": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"east": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"west": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"up": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				},
+				"down": {
+					"texture": "#smoked",
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					]
+				}
+			}
+		},
+		{
+			"name": "Bucket",
+			"from": [
+				11.8,
+				0,
+				10.4
+			],
+			"to": [
+				15.4,
+				4,
+				14.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#bucket",
+					"uv": [
+						11.8,
+						12,
+						15.4,
+						16
+					]
+				},
+				"south": {
+					"texture": "#bucket",
+					"uv": [
+						11.8,
+						12,
+						15.4,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bucket",
+					"uv": [
+						10.4,
+						12,
+						14.0,
+						16
+					]
+				},
+				"west": {
+					"texture": "#bucket",
+					"uv": [
+						10.4,
+						12,
+						14.0,
+						16
+					]
+				},
+				"up": {
+					"texture": "#bucket",
+					"uv": [
+						11.8,
+						10.4,
+						15.4,
+						14.0
+					]
+				},
+				"down": {
+					"texture": "#bucket",
+					"uv": [
+						11.8,
+						10.4,
+						15.4,
+						14.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Bones",
+			"from": [
+				12.2,
+				3.0,
+				10.8
+			],
+			"to": [
+				15.0,
+				4.2,
+				13.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#bone",
+					"uv": [
+						12.2,
+						11.8,
+						15.0,
+						13.0
+					]
+				},
+				"south": {
+					"texture": "#bone",
+					"uv": [
+						12.2,
+						11.8,
+						15.0,
+						13.0
+					]
+				},
+				"east": {
+					"texture": "#bone",
+					"uv": [
+						10.8,
+						11.8,
+						13.6,
+						13.0
+					]
+				},
+				"west": {
+					"texture": "#bone",
+					"uv": [
+						10.8,
+						11.8,
+						13.6,
+						13.0
+					]
+				},
+				"up": {
+					"texture": "#bone",
+					"uv": [
+						12.2,
+						10.8,
+						15.0,
+						13.6
+					]
+				},
+				"down": {
+					"texture": "#bone",
+					"uv": [
+						12.2,
+						10.8,
+						15.0,
+						13.6
+					]
+				}
+			}
+		}
+	]
+}

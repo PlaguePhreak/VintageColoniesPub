@@ -1,0 +1,222 @@
+using System.Collections.Generic;
+using CreateAColony.Settlers;
+using System;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
+using Vintagestory.API.Server;
+using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
+
+namespace CreateAColony.Colonies;
+
+/// <summary>
+/// Lost settlers (0.198.0). In PlaguePhreak's offline play test four settlers ended up 15 to 25 blocks underground and over
+/// 100 blocks from home, marked "unreachable" for days. A settler who cannot find the way home at bedtime, or who has
+/// been "unreachable" for a whole game day, is brought back to bed. Then they are reset: what they were doing is
+/// dropped, and the land around where they got lost is off limits for a few days, so they do not walk back into it.
+/// Kept in memory only.
+/// </summary>
+public partial class ColonyManager
+{
+    /// <summary>
+    /// Per settler (by citizen id): the spot they have stayed near since when (game days), and whether they were
+    /// "unreachable" in that time. A settler who keeps saying "unreachable" while never getting away from one spot far
+    /// from home is lost; one that wanders off again is not.
+    /// </summary>
+    readonly Dictionary<int, (Vec3d At, double Since, bool Unreachable)> lostWatch = new();
+    /// <summary>Since when (game days) each settler has stood in unloaded land far from home.</summary>
+    readonly Dictionary<int, double> farOutSince = new();
+    /// <summary>Where each settler got lost and until when (game days) they keep away from it.</summary>
+    readonly Dictionary<int, (Vec3d At, double Until)> offLimits = new();
+
+    /// <summary>True when a walk to this spot would take the settler back where they got lost.</summary>
+    public bool IsOffLimits(Colony? colony, CitizenRecord citizen, Vec3d goal)
+    {
+        if (!offLimits.TryGetValue(citizen.CitizenId, out var zone)) return false;
+        // Never the settler's own hut, home or build site (0.200.0).
+        if (IsOwnPlace(colony, citizen, goal)) return false;
+        if (sapi.World.Calendar.TotalDays > zone.Until)
+        {
+            offLimits.Remove(citizen.CitizenId);
+            return false;
+        }
+        double r = Config.LostOffLimitsRadius;
+        return zone.At.SquareDistanceTo(goal) < r * r;
+    }
+
+    /// <summary>Where a settler may not go for now and until which game day, or null (for the report and the settler window).</summary>
+    public (BlockPos At, double UntilDays)? OffLimitsZone(int citizenId) =>
+        offLimits.TryGetValue(citizenId, out var zone) && zone.Until > sapi.World.Calendar.TotalDays ? (zone.At.AsBlockPos, zone.Until) : null;
+
+    /// <summary>Brings home settlers who have been lost for too long. Called from the colony tick.</summary>
+    void TickLostSettlers(Colony colony, double now)
+    {
+        foreach (var citizen in colony.Citizens)
+        {
+            if (!citizen.Alive || citizen.IsDowned || citizen.Visitor) continue;
+            if (sapi.World.GetEntityById(citizen.EntityId) is not EntitySettler entity || !entity.Alive)
+            {
+                lostWatch.Remove(citizen.CitizenId);
+                continue;
+            }
+            var here = entity.Pos.XYZ;
+            var home = citizen.HomeBedPos?.ToVec3d() ?? colony.TownHallPos.ToVec3d();
+            // Far out in land nobody keeps loaded, a settler stands still for ever (0.205.0, notes 97, 99, 101).
+            double farOut = Config.FarOutRescueBlocks;
+            if (entity.State != EnumEntityState.Active && here.HorizontalSquareDistanceTo(home.X, home.Z) > farOut * farOut)
+            {
+                if (!farOutSince.TryGetValue(citizen.CitizenId, out double since)) farOutSince[citizen.CitizenId] = since = now;
+                if ((now - since) * 24 >= Config.FarOutRescueHours)
+                {
+                    farOutSince.Remove(citizen.CitizenId);
+                    BringHome(colony, citizen, entity);
+                }
+                continue;
+            }
+            farOutSince.Remove(citizen.CitizenId);
+            if (DigOutIfTrapped(colony, citizen, entity, now)) continue;
+            if (StuckTooLong(colony, citizen, entity, here, home, now)) continue;
+            if (BuilderStuckOnSite(colony, citizen, entity, here)) continue;
+            bool unreachable = WorkerStatus.GetValueOrDefault(citizen.CitizenId) == "unreachable";
+            double near = Config.LostOffLimitsRadius;
+            if (here.SquareDistanceTo(home) < near * near * 4
+                || !lostWatch.TryGetValue(citizen.CitizenId, out var watch) || watch.At.SquareDistanceTo(here) > near * near)
+            {
+                lostWatch[citizen.CitizenId] = (here.Clone(), now, unreachable);
+                continue;
+            }
+            if (unreachable && !watch.Unreachable) lostWatch[citizen.CitizenId] = watch = (watch.At, watch.Since, true);
+            if (watch.Unreachable && now - watch.Since >= Config.LostRescueDays) BringHome(colony, citizen, entity);
+        }
+    }
+
+    /// <summary>Per settler: the spot it has been stuck around, since when and when it was last seen stuck (game days).</summary>
+    readonly Dictionary<int, (Vec3d At, double Since, double LastStuck)> stuckWatch = new();
+
+    /// <summary>
+    /// Rescue by stuck time, not by work status (0.209.0, PlaguePhreak, bug 183): a settler whose walk is stuck (no path, or
+    /// no progress) around one spot for StuckRescueHours game hours, FarOutRescueBlocks or more from home, is brought
+    /// home. The Gatherer stood at a lake for hours with the status "gathering", so the day-long rescue never began.
+    /// </summary>
+    bool StuckTooLong(Colony colony, CitizenRecord citizen, EntitySettler entity, Vec3d here, Vec3d home, double now)
+    {
+        if (Config.StuckRescueHours <= 0) return false;
+        double far = Config.FarOutRescueBlocks, near = Config.LostOffLimitsRadius;
+        if (here.HorizontalSquareDistanceTo(home.X, home.Z) <= far * far)
+        {
+            stuckWatch.Remove(citizen.CitizenId);
+            return false;
+        }
+        bool stuck = entity.GetBehavior<EntityBehaviorColonyCitizen>()?.Willpower.Reason is { } reason && reason != StuckReason.None
+            || WorkerStatus.GetValueOrDefault(citizen.CitizenId) == "unreachable";
+        bool watched = stuckWatch.TryGetValue(citizen.CitizenId, out var watch);
+        if (watched && watch.At.SquareDistanceTo(here) > near * near)
+        {
+            stuckWatch.Remove(citizen.CitizenId);
+            watched = false;
+        }
+        if (!stuck)
+        {
+            // Got going again for half a game hour: not stuck any more.
+            if (watched && (now - watch.LastStuck) * 24 > 0.5) stuckWatch.Remove(citizen.CitizenId);
+            return false;
+        }
+        if (!watched)
+        {
+            stuckWatch[citizen.CitizenId] = (here.Clone(), now, now);
+            return false;
+        }
+        stuckWatch[citizen.CitizenId] = (watch.At, watch.Since, now);
+        if ((now - watch.Since) * 24 < Config.StuckRescueHours) return false;
+        stuckWatch.Remove(citizen.CitizenId);
+        if (PathDebug) Mod.Logger.Notification("[pathing] {0} was stuck around {1} for {2:0.#} game hours: brought home", citizen.Name, here.AsBlockPos, Config.StuckRescueHours);
+        BringHome(colony, citizen, entity);
+        return true;
+    }
+
+    readonly Dictionary<int, (Vec3d At, long SinceMs)> builderStuck = new();
+
+    /// <summary>
+    /// Test 9 bug 10 (PlaguePhreak 13:35): a builder that can't reach its build for BuilderUnstuckSeconds (stuck on a roof it put
+    /// up, in a pit) climbs or drops to the ground nearby, 3 blocks at most, or else goes back to its hut block, and
+    /// tries again from the ground.
+    /// </summary>
+    bool BuilderStuckOnSite(Colony colony, CitizenRecord citizen, EntitySettler entity, Vec3d here)
+    {
+        if (Config.BuilderUnstuckSeconds <= 0 || citizen.JobCode != Jobs.Builder) { builderStuck.Remove(citizen.CitizenId); return false; }
+        bool stuck = entity.GetBehavior<EntityBehaviorColonyCitizen>()?.Willpower.Reason is { } reason && reason != StuckReason.None;
+        long ms = sapi.World.ElapsedMilliseconds;
+        if (!stuck || builderStuck.TryGetValue(citizen.CitizenId, out var w) && w.At.SquareDistanceTo(here) > 9)
+        {
+            if (stuck) builderStuck[citizen.CitizenId] = (here.Clone(), ms);
+            else builderStuck.Remove(citizen.CitizenId);
+            return false;
+        }
+        if (!builderStuck.TryGetValue(citizen.CitizenId, out w)) { builderStuck[citizen.CitizenId] = (here.Clone(), ms); return false; }
+        if (ms - w.SinceMs < Config.BuilderUnstuckSeconds * 1000L) return false;
+        builderStuck.Remove(citizen.CitizenId);
+        var ba = sapi.World.BlockAccessor;
+        var at = here.AsBlockPos;
+        int ground = ba.GetTerrainMapheightAt(at) + 1;
+        Vec3d? spot = null;
+        if (Math.Abs(ground - at.Y) <= 3) spot = FreeSpotNear(entity, new BlockPos(at.X, ground, at.Z, at.dimension), 3);
+        string how = "climbs down to the ground";
+        if (spot == null || Math.Abs(spot.Y - here.Y) > 3.5)
+        {
+            var hut = citizen.WorkplacePos ?? colony.TownHallPos;
+            spot = FreeSpotNear(entity, hut, 3) ?? Beside(hut);
+            how = "goes back to its hut";
+        }
+        entity.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager?.StopTasks();
+        FarJump(entity, spot);
+        Diary(citizen, "could not reach its build for a while: " + how + " and tries again from the ground");
+        Mod.Logger.Notification("[createacolony] [build] {0}: {1} was stuck at {2}, {3} ({4})", colony.Name, citizen.Name, at, how, spot.AsBlockPos);
+        return true;
+    }
+
+    /// <summary>
+    /// Teleports a lost settler to their bed (or beside the Town Hall without one) and resets them. Returns the spot
+    /// they were put on.
+    /// </summary>
+    public Vec3d BringHome(Colony colony, CitizenRecord citizen, EntitySettler entity, bool stopTasks = true)
+    {
+        var lostAt = entity.Pos.XYZ.Clone();
+        var bed = citizen.HomeBedPos;
+        var spot = bed != null ? new Vec3d(bed.X + 0.5, bed.Y + 1, bed.Z + 0.5) : Beside(colony.TownHallPos);
+        // Land near where they got lost is off limits for a while; never their own home, hut or build site, though.
+        if ((bed == null || lostAt.SquareDistanceTo(spot) > Config.LostOffLimitsRadius * Config.LostOffLimitsRadius * 4) && !IsOwnPlace(colony, citizen, lostAt)
+            && !ExplorerResting(citizen)) // bug 73: a tired Explorer was not lost; its cave stays open
+            offLimits[citizen.CitizenId] = (lostAt, sapi.World.Calendar.TotalDays + Config.LostOffLimitsDays);
+        if (stopTasks) entity.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager?.StopTasks();
+        // Bug 147 (likely cause): a teleport into land that is not loaded left a second copy of the settler when that
+        // land loaded ("duplicate entity id"). The land at home is loaded first, then the settler is moved.
+        var at = spot.AsBlockPos;
+        if (sapi.World.BlockAccessor.GetChunkAtBlockPos(at) == null)
+        {
+            int size = GlobalConstants.ChunkSize;
+            sapi.WorldManager.LoadChunkColumnPriority(at.X / size, at.Z / size, new ChunkLoadOptions
+            {
+                OnLoaded = () => { if (entity.Alive) FarJump(entity, spot); }
+            });
+        }
+        else FarJump(entity, spot);
+        lostWatch.Remove(citizen.CitizenId);
+        WorkerStatus.Remove(citizen.CitizenId);
+        citizen.LastSeenPos = spot.Clone();
+        Mod.Logger.Notification("[createacolony] {0} was lost at {1} and was brought home to {2}", citizen.Name, lostAt.AsBlockPos, spot.AsBlockPos);
+        Diary(citizen, $"was lost at {lostAt.AsBlockPos} and was jumped home to {spot.AsBlockPos}");
+        Tally(citizen, "jumped home when lost");
+        CountWalk(colony.ColonyId, "home");
+        LogEvent(colony, "event-lost-home", citizen.Name);
+        MarkDirty(colony);
+        return spot;
+    }
+    /// <summary>
+    /// Moves a settler a long way at once (0.209.1, bug 184). The game only notes which piece of land an entity is in
+    /// once a second, and a settler whose old land was saved in between was written into it a second time: the log said
+    /// "duplicate entityid" and the player saw the settler vanish or glide. Here the move from the old land to the new
+    /// is noted the moment the settler lands.
+    /// </summary>
+    public void FarJump(Entity entity, Vec3d spot) => SettlerJump.To(entity, spot.X, spot.Y, spot.Z);
+}

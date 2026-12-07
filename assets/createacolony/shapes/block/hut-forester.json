@@ -1,0 +1,1197 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"bark": "game:block/wood/bark/oak",
+		"ceramic": "game:block/clay/ceramic",
+		"debarked": "game:block/wood/debarked/oak",
+		"iron": "game:block/metal/ingot/iron",
+		"leaf": "game:block/cloth/basic/green",
+		"soil": "game:block/soil/fertmedium",
+		"trunk": "game:block/wood/treetrunk/oak"
+	},
+	"elements": [
+		{
+			"name": "Stump",
+			"from": [
+				2,
+				0,
+				3
+			],
+			"to": [
+				12,
+				8,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						8,
+						12,
+						16
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						8,
+						12,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						3,
+						8,
+						13,
+						16
+					]
+				},
+				"up": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						2,
+						3,
+						12,
+						13
+					]
+				}
+			}
+		},
+		{
+			"name": "Root1",
+			"from": [
+				1,
+				0,
+				5
+			],
+			"to": [
+				2,
+				2.5,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						13.5,
+						2,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						13.5,
+						2,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						5,
+						13.5,
+						9,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						5,
+						13.5,
+						9,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						5,
+						2,
+						9
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						5,
+						2,
+						9
+					]
+				}
+			}
+		},
+		{
+			"name": "Root2",
+			"from": [
+				12,
+				0,
+				8
+			],
+			"to": [
+				13,
+				2,
+				12
+			],
+			"faces": {
+				"north": {
+					"texture": "#bark",
+					"uv": [
+						12,
+						14,
+						13,
+						16
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						12,
+						14,
+						13,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						8,
+						14,
+						12,
+						16
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						8,
+						14,
+						12,
+						16
+					]
+				},
+				"up": {
+					"texture": "#bark",
+					"uv": [
+						12,
+						8,
+						13,
+						12
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						12,
+						8,
+						13,
+						12
+					]
+				}
+			}
+		},
+		{
+			"name": "AxeHandle",
+			"from": [
+				7,
+				7.5,
+				7.5
+			],
+			"to": [
+				8,
+				19,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						7,
+						4.5,
+						8,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#debarked",
+					"uv": [
+						7,
+						4.5,
+						8,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						7.5,
+						4.5,
+						8.5,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						7.5,
+						4.5,
+						8.5,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#debarked",
+					"uv": [
+						7,
+						7.5,
+						8,
+						8.5
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						7,
+						7.5,
+						8,
+						8.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				7.5,
+				9,
+				8
+			],
+			"rotationZ": -28
+		},
+		{
+			"name": "AxeHead",
+			"from": [
+				5,
+				7.2,
+				7.6
+			],
+			"to": [
+				8.8,
+				9.6,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						5,
+						6.4,
+						8.8,
+						8.8
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						5,
+						6.4,
+						8.8,
+						8.8
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						7.6,
+						6.4,
+						8.4,
+						8.8
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						7.6,
+						6.4,
+						8.4,
+						8.8
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						5,
+						7.6,
+						8.8,
+						8.4
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						5,
+						7.6,
+						8.8,
+						8.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				7.5,
+				9,
+				8
+			],
+			"rotationZ": -28
+		},
+		{
+			"name": "AxeEdge",
+			"from": [
+				4.5,
+				7.0,
+				7.7
+			],
+			"to": [
+				5.2,
+				9.8,
+				8.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						4.5,
+						6.2,
+						5.2,
+						9.0
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						4.5,
+						6.2,
+						5.2,
+						9.0
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						7.7,
+						6.2,
+						8.3,
+						9.0
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						7.7,
+						6.2,
+						8.3,
+						9.0
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						4.5,
+						7.7,
+						5.2,
+						8.3
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						4.5,
+						7.7,
+						5.2,
+						8.3
+					]
+				}
+			},
+			"rotationOrigin": [
+				7.5,
+				9,
+				8
+			],
+			"rotationZ": -28
+		},
+		{
+			"name": "Log1",
+			"from": [
+				12.4,
+				0,
+				1
+			],
+			"to": [
+				15.6,
+				3.2,
+				9.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						12.8,
+						9.4,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						1,
+						12.8,
+						9.4,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#bark",
+					"uv": [
+						12.4,
+						1,
+						15.6,
+						9.4
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						12.4,
+						1,
+						15.6,
+						9.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Log2",
+			"from": [
+				12.6,
+				3.2,
+				2.2
+			],
+			"to": [
+				15.4,
+				6,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"south": {
+					"texture": "#trunk",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						2.2,
+						10,
+						8.6,
+						12.8
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						2.2,
+						10,
+						8.6,
+						12.8
+					]
+				},
+				"up": {
+					"texture": "#bark",
+					"uv": [
+						12.6,
+						2.2,
+						15.4,
+						8.6
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						12.6,
+						2.2,
+						15.4,
+						8.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Split1",
+			"from": [
+				0.4,
+				0,
+				13.4
+			],
+			"to": [
+				7.8,
+				2.4,
+				15.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						0.4,
+						13.6,
+						7.8,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#debarked",
+					"uv": [
+						0.4,
+						13.6,
+						7.8,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						13.4,
+						13.6,
+						15.6,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						13.4,
+						13.6,
+						15.6,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#bark",
+					"uv": [
+						0.4,
+						13.4,
+						7.8,
+						15.6
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						0.4,
+						13.4,
+						7.8,
+						15.6
+					]
+				}
+			}
+		},
+		{
+			"name": "Split2",
+			"from": [
+				1.2,
+				2.4,
+				13.8
+			],
+			"to": [
+				7.2,
+				4.4,
+				15.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						1.2,
+						11.6,
+						7.2,
+						13.6
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						1.2,
+						11.6,
+						7.2,
+						13.6
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						13.8,
+						11.6,
+						15.4,
+						13.6
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						13.8,
+						11.6,
+						15.4,
+						13.6
+					]
+				},
+				"up": {
+					"texture": "#debarked",
+					"uv": [
+						1.2,
+						13.8,
+						7.2,
+						15.4
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						1.2,
+						13.8,
+						7.2,
+						15.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Pot",
+			"from": [
+				10.6,
+				0,
+				11
+			],
+			"to": [
+				15,
+				4,
+				15.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#ceramic",
+					"uv": [
+						10.6,
+						12,
+						15.0,
+						16
+					]
+				},
+				"south": {
+					"texture": "#ceramic",
+					"uv": [
+						10.6,
+						12,
+						15.0,
+						16
+					]
+				},
+				"east": {
+					"texture": "#ceramic",
+					"uv": [
+						11,
+						12,
+						15.4,
+						16
+					]
+				},
+				"west": {
+					"texture": "#ceramic",
+					"uv": [
+						11,
+						12,
+						15.4,
+						16
+					]
+				},
+				"up": {
+					"texture": "#ceramic",
+					"uv": [
+						10.6,
+						11,
+						15.0,
+						15.4
+					]
+				},
+				"down": {
+					"texture": "#ceramic",
+					"uv": [
+						10.6,
+						11,
+						15.0,
+						15.4
+					]
+				}
+			}
+		},
+		{
+			"name": "PotRim",
+			"from": [
+				10.3,
+				4,
+				10.7
+			],
+			"to": [
+				15.3,
+				4.6,
+				15.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#ceramic",
+					"uv": [
+						10.3,
+						11.4,
+						15.3,
+						12.0
+					]
+				},
+				"south": {
+					"texture": "#ceramic",
+					"uv": [
+						10.3,
+						11.4,
+						15.3,
+						12.0
+					]
+				},
+				"east": {
+					"texture": "#ceramic",
+					"uv": [
+						10.7,
+						11.4,
+						15.7,
+						12.0
+					]
+				},
+				"west": {
+					"texture": "#ceramic",
+					"uv": [
+						10.7,
+						11.4,
+						15.7,
+						12.0
+					]
+				},
+				"up": {
+					"texture": "#ceramic",
+					"uv": [
+						10.3,
+						10.7,
+						15.3,
+						15.7
+					]
+				}
+			}
+		},
+		{
+			"name": "PotSoil",
+			"from": [
+				11,
+				4.0,
+				11.4
+			],
+			"to": [
+				14.6,
+				4.5,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#soil",
+					"uv": [
+						11,
+						11.5,
+						14.6,
+						12.0
+					]
+				},
+				"south": {
+					"texture": "#soil",
+					"uv": [
+						11,
+						11.5,
+						14.6,
+						12.0
+					]
+				},
+				"east": {
+					"texture": "#soil",
+					"uv": [
+						11.4,
+						11.5,
+						15.0,
+						12.0
+					]
+				},
+				"west": {
+					"texture": "#soil",
+					"uv": [
+						11.4,
+						11.5,
+						15.0,
+						12.0
+					]
+				},
+				"up": {
+					"texture": "#soil",
+					"uv": [
+						11,
+						11.4,
+						14.6,
+						15.0
+					]
+				},
+				"down": {
+					"texture": "#soil",
+					"uv": [
+						11,
+						11.4,
+						14.6,
+						15.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Sapling",
+			"from": [
+				12.5,
+				4.5,
+				12.9
+			],
+			"to": [
+				13.1,
+				10.5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						12.5,
+						5.5,
+						13.1,
+						11.5
+					]
+				},
+				"south": {
+					"texture": "#debarked",
+					"uv": [
+						12.5,
+						5.5,
+						13.1,
+						11.5
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						12.9,
+						5.5,
+						13.5,
+						11.5
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						12.9,
+						5.5,
+						13.5,
+						11.5
+					]
+				},
+				"up": {
+					"texture": "#debarked",
+					"uv": [
+						12.5,
+						12.9,
+						13.1,
+						13.5
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						12.5,
+						12.9,
+						13.1,
+						13.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Leaves1",
+			"from": [
+				11,
+				8.4,
+				11.6
+			],
+			"to": [
+				14.6,
+				10.6,
+				14.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#leaf",
+					"uv": [
+						11,
+						5.4,
+						14.6,
+						7.6
+					]
+				},
+				"south": {
+					"texture": "#leaf",
+					"uv": [
+						11,
+						5.4,
+						14.6,
+						7.6
+					]
+				},
+				"east": {
+					"texture": "#leaf",
+					"uv": [
+						11.6,
+						5.4,
+						14.8,
+						7.6
+					]
+				},
+				"west": {
+					"texture": "#leaf",
+					"uv": [
+						11.6,
+						5.4,
+						14.8,
+						7.6
+					]
+				},
+				"up": {
+					"texture": "#leaf",
+					"uv": [
+						11,
+						11.6,
+						14.6,
+						14.8
+					]
+				},
+				"down": {
+					"texture": "#leaf",
+					"uv": [
+						11,
+						11.6,
+						14.6,
+						14.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Leaves2",
+			"from": [
+				11.8,
+				10.6,
+				12.2
+			],
+			"to": [
+				13.8,
+				12.2,
+				14.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#leaf",
+					"uv": [
+						11.8,
+						3.8,
+						13.8,
+						5.4
+					]
+				},
+				"south": {
+					"texture": "#leaf",
+					"uv": [
+						11.8,
+						3.8,
+						13.8,
+						5.4
+					]
+				},
+				"east": {
+					"texture": "#leaf",
+					"uv": [
+						12.2,
+						3.8,
+						14.2,
+						5.4
+					]
+				},
+				"west": {
+					"texture": "#leaf",
+					"uv": [
+						12.2,
+						3.8,
+						14.2,
+						5.4
+					]
+				},
+				"up": {
+					"texture": "#leaf",
+					"uv": [
+						11.8,
+						12.2,
+						13.8,
+						14.2
+					]
+				},
+				"down": {
+					"texture": "#leaf",
+					"uv": [
+						11.8,
+						12.2,
+						13.8,
+						14.2
+					]
+				}
+			}
+		},
+		{
+			"name": "Leaves3",
+			"from": [
+				13.6,
+				6.8,
+				12.2
+			],
+			"to": [
+				15.2,
+				8.4,
+				13.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#leaf",
+					"uv": [
+						13.6,
+						7.6,
+						15.2,
+						9.2
+					]
+				},
+				"south": {
+					"texture": "#leaf",
+					"uv": [
+						13.6,
+						7.6,
+						15.2,
+						9.2
+					]
+				},
+				"east": {
+					"texture": "#leaf",
+					"uv": [
+						12.2,
+						7.6,
+						13.8,
+						9.2
+					]
+				},
+				"west": {
+					"texture": "#leaf",
+					"uv": [
+						12.2,
+						7.6,
+						13.8,
+						9.2
+					]
+				},
+				"up": {
+					"texture": "#leaf",
+					"uv": [
+						13.6,
+						12.2,
+						15.2,
+						13.8
+					]
+				},
+				"down": {
+					"texture": "#leaf",
+					"uv": [
+						13.6,
+						12.2,
+						15.2,
+						13.8
+					]
+				}
+			}
+		}
+	]
+}

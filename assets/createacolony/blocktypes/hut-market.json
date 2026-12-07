@@ -1,0 +1,40 @@
+{
+	"code": "hut-market",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "market",
+		// The Market's stall: the goods for sale the Market Trader brings from the warehouse. Chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Market. Scene model (0.225.0, tools/models/hut_scenes.py): a stall with a striped awning, a counter of goods and a scale, a sack of grain.
+	"shape": { "base": "createacolony:block/hut-market" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"bread": { "base": "createacolony:block/scenes/bread" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"leaf": { "base": "game:block/cloth/basic/green" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"tabletop": { "base": "game:block/wood/table/aged/top" },
+		"white": { "base": "game:block/cloth/linen/white" },
+		"yellow": { "base": "game:block/cloth/linen/yellow" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

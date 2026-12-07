@@ -1,0 +1,41 @@
+{
+	"code": "hut-cook",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "cook",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Cook's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a pot of stew hung over a stone fire ring, a ladle, and carrots on a board.
+	"shape": { "base": "createacolony:block/hut-cook" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"ash": { "base": "game:block/clay/oven/ashes" },
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"ceramic": { "base": "game:block/clay/ceramic" },
+		"cobble": { "base": "game:block/stone/cobblestone/granite1" },
+		"copper": { "base": "game:block/metal/ingot/copper" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"ember": { "base": "game:block/coal/ember" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leaf": { "base": "game:block/cloth/basic/green" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"orange": { "base": "game:block/cloth/linen/orange" },
+		"stew": { "base": "createacolony:block/scenes/stew" },
+		"trunk": { "base": "game:block/wood/treetrunk/oak" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

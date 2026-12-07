@@ -1,0 +1,38 @@
+{
+	"code": "hut-builder",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "builder",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a workbench with a plan pinned on its back board, a hammer, a saw and planks.
+	"shape": { "base": "createacolony:block/hut-builder" },
+	"textures": {
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"bucket": { "base": "game:block/wood/bucket/aged-sides" },
+		"copper": { "base": "game:block/metal/ingot/copper" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"legs": { "base": "game:block/wood/table/aged/legs" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"paper": { "base": "game:block/cloth/paper/blank-small" },
+		"planks": { "base": "game:block/wood/planks/aged1" },
+		"tableside": { "base": "game:block/wood/table/aged/sides" },
+		"tabletop": { "base": "game:block/wood/table/aged/top" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

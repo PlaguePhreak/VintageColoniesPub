@@ -1,0 +1,14 @@
+[
+	{
+		// 0.217.1 (PlaguePhreak 02:19-02:20): the game's quiver has no recipe; a medium raw hide beside a column of 3 flax twine makes one.
+		"ingredientPattern": "_T,HT,_T",
+		"ingredients": {
+			"H": { "type": "item", "code": "game:hide-raw-medium", "quantity": 1 },
+			"T": { "type": "item", "code": "game:flaxtwine", "quantity": 1 }
+		},
+		"width": 2,
+		"height": 3,
+		"name": "quiver",
+		"output": { "type": "item", "code": "game:quiver", "quantity": 1 }
+	}
+]

@@ -1,0 +1,1096 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"charcoal": "game:block/coal/charcoal",
+		"cobble": "game:block/stone/cobblestone/granite1",
+		"debarked": "game:block/wood/debarked/oak",
+		"rope": "game:block/cloth/reedrope",
+		"stone": "game:block/stone/rock/granite1"
+	},
+	"elements": [
+		{
+			"name": "Slab",
+			"from": [
+				1.5,
+				0,
+				2.5
+			],
+			"to": [
+				11.5,
+				3.5,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#stone",
+					"uv": [
+						1.5,
+						12.5,
+						11.5,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#stone",
+					"uv": [
+						1.5,
+						12.5,
+						11.5,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						12.5,
+						11.5,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						12.5,
+						11.5,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#cobble",
+					"uv": [
+						1.5,
+						2.5,
+						11.5,
+						11.5
+					]
+				},
+				"down": {
+					"texture": "#stone",
+					"uv": [
+						1.5,
+						2.5,
+						11.5,
+						11.5
+					]
+				}
+			}
+		},
+		{
+			"name": "SlabTop",
+			"from": [
+				2.5,
+				3.5,
+				3.5
+			],
+			"to": [
+				10.5,
+				4.3,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						11.7,
+						10.5,
+						12.5
+					]
+				},
+				"south": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						11.7,
+						10.5,
+						12.5
+					]
+				},
+				"east": {
+					"texture": "#stone",
+					"uv": [
+						3.5,
+						11.7,
+						10.5,
+						12.5
+					]
+				},
+				"west": {
+					"texture": "#stone",
+					"uv": [
+						3.5,
+						11.7,
+						10.5,
+						12.5
+					]
+				},
+				"up": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						3.5,
+						10.5,
+						10.5
+					]
+				},
+				"down": {
+					"texture": "#stone",
+					"uv": [
+						2.5,
+						3.5,
+						10.5,
+						10.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Core",
+			"from": [
+				3.5,
+				4.3,
+				4.5
+			],
+			"to": [
+				6.5,
+				6.6,
+				7.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						3.5,
+						9.4,
+						6.5,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						3.5,
+						9.4,
+						6.5,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						4.5,
+						9.4,
+						7.5,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						4.5,
+						9.4,
+						7.5,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						3.5,
+						4.5,
+						6.5,
+						7.5
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						3.5,
+						4.5,
+						6.5,
+						7.5
+					]
+				}
+			}
+		},
+		{
+			"name": "CoreTop",
+			"from": [
+				4.2,
+				6.6,
+				5.2
+			],
+			"to": [
+				5.8,
+				7.4,
+				6.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						4.2,
+						8.6,
+						5.8,
+						9.4
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						4.2,
+						8.6,
+						5.8,
+						9.4
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						5.2,
+						8.6,
+						6.8,
+						9.4
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						5.2,
+						8.6,
+						6.8,
+						9.4
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						4.2,
+						5.2,
+						5.8,
+						6.8
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						4.2,
+						5.2,
+						5.8,
+						6.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Flake1",
+			"from": [
+				7.2,
+				4.3,
+				4.6
+			],
+			"to": [
+				8.8,
+				4.6,
+				5.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						7.2,
+						11.4,
+						8.8,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						7.2,
+						11.4,
+						8.8,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						4.6,
+						11.4,
+						5.8,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						4.6,
+						11.4,
+						5.8,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						7.2,
+						4.6,
+						8.8,
+						5.8
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						7.2,
+						4.6,
+						8.8,
+						5.8
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				4.4,
+				5.2
+			],
+			"rotationY": 30
+		},
+		{
+			"name": "Flake2",
+			"from": [
+				6.8,
+				4.3,
+				7.6
+			],
+			"to": [
+				7.8,
+				4.55,
+				8.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						6.8,
+						11.45,
+						7.8,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						6.8,
+						11.45,
+						7.8,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						7.6,
+						11.45,
+						8.8,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						7.6,
+						11.45,
+						8.8,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						6.8,
+						7.6,
+						7.8,
+						8.8
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						6.8,
+						7.6,
+						7.8,
+						8.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Flake3",
+			"from": [
+				3.6,
+				4.3,
+				8.4
+			],
+			"to": [
+				4.8,
+				4.55,
+				9.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						3.6,
+						11.45,
+						4.8,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						3.6,
+						11.45,
+						4.8,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						8.4,
+						11.45,
+						9.2,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						8.4,
+						11.45,
+						9.2,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						3.6,
+						8.4,
+						4.8,
+						9.2
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						3.6,
+						8.4,
+						4.8,
+						9.2
+					]
+				}
+			}
+		},
+		{
+			"name": "AxeHead",
+			"from": [
+				6.6,
+				4.3,
+				8.4
+			],
+			"to": [
+				10,
+				5.1,
+				10.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						6.6,
+						10.9,
+						10.0,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						6.6,
+						10.9,
+						10.0,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						8.4,
+						10.9,
+						10.2,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						8.4,
+						10.9,
+						10.2,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						6.6,
+						8.4,
+						10.0,
+						10.2
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						6.6,
+						8.4,
+						10.0,
+						10.2
+					]
+				}
+			},
+			"rotationOrigin": [
+				8.3,
+				4.7,
+				9.3
+			],
+			"rotationY": -20
+		},
+		{
+			"name": "HammerStone",
+			"from": [
+				8.4,
+				4.3,
+				3.8
+			],
+			"to": [
+				10.4,
+				6.1,
+				5.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#cobble",
+					"uv": [
+						8.4,
+						9.9,
+						10.4,
+						11.7
+					]
+				},
+				"south": {
+					"texture": "#cobble",
+					"uv": [
+						8.4,
+						9.9,
+						10.4,
+						11.7
+					]
+				},
+				"east": {
+					"texture": "#cobble",
+					"uv": [
+						3.8,
+						9.9,
+						5.8,
+						11.7
+					]
+				},
+				"west": {
+					"texture": "#cobble",
+					"uv": [
+						3.8,
+						9.9,
+						5.8,
+						11.7
+					]
+				},
+				"up": {
+					"texture": "#cobble",
+					"uv": [
+						8.4,
+						3.8,
+						10.4,
+						5.8
+					]
+				},
+				"down": {
+					"texture": "#cobble",
+					"uv": [
+						8.4,
+						3.8,
+						10.4,
+						5.8
+					]
+				}
+			}
+		},
+		{
+			"name": "AxeHandle",
+			"from": [
+				12.8,
+				0,
+				7.6
+			],
+			"to": [
+				13.6,
+				13,
+				8.4
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						12.8,
+						3,
+						13.6,
+						16
+					]
+				},
+				"south": {
+					"texture": "#debarked",
+					"uv": [
+						12.8,
+						3,
+						13.6,
+						16
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						7.6,
+						3,
+						8.4,
+						16
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						7.6,
+						3,
+						8.4,
+						16
+					]
+				},
+				"up": {
+					"texture": "#debarked",
+					"uv": [
+						12.8,
+						7.6,
+						13.6,
+						8.4
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						12.8,
+						7.6,
+						13.6,
+						8.4
+					]
+				}
+			},
+			"rotationOrigin": [
+				13.2,
+				0,
+				8
+			],
+			"rotationZ": 24
+		},
+		{
+			"name": "AxeStone",
+			"from": [
+				13.6,
+				10,
+				7.5
+			],
+			"to": [
+				16,
+				12.4,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						3.6,
+						16.0,
+						6.0
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						3.6,
+						16.0,
+						6.0
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						7.5,
+						3.6,
+						8.5,
+						6.0
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						7.5,
+						3.6,
+						8.5,
+						6.0
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						7.5,
+						16.0,
+						8.5
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						7.5,
+						16.0,
+						8.5
+					]
+				}
+			},
+			"rotationOrigin": [
+				13.2,
+				0,
+				8
+			],
+			"rotationZ": 24
+		},
+		{
+			"name": "AxeTie",
+			"from": [
+				12.6,
+				10.4,
+				7.4
+			],
+			"to": [
+				13.8,
+				12,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#rope",
+					"uv": [
+						12.6,
+						4,
+						13.8,
+						5.6
+					]
+				},
+				"south": {
+					"texture": "#rope",
+					"uv": [
+						12.6,
+						4,
+						13.8,
+						5.6
+					]
+				},
+				"east": {
+					"texture": "#rope",
+					"uv": [
+						7.4,
+						4,
+						8.6,
+						5.6
+					]
+				},
+				"west": {
+					"texture": "#rope",
+					"uv": [
+						7.4,
+						4,
+						8.6,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#rope",
+					"uv": [
+						12.6,
+						7.4,
+						13.8,
+						8.6
+					]
+				},
+				"down": {
+					"texture": "#rope",
+					"uv": [
+						12.6,
+						7.4,
+						13.8,
+						8.6
+					]
+				}
+			},
+			"rotationOrigin": [
+				13.2,
+				0,
+				8
+			],
+			"rotationZ": 24
+		},
+		{
+			"name": "SpearShaft",
+			"from": [
+				0.5,
+				0,
+				13.9
+			],
+			"to": [
+				13.5,
+				0.8,
+				14.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#debarked",
+					"uv": [
+						0.5,
+						15.2,
+						13.5,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#debarked",
+					"uv": [
+						0.5,
+						15.2,
+						13.5,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#debarked",
+					"uv": [
+						13.9,
+						15.2,
+						14.7,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#debarked",
+					"uv": [
+						13.9,
+						15.2,
+						14.7,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#debarked",
+					"uv": [
+						0.5,
+						13.9,
+						13.5,
+						14.7
+					]
+				},
+				"down": {
+					"texture": "#debarked",
+					"uv": [
+						0.5,
+						13.9,
+						13.5,
+						14.7
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				0.5,
+				14.3
+			],
+			"rotationY": -8
+		},
+		{
+			"name": "SpearHead",
+			"from": [
+				13.5,
+				-0.1,
+				13.6
+			],
+			"to": [
+				15.8,
+				0.9,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#charcoal",
+					"uv": [
+						13.5,
+						15.0,
+						15.8,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#charcoal",
+					"uv": [
+						13.5,
+						15.0,
+						15.8,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						15.0,
+						15.0,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#charcoal",
+					"uv": [
+						13.6,
+						15.0,
+						15.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#charcoal",
+					"uv": [
+						13.5,
+						13.6,
+						15.8,
+						15.0
+					]
+				},
+				"down": {
+					"texture": "#charcoal",
+					"uv": [
+						13.5,
+						13.6,
+						15.8,
+						15.0
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				0.5,
+				14.3
+			],
+			"rotationY": -8
+		},
+		{
+			"name": "SpearTie",
+			"from": [
+				12.9,
+				-0.1,
+				13.7
+			],
+			"to": [
+				13.7,
+				1.0,
+				14.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#rope",
+					"uv": [
+						12.9,
+						14.9,
+						13.7,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#rope",
+					"uv": [
+						12.9,
+						14.9,
+						13.7,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#rope",
+					"uv": [
+						13.7,
+						14.9,
+						14.9,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#rope",
+					"uv": [
+						13.7,
+						14.9,
+						14.9,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#rope",
+					"uv": [
+						12.9,
+						13.7,
+						13.7,
+						14.9
+					]
+				},
+				"down": {
+					"texture": "#rope",
+					"uv": [
+						12.9,
+						13.7,
+						13.7,
+						14.9
+					]
+				}
+			},
+			"rotationOrigin": [
+				8,
+				0.5,
+				14.3
+			],
+			"rotationY": -8
+		}
+	]
+}

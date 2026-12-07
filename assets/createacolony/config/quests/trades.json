@@ -1,0 +1,6238 @@
+{
+  "code": "trades",
+  "order": 2,
+  "scope": "player",
+  "icon": "game:hoe-copper",
+  "chapters": [
+    {
+      "code": "kitchen",
+      "quests": [
+        {
+          "code": "kitchen-serve",
+          "x": 0.0,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "clay-camp"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-eggs",
+          "x": 1.82,
+          "y": -1.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-serve"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "scrambledeggs"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:egg-chicken-raw",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-soup",
+          "x": 1.82,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-serve"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "soup"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:vegetable-carrot",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-porridge",
+          "x": 1.82,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "kitchen-serve"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "porridge"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:grain-spelt",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "kitchen-stew",
+          "x": 1.82,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-serve"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "meatystew"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:redmeat-cured",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-vstew",
+          "x": 1.82,
+          "y": 1.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-serve"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "vegetablestew"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-fullpot",
+          "x": 4.18,
+          "y": 0.0,
+          "shape": "square",
+          "requiresAny": true,
+          "requires": [
+            "kitchen-eggs",
+            "kitchen-soup",
+            "kitchen-porridge",
+            "kitchen-stew",
+            "kitchen-vstew"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "count": 6,
+              "code": "*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "kitchen-milk",
+          "x": 0.0,
+          "y": 8.83,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:milkportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-curdle",
+          "x": 1.82,
+          "y": 8.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-milk",
+            "carp-barrel"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:curdledmilkportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-cottage",
+          "x": 3.63,
+          "y": 8.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-curdle",
+            "kitchen-salt"
+          ],
+          "noLine": [
+            "kitchen-salt"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:cottagecheeseportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-wheels",
+          "x": 5.45,
+          "y": 8.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-cottage"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:rawcheese-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-cheddar",
+          "x": 7.26,
+          "y": 8.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-wheels",
+            "kitchen-shelf"
+          ],
+          "noLine": [
+            "kitchen-shelf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cheese-cheddar-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:cheese-cheddar-4slice",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-blue",
+          "x": 9.08,
+          "y": 8.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-cheddar"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cheese-blue-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-waxed",
+          "x": 7.26,
+          "y": 9.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-wheels"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cheese-waxedcheddar-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-filled",
+          "x": 1.82,
+          "y": 12.33,
+          "shape": "square",
+          "requires": [
+            "clay-crock"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:crock-*-fired|game:crock-*-meal",
+              "text": "objective-line-kitchen-filled-0"
+            },
+            {
+              "type": "meal",
+              "code": "*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-sealed",
+          "x": 3.63,
+          "y": 12.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-filled"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "level": 1,
+              "code": "*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:fat",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-jam",
+          "x": 5.99,
+          "y": 12.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-sealed"
+          ],
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "jam"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:honeycomb",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-shelf",
+          "x": 3.63,
+          "y": 13.17,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:shelf-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-cellar",
+          "x": 3.63,
+          "y": 14.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "room",
+              "code": "cellar"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-stock",
+          "x": 5.99,
+          "y": 13.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-sealed",
+            "kitchen-shelf",
+            "kitchen-cellar",
+            "clay-cstore"
+          ],
+          "objectives": [
+            {
+              "type": "room",
+              "code": "cellar"
+            },
+            {
+              "type": "place",
+              "code": "storagevessel-*|shelf-*|crock-*",
+              "text": "objective-line-kitchen-stock-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-salt",
+          "x": 0.0,
+          "y": 15.67,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:salt"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:salt",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-cure",
+          "x": 1.82,
+          "y": 15.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-salt",
+            "carp-barrel"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:redmeat-cured|game:bushmeat-cured|game:poultry-cured",
+              "text": "objective-line-kitchen-cure-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:salt",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-brine",
+          "x": 1.82,
+          "y": 17.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-salt",
+            "carp-barrel"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:brineportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pickle",
+          "x": 3.63,
+          "y": 17.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-brine"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pickledvegetable-*|game:pickledlegume-*",
+              "text": "objective-line-kitchen-pickle-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:pickledvegetable-carrot",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-flour",
+          "x": 0.0,
+          "y": 21.25,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:flour-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:flour-spelt",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-dough",
+          "x": 1.82,
+          "y": 21.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-flour"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:dough-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:flour-spelt",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "kitchen-bread",
+          "x": 3.63,
+          "y": 21.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-dough",
+            "clay-setup"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bread-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:bread-spelt-perfect",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pie",
+          "x": 5.45,
+          "y": 21.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-bread"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pie-perfect|game:pie-partbaked",
+              "text": "objective-line-kitchen-pie-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-press",
+          "x": 0.0,
+          "y": 26.17,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:fruitpress-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-juice",
+          "x": 1.82,
+          "y": 26.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-press"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:juiceportion*",
+              "text": "objective-line-kitchen-juice-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-ferment",
+          "x": 3.63,
+          "y": 26.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-juice",
+            "carp-barrel"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:ciderportion*",
+              "text": "objective-line-kitchen-ferment-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "kitchen-boiler",
+          "x": 9.08,
+          "y": 28.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "verticalboiler-*|boiler*",
+              "text": "objective-line-kitchen-boiler-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-distil",
+          "x": 9.99,
+          "y": 26.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-boiler",
+            "kitchen-condenser",
+            "kitchen-ferment"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:spiritportion*",
+              "text": "objective-line-kitchen-distil-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "kitchen-fed",
+          "x": 17.8,
+          "y": 12.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-fullpot",
+            "kitchen-blue",
+            "kitchen-stock",
+            "kitchen-pickle",
+            "kitchen-pie",
+            "kitchen-distil"
+          ],
+          "rail": 15.8,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:knife-generic-copper",
+              "count": 1
+            },
+            {
+              "code": "game:salt",
+              "count": 16
+            },
+            {
+              "code": "game:honeycomb",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pan",
+          "x": 6.36,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-fullpot"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "aculinaryartillery:saucepan-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-broth",
+          "x": 8.17,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "kitchen-pan"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:brothportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-lard",
+          "x": 9.99,
+          "y": -3.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-broth"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:lard"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-gratin",
+          "x": 11.81,
+          "y": -2.5,
+          "shape": "square",
+          "requires": [
+            "kitchen-pilaf"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "augratin"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-saltwater",
+          "x": 8.35,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-pan"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:saltwaterportion",
+              "text": "objective-text-saltwater"
+            },
+            {
+              "type": "obtain",
+              "code": "game:salt",
+              "text": "objective-text-salt"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-spile",
+          "x": 8.17,
+          "y": -1.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-pan"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "aculinaryartillery:spile-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-tap",
+          "x": 9.99,
+          "y": -1.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-spile"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "aculinaryartillery:spile-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-tsyrup",
+          "x": 11.81,
+          "y": -1.58,
+          "shape": "square",
+          "requires": [
+            "kitchen-tap"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:treesyrupportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-resin",
+          "x": 11.81,
+          "y": -0.75,
+          "shape": "square",
+          "requires": [
+            "kitchen-tap"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "efchefstricks:softresin|efchefstricks:hardresin",
+              "text": "objective-line-kitchen-resin-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-bowl",
+          "x": 6.36,
+          "y": 2.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-fullpot"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "aculinaryartillery:mixingbowl-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-egg",
+          "x": 8.17,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-bowl"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "aculinaryartillery:eggyolk-*|aculinaryartillery:eggshell*",
+              "text": "objective-line-kitchen-egg-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pasta",
+          "x": 9.99,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-egg"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:pasta-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-hot",
+          "x": 11.81,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-pasta"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "pastahot"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-cold",
+          "x": 13.62,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-hot"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "pastacold"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-nug",
+          "x": 8.17,
+          "y": 2.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-bowl"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:meatnugget-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-saus",
+          "x": 9.99,
+          "y": 2.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-nug",
+            "kitchen-lard"
+          ],
+          "noLine": [
+            "kitchen-lard"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:sausage-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-rack",
+          "x": 11.81,
+          "y": 2.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-saus"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "aculinaryartillery:meathooks-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-hang",
+          "x": 13.62,
+          "y": 2.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-rack"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:agedmeat-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-dump",
+          "x": 9.99,
+          "y": 3.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-nug",
+            "kitchen-softdough"
+          ],
+          "noLine": [
+            "kitchen-softdough"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:dumpling-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-salad",
+          "x": 8.17,
+          "y": 6.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-bowl"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "*salad*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-yogurt",
+          "x": 5.45,
+          "y": 10.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-ystarter"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:yogurt-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-ymeal",
+          "x": 7.26,
+          "y": 10.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-yogurt"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "yogurtmeal"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-starter",
+          "x": 0.54,
+          "y": 22.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-dough"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:breadstarter-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-breaded",
+          "x": 8.17,
+          "y": 22.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-fruitbread"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:breaded*-*",
+              "text": "objective-line-kitchen-breaded-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-fruitbread",
+          "x": 6.36,
+          "y": 22.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-bread"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:berrybread-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-bottle",
+          "x": 5.45,
+          "y": 24.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-ferment"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "aculinaryartillery:bottle-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-vinegar",
+          "x": 5.45,
+          "y": 25.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-ferment"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:vinegarportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-syrup",
+          "x": 3.63,
+          "y": 27.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-juice"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:fruitsyrupportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-compote",
+          "x": 5.45,
+          "y": 27.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-syrup"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "compote"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-candy",
+          "x": 7.26,
+          "y": 27.17,
+          "shape": "square",
+          "requires": [
+            "kitchen-compote"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:candy-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-hardtack",
+          "x": 11.81,
+          "y": 4.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-gozinaki",
+            "kitchen-salt"
+          ],
+          "noLine": [
+            "kitchen-salt"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:hardtack-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-gozinaki",
+          "x": 9.99,
+          "y": 4.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-pemmican"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:gozinaki-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pemmican",
+          "x": 8.17,
+          "y": 4.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-bowl"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:pemmican-*|expandedfoods:pemmican-*",
+              "text": "objective-line-kitchen-pemmican-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-trailmix",
+          "x": 13.62,
+          "y": 4.83,
+          "shape": "square",
+          "requires": [
+            "kitchen-hardtack"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:trailmix-*|expandedfoods:trailmixvegetarian-*",
+              "text": "objective-line-kitchen-trailmix-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-sushi",
+          "x": 8.17,
+          "y": 5.75,
+          "shape": "square",
+          "requires": [
+            "kitchen-bowl"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:sushi-*|expandedfoods:sushiveg-*",
+              "text": "objective-line-kitchen-sushi-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pepper",
+          "x": 9.99,
+          "y": 5.75,
+          "shape": "square",
+          "requires": [
+            "kitchen-sushi"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:stuffedpepper-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-muffin",
+          "x": 4.36,
+          "y": 22.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-softdough"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:muffin-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-softdough",
+          "x": 2.54,
+          "y": 22.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-dough"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:plaindoughball-*|expandedfoods:pasta-dough",
+              "text": "objective-line-kitchen-softdough-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pasteur",
+          "x": 1.82,
+          "y": 10.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-milk",
+            "kitchen-pan"
+          ],
+          "noLine": [
+            "kitchen-pan"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:pasteurizedmilkportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-ystarter",
+          "x": 3.63,
+          "y": 10.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-pasteur"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:yogurt-starter"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-crystal",
+          "x": 3.63,
+          "y": 18.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-brine"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "efchefstricks:saltcrystal-damp|efchefstricks:saltcrystal-dry",
+              "text": "objective-line-kitchen-crystal-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-drysalt",
+          "x": 5.45,
+          "y": 18.08,
+          "shape": "square",
+          "requires": [
+            "kitchen-crystal"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "efchefstricks:saltcrystal-dry"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-fermfish",
+          "x": 4.18,
+          "y": 15.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-cure"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:fermentedfish-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-fishsauce",
+          "x": 5.99,
+          "y": 15.67,
+          "shape": "square",
+          "requires": [
+            "kitchen-fermfish"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:fishsauce"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-agewine",
+          "x": 5.45,
+          "y": 23.42,
+          "shape": "square",
+          "requires": [
+            "kitchen-ferment"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:strongwineportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-finewine",
+          "x": 7.26,
+          "y": 23.42,
+          "shape": "square",
+          "requires": [
+            "kitchen-agewine"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:potentwineportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-agespirit",
+          "x": 11.81,
+          "y": 25.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-distil"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:strongspiritportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-aqua",
+          "x": 13.62,
+          "y": 25.25,
+          "shape": "square",
+          "requires": [
+            "kitchen-agespirit"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:potentspiritportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-brack",
+          "x": 7.26,
+          "y": 24.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-bottle"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "aculinaryartillery:bottlerack-*|aculinaryartillery:bottlerackcorner-*",
+              "text": "objective-line-kitchen-brack-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-condenser",
+          "x": 10.9,
+          "y": 28.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "condenser*",
+              "text": "objective-line-kitchen-condenser-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-crumbs",
+          "x": 5.99,
+          "y": 20.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-bread"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:breadcrumbs-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-feed",
+          "x": 7.81,
+          "y": 20.33,
+          "shape": "square",
+          "requires": [
+            "kitchen-crumbs"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "efchefstricks:breadcrumbfeed"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-roast",
+          "x": 5.99,
+          "y": 19.42,
+          "shape": "square",
+          "requires": [
+            "kitchen-bread"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:roastedgrain-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "kitchen-pilaf",
+          "x": 9.99,
+          "y": -2.5,
+          "shape": "square",
+          "requires": [
+            "kitchen-broth"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "meal",
+              "code": "riceandbeans",
+              "text": "objective-line-kitchen-pilaf-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "farming",
+      "quests": [
+        {
+          "code": "farm-hoe",
+          "x": 0.0,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoe-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-farmland",
+          "x": 1.69,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "farm-hoe"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "farmland-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-seeds",
+          "x": 0.0,
+          "y": 0.93,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 4,
+              "code": "game:seeds-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-plant",
+          "x": 6.75,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-farmland",
+            "farm-seeds"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "crop-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-harvest",
+          "x": 8.78,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-plant"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:grain-*|game:vegetable-*|game:legume-*",
+              "text": "objective-line-farm-harvest-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "farm-ggrain",
+          "x": 12.5,
+          "y": -2.94,
+          "shape": "square",
+          "requires": [
+            "farm-harvest"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoe-*",
+              "text": "objective-line-farm-ggrain-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "farmland-*",
+              "text": "objective-line-farm-ggrain-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "farm-gveg",
+          "x": 12.5,
+          "y": 3.87,
+          "shape": "square",
+          "requires": [
+            "farm-harvest"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoe-*",
+              "text": "objective-line-farm-gveg-0"
+            },
+            {
+              "type": "blocknear",
+              "code": "farmland-*",
+              "text": "objective-line-farm-gveg-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "farm-g0",
+          "x": 10.13,
+          "y": -2.94,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-spelt"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g1",
+          "x": 11.31,
+          "y": -5.01,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-rye"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g2",
+          "x": 13.68,
+          "y": -5.01,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-flax"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g3",
+          "x": 14.86,
+          "y": -2.94,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-rice"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g4",
+          "x": 13.68,
+          "y": -0.88,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-amaranth"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g5",
+          "x": 11.31,
+          "y": -0.88,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:grain-sunflower"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-g6",
+          "x": 12.5,
+          "y": 1.5,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-cassava|game:rawcassava-*",
+              "text": "objective-line-farm-g6-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v0",
+          "x": 10.82,
+          "y": 2.19,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-carrot"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v1",
+          "x": 14.17,
+          "y": 2.19,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-onion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v2",
+          "x": 14.86,
+          "y": 3.87,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-turnip"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v3",
+          "x": 14.17,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-parsnip"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v4",
+          "x": 12.5,
+          "y": 6.25,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-cabbage"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v5",
+          "x": 10.82,
+          "y": 5.56,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 4,
+              "code": "game:vegetable-pumpkin"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-v6",
+          "x": 10.13,
+          "y": 3.87,
+          "shape": "square",
+          "requires": [
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:vegetable-bellpepper"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-bring",
+          "x": 17.9,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain",
+            "farm-gveg"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 64,
+              "code": "game:grain-*"
+            },
+            {
+              "type": "obtain",
+              "count": 32,
+              "code": "game:vegetable-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "farm-compost",
+          "x": 19.93,
+          "y": -0.46,
+          "shape": "square",
+          "requires": [
+            "farm-bring"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:compost"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:compost",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "farm-soy",
+          "x": 1.69,
+          "y": 1.86,
+          "shape": "square",
+          "requires": [
+            "farm-seeds"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:legume-soybean"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-soak",
+          "x": 3.38,
+          "y": 1.86,
+          "shape": "square",
+          "requires": [
+            "farm-soy"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:soyprep-soaked"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-grind",
+          "x": 5.07,
+          "y": 1.86,
+          "shape": "square",
+          "requires": [
+            "farm-soak"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:soyprep-powdered"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-soymilk",
+          "x": 7.09,
+          "y": 1.86,
+          "shape": "square",
+          "requires": [
+            "farm-grind"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:soymilk-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-culture",
+          "x": 7.09,
+          "y": 2.79,
+          "shape": "square",
+          "requires": [
+            "farm-grind"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:soyprep-cultured"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-brew",
+          "x": 8.95,
+          "y": 2.79,
+          "shape": "square",
+          "requires": [
+            "farm-culture"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:soysauce"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-quern",
+          "x": 16.04,
+          "y": -4.03,
+          "shape": "square",
+          "requires": [
+            "farm-ggrain"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:quern-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-water",
+          "x": 8.44,
+          "y": -1.08,
+          "shape": "square",
+          "requires": [
+            "farm-plant",
+            "clay-farm"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:wateringcan-*-fired",
+              "text": "objective-text-firedcan"
+            },
+            {
+              "type": "blocknear",
+              "filter": "moist=75",
+              "code": "farmland-*",
+              "text": "objective-text-moist"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-fence",
+          "x": 4.73,
+          "y": -0.93,
+          "shape": "square",
+          "requires": [
+            "farm-plant"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:woodenfence-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-richsoil",
+          "x": 1.69,
+          "y": -1.01,
+          "shape": "square",
+          "requires": [
+            "farm-farmland"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:soil-high-*|game:soil-compost-*",
+              "text": "objective-line-farm-richsoil-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-scythe",
+          "x": 10.98,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-harvest"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:scythe-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-peanut",
+          "x": 1.69,
+          "y": 3.72,
+          "shape": "square",
+          "requires": [
+            "farm-seeds"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:legume-peanut"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-roastp",
+          "x": 3.38,
+          "y": 3.72,
+          "shape": "square",
+          "requires": [
+            "farm-peanut"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:peanut-cooked"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-paste",
+          "x": 5.07,
+          "y": 3.72,
+          "shape": "square",
+          "requires": [
+            "farm-roastp"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:peanutliquid-paste"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-butter",
+          "x": 6.75,
+          "y": 3.72,
+          "shape": "square",
+          "requires": [
+            "farm-paste"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:peanutliquid-butter"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-pineapple",
+          "x": 0.17,
+          "y": 2.87,
+          "shape": "square",
+          "requires": [
+            "farm-seeds"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-pineapple"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-bone",
+          "x": 19.93,
+          "y": -2.79,
+          "shape": "square",
+          "requires": [
+            "farm-bring",
+            "farm-quern"
+          ],
+          "noLine": [
+            "farm-quern"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:bonemeal"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:bonemeal",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "farm-potash",
+          "x": 19.93,
+          "y": -1.63,
+          "shape": "square",
+          "requires": [
+            "farm-bring"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:potash"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-fert",
+          "x": 22.29,
+          "y": -1.63,
+          "shape": "square",
+          "requires": [
+            "farm-bone",
+            "farm-potash",
+            "farm-compost"
+          ],
+          "objectives": [
+            {
+              "type": "use",
+              "code": "game:bonemeal|game:potash|game:saltpeter|game:compost@game:farmland-*",
+              "text": "objective-text-fertilise"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-rotate",
+          "x": 19.93,
+          "y": 1.39,
+          "shape": "square",
+          "requires": [
+            "farm-bring"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "filter": "kinds=2",
+              "count": 12,
+              "code": "crop-*",
+              "text": "objective-text-rotate"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-green",
+          "x": 19.93,
+          "y": 2.32,
+          "shape": "square",
+          "requires": [
+            "farm-bring"
+          ],
+          "objectives": [
+            {
+              "type": "room",
+              "code": "greenhouse"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "farm-master",
+          "x": 24.99,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-bring",
+            "farm-fert",
+            "farm-rotate",
+            "farm-green",
+            "farm-orchard",
+            "farm-honey"
+          ],
+          "rail": 23.98,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:scythe-copper",
+              "count": 1
+            },
+            {
+              "code": "game:compost",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "code": "farm-oil",
+          "x": 9.96,
+          "y": -5.63,
+          "shape": "square",
+          "requires": [
+            "farm-g2"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "expandedfoods:foodoilportion-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-cutting",
+          "x": 2.03,
+          "y": 9.3,
+          "shape": "square",
+          "requires": [
+            "farm-shears"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruitingbushcutting-*|game:clipping-*",
+              "text": "objective-text-bushcutting"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-bush",
+          "x": 4.05,
+          "y": 9.3,
+          "shape": "square",
+          "requires": [
+            "farm-cutting"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "fruitingbush-*|fruitingbushcutting-*",
+              "text": "objective-line-farm-bush-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-tcutting",
+          "x": 2.03,
+          "y": 15.19,
+          "shape": "square",
+          "requires": [
+            "farm-shears"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruittree-cutting|fruittreecutting-*",
+              "text": "objective-line-farm-tcutting-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-tree",
+          "x": 4.05,
+          "y": 15.19,
+          "shape": "square",
+          "requires": [
+            "farm-tcutting"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "fruittree-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-shears",
+          "x": 0.0,
+          "y": 12.24,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:shears-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-pickb",
+          "x": 8.78,
+          "y": 9.3,
+          "shape": "square",
+          "requires": [
+            "farm-bush"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-*berry|game:fruit-*currant",
+              "text": "objective-line-farm-pickb-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-graft",
+          "x": 4.05,
+          "y": 16.27,
+          "shape": "square",
+          "requires": [
+            "farm-tcutting"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "fruittree-*"
+            },
+            {
+              "type": "obtain",
+              "code": "game:knife-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-pickf",
+          "x": 9.12,
+          "y": 15.19,
+          "shape": "square",
+          "requires": [
+            "farm-tree"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-*apple|game:fruit-cherry|game:fruit-peach|game:fruit-pear|game:fruit-orange|game:fruit-mango|game:fruit-breadfruit|game:fruit-lychee|game:fruit-pomegranate",
+              "text": "objective-line-farm-pickf-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-orchard",
+          "x": 14.52,
+          "y": 13.17,
+          "shape": "square",
+          "requires": [
+            "farm-pickb",
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "count": 4,
+              "code": "fruittree-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "farm-store",
+          "x": 15.54,
+          "y": 0.46,
+          "shape": "square",
+          "requires": [
+            "farm-bring"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:seeds-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-dry",
+          "x": 14.18,
+          "y": 17.05,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:dryfruit-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-leather",
+          "x": 16.21,
+          "y": 17.05,
+          "shape": "square",
+          "requires": [
+            "farm-dry"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:fruitleather-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-candied",
+          "x": 16.21,
+          "y": 17.98,
+          "shape": "square",
+          "requires": [
+            "farm-dry"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:candiedfruit-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-bars",
+          "x": 16.21,
+          "y": 16.12,
+          "shape": "square",
+          "requires": [
+            "farm-dry"
+          ],
+          "mod": "expandedfoods",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "expandedfoods:fruitbar-*|expandedfoods:fruitbar",
+              "text": "objective-line-farm-bars-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-b0",
+          "x": 6.86,
+          "y": 7.9,
+          "shape": "square",
+          "requires": [
+            "farm-pickb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:fruit-blueberry"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-b1",
+          "x": 9.52,
+          "y": 7.03,
+          "shape": "square",
+          "requires": [
+            "farm-pickb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:fruit-cranberry"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-b2",
+          "x": 11.16,
+          "y": 9.3,
+          "shape": "square",
+          "requires": [
+            "farm-pickb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:fruit-redcurrant"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-b3",
+          "x": 9.52,
+          "y": 11.57,
+          "shape": "square",
+          "requires": [
+            "farm-pickb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:fruit-blackcurrant"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-b4",
+          "x": 6.86,
+          "y": 10.7,
+          "shape": "square",
+          "requires": [
+            "farm-pickb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 8,
+              "code": "game:fruit-whitecurrant"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f0",
+          "x": 6.45,
+          "y": 14.22,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-redapple|game:fruit-pinkapple|game:fruit-yellowapple",
+              "text": "objective-line-farm-f0-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f1",
+          "x": 7.7,
+          "y": 12.74,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-cherry"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f2",
+          "x": 9.61,
+          "y": 12.4,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-peach"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f3",
+          "x": 11.28,
+          "y": 13.37,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-pear"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f4",
+          "x": 11.96,
+          "y": 15.19,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-orange"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f5",
+          "x": 11.28,
+          "y": 17.01,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-mango"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f6",
+          "x": 9.61,
+          "y": 17.98,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-breadfruit"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f7",
+          "x": 7.7,
+          "y": 17.63,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-lychee"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-f8",
+          "x": 6.45,
+          "y": 16.15,
+          "shape": "square",
+          "requires": [
+            "farm-pickf"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fruit-pomegranate"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-skep",
+          "x": 0.0,
+          "y": 21.15,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:skep-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-colony",
+          "x": 2.03,
+          "y": 21.15,
+          "shape": "square",
+          "requires": [
+            "farm-skep"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "skep-*-populated-*",
+              "text": "objective-line-farm-colony-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-comb",
+          "x": 4.05,
+          "y": 21.15,
+          "shape": "square",
+          "requires": [
+            "farm-colony"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:honeycomb"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:honeycomb",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "farm-wax",
+          "x": 6.08,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-comb"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:beeswax"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:beeswax",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "farm-honey",
+          "x": 6.08,
+          "y": 21.15,
+          "shape": "square",
+          "requires": [
+            "farm-comb"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:honeyportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-cer",
+          "x": 4.05,
+          "y": 20.15,
+          "shape": "square",
+          "requires": [
+            "farm-colony",
+            "clay-kiln"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:ceramicbroodpot-*"
+            },
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:hivetop-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-cermove",
+          "x": 6.25,
+          "y": 20.15,
+          "shape": "square",
+          "requires": [
+            "farm-cer"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "fromgoldencombs:ceramicbroodpot-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-cerharv",
+          "x": 8.44,
+          "y": 20.15,
+          "shape": "square",
+          "requires": [
+            "farm-cermove"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "fromgoldencombs:ceramicbroodpot-*"
+            },
+            {
+              "type": "obtain",
+              "code": "game:honeycomb"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-pollin",
+          "x": 4.05,
+          "y": 22.24,
+          "shape": "square",
+          "requires": [
+            "farm-colony"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "fromgoldencombs:ceramicbroodpot-*|fromgoldencombs:langstroth*",
+              "text": "objective-line-farm-pollin-0"
+            },
+            {
+              "type": "blocknear",
+              "count": 4,
+              "code": "crop-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-panels",
+          "x": 8.27,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-wax"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:langstrothside-*|fromgoldencombs:langstrothbroodtop-*",
+              "text": "objective-line-farm-panels-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-rack",
+          "x": 10.3,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-panels"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "fromgoldencombs:framerack-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-frames",
+          "x": 12.33,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-rack"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:beeframe-*"
+            },
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:frameliner"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-lang",
+          "x": 14.52,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-frames"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "fromgoldencombs:langstrothbase-*|fromgoldencombs:langstrothstack-*|fromgoldencombs:langstrothsuper-*",
+              "text": "objective-line-farm-lang-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-harvf",
+          "x": 16.72,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-lang"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:beeframe-*"
+            },
+            {
+              "type": "obtain",
+              "code": "game:honeycomb"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "farm-twine",
+          "x": 18.91,
+          "y": 22.08,
+          "shape": "square",
+          "requires": [
+            "farm-harvf"
+          ],
+          "mod": "fromgoldencombs",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "fromgoldencombs:waxedflaxtwine"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "carpentry",
+      "quests": [
+        {
+          "code": "carp-sapling",
+          "x": 0.0,
+          "y": -5.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:sapling-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-grow",
+          "x": 1.82,
+          "y": -5.0,
+          "shape": "square",
+          "requires": [
+            "carp-sapling"
+          ],
+          "objectives": [
+            {
+              "type": "grown",
+              "code": "",
+              "text": "objective-text-grown"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-fell",
+          "x": 3.63,
+          "y": -5.0,
+          "shape": "square",
+          "requires": [
+            "carp-grow"
+          ],
+          "objectives": [
+            {
+              "type": "break",
+              "count": 12,
+              "code": "game:axe-*@game:log-grown-*",
+              "text": "objective-line-carp-fell-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:firewood",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "carp-resin",
+          "x": 3.63,
+          "y": -4.17,
+          "shape": "square",
+          "requires": [
+            "carp-grow"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:resin"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:resin",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "carp-saw",
+          "x": 0.0,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:saw-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-boards",
+          "x": 1.82,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "carp-saw"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "count": 16,
+              "code": "game:plank-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:plank-oak",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "carp-bucket",
+          "x": 4.24,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:woodbucket"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-barrel",
+          "x": 6.05,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "carp-bucket"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:barrel"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "carp-chest",
+          "x": 4.24,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:chest-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-trunk",
+          "x": 6.05,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "carp-chest"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:trunk-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-door",
+          "x": 4.24,
+          "y": -1.25,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:door-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-trapdoor",
+          "x": 6.05,
+          "y": -1.25,
+          "shape": "square",
+          "requires": [
+            "carp-door"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:trapdoor-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-ladder",
+          "x": 6.05,
+          "y": -0.42,
+          "shape": "square",
+          "requires": [
+            "carp-fence"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:ladder-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-fence",
+          "x": 4.24,
+          "y": -0.42,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:woodenfence-*",
+              "text": "objective-text-fence"
+            },
+            {
+              "type": "place",
+              "code": "game:woodenfencegate-*",
+              "text": "objective-text-gate"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-stairs",
+          "x": 4.24,
+          "y": 0.42,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:plankstairs-*",
+              "text": "objective-text-stairs"
+            },
+            {
+              "type": "place",
+              "code": "game:plankslab-*",
+              "text": "objective-text-slab"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-beams",
+          "x": 6.05,
+          "y": 0.42,
+          "shape": "square",
+          "requires": [
+            "carp-stairs"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:supportbeam-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-table",
+          "x": 4.24,
+          "y": 1.25,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:table-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-chair",
+          "x": 6.05,
+          "y": 1.25,
+          "shape": "square",
+          "requires": [
+            "carp-table"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:chair-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-bed",
+          "x": 7.87,
+          "y": 1.25,
+          "shape": "square",
+          "requires": [
+            "carp-chair"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:bed-wood-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-sign",
+          "x": 7.87,
+          "y": -0.42,
+          "shape": "square",
+          "requires": [
+            "carp-ladder"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:sign-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-toolrack",
+          "x": 9.69,
+          "y": 1.25,
+          "shape": "square",
+          "requires": [
+            "carp-bed"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:toolrack-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-bookshelf",
+          "x": 11.5,
+          "y": 1.25,
+          "shape": "square",
+          "requires": [
+            "carp-toolrack"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:bookshelf|game:bookshelf-*",
+              "text": "objective-line-carp-bookshelf-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-axle",
+          "x": 4.24,
+          "y": 2.57,
+          "shape": "square",
+          "requires": [
+            "carp-boards"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:woodenaxle-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-raft",
+          "x": 0.0,
+          "y": 3.96,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:boat-raft-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-master",
+          "x": 14.68,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "carp-fell",
+            "carp-barrel",
+            "carp-crate",
+            "carp-trapdoor",
+            "carp-sign",
+            "carp-beams",
+            "carp-bookshelf"
+          ],
+          "rail": 13.17,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:saw-copper",
+              "count": 1
+            },
+            {
+              "code": "game:plank-oak",
+              "count": 32
+            },
+            {
+              "code": "game:metalnailsandstrips-copper",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "carp-brack",
+          "x": 7.87,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "carp-barrel"
+          ],
+          "mod": "foodshelves",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "foodshelves:barrelrack-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-tun",
+          "x": 9.69,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "carp-brack"
+          ],
+          "mod": "foodshelves",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "foodshelves:tun-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-tunrack",
+          "x": 11.5,
+          "y": -2.92,
+          "shape": "square",
+          "requires": [
+            "carp-tun"
+          ],
+          "mod": "foodshelves",
+          "objectives": [
+            {
+              "type": "place",
+              "code": "foodshelves:tunrack-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "carp-crate",
+          "x": 7.87,
+          "y": -2.08,
+          "shape": "square",
+          "requires": [
+            "carp-trunk"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:crate|game:crate-*",
+              "text": "objective-line-carp-crate-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "husbandry",
+      "quests": [
+        {
+          "code": "herd-trap",
+          "x": 0.0,
+          "y": -0.83,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:*baskettrap*",
+              "text": "objective-line-herd-trap-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-bait",
+          "x": 1.82,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "herd-trap"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "*baskettrap*|trap-*|trapcrate-*",
+              "text": "objective-line-herd-bait-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-catch",
+          "x": 3.63,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "herd-bait"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "hare-*|chicken-*|raccoon-*|fox-*",
+              "text": "objective-line-herd-catch-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-pen",
+          "x": 1.82,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "carp-fence"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "count": 12,
+              "code": "woodenfence-*"
+            },
+            {
+              "type": "place",
+              "code": "woodenfencegate-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "herd-first",
+          "x": 5.45,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-catch",
+            "herd-pen",
+            "herd-big"
+          ],
+          "requiresAny": true,
+          "objectives": [
+            {
+              "type": "blocknear",
+              "count": 12,
+              "code": "woodenfence-*"
+            },
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "chicken-*|pig-*|sheep-*|goat-*|hare-*",
+              "text": "objective-line-herd-first-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-strough",
+          "x": 3.63,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-pen"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:trough-*small*",
+              "text": "objective-line-herd-strough-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-feed",
+          "x": 5.45,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-strough"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:grain-*|game:drygrass|game:vegetable-*|game:fruit-*|game:legume-*",
+              "text": "objective-line-herd-feed-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-ltrough",
+          "x": 7.26,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-feed"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:trough-*large*",
+              "text": "objective-line-herd-ltrough-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-keep",
+          "x": 8.17,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-first"
+          ],
+          "objectives": [
+            {
+              "type": "blocknear",
+              "code": "trough-*",
+              "text": "objective-line-herd-keep-0"
+            },
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "chicken-*|pig-*|sheep-*|goat-*|hare-*",
+              "text": "objective-line-herd-keep-1"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "herd-hares",
+          "x": 6.4,
+          "y": -1.26,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "hare-*",
+              "text": "objective-line-herd-hares-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-goats",
+          "x": 8.85,
+          "y": -2.05,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "goat-*",
+              "text": "objective-line-herd-goats-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-chickens",
+          "x": 10.37,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "chicken-*",
+              "text": "objective-line-herd-chickens-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-sheep",
+          "x": 8.85,
+          "y": 2.05,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "sheep-*",
+              "text": "objective-line-herd-sheep-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-pigs",
+          "x": 6.4,
+          "y": 1.26,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "count": 2,
+              "code": "pig-*",
+              "text": "objective-line-herd-pigs-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-henbox",
+          "x": 12.18,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-chickens"
+          ],
+          "objectives": [
+            {
+              "type": "place",
+              "code": "game:henbox|game:henbox-*",
+              "text": "objective-line-herd-henbox-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-eggs",
+          "x": 14.0,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-henbox"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:egg-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:egg-chicken-raw",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "herd-chicks",
+          "x": 15.82,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-eggs"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "chicken-baby*|chicken-chick*|chicken-*poult",
+              "text": "objective-line-herd-chicks-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-feathers",
+          "x": 12.18,
+          "y": -1.11,
+          "shape": "square",
+          "requires": [
+            "herd-chickens"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:feather"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:feather",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "code": "herd-breed",
+          "x": 10.9,
+          "y": -3.33,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "level": 1,
+              "code": "chicken-*|pig-*|sheep-*|goat-*|hare-*",
+              "text": "objective-line-herd-breed-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "herd-gen2",
+          "x": 12.71,
+          "y": -3.33,
+          "shape": "square",
+          "requires": [
+            "herd-breed"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "level": 2,
+              "code": "chicken-*|pig-*|sheep-*|goat-*|hare-*",
+              "text": "objective-line-herd-gen2-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "code": "herd-tame",
+          "x": 14.53,
+          "y": -3.33,
+          "shape": "square",
+          "requires": [
+            "herd-gen2"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "level": 3,
+              "count": 3,
+              "code": "chicken-*|pig-*|sheep-*|goat-*|hare-*",
+              "text": "objective-line-herd-tame-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "herd-milk",
+          "x": 16.35,
+          "y": -3.33,
+          "shape": "square",
+          "requires": [
+            "herd-tame"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:milkportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-butcher",
+          "x": 10.9,
+          "y": 3.33,
+          "shape": "square",
+          "requires": [
+            "herd-keep"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:redmeat-raw|game:bushmeat-raw|game:poultry-raw",
+              "text": "objective-line-herd-butcher-0"
+            },
+            {
+              "type": "obtain",
+              "code": "game:hide-raw-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:fat",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "herd-hides",
+          "x": 12.71,
+          "y": 3.33,
+          "shape": "square",
+          "requires": [
+            "herd-butcher"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-raw-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-fat",
+          "x": 12.71,
+          "y": 4.17,
+          "shape": "square",
+          "requires": [
+            "herd-butcher"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:fat"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-ride",
+          "x": 14.53,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-break",
+            "herd-buy"
+          ],
+          "requiresAny": true,
+          "objectives": [
+            {
+              "type": "mounted"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "herd-master",
+          "x": 19.07,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "herd-chicks",
+            "herd-milk",
+            "herd-hides",
+            "herd-fat",
+            "herd-pack"
+          ],
+          "rail": 17.71,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:cleaver-copper",
+              "count": 1
+            },
+            {
+              "code": "game:drygrass",
+              "count": 64
+            },
+            {
+              "code": "game:rope",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "herd-calf",
+          "x": 9.08,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-ltrough",
+            "herd-ctrap"
+          ],
+          "noLine": [
+            "herd-ctrap"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "deer-elk-baby-*|deer-albinoelk-baby-*",
+              "text": "objective-text-calf"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-raise",
+          "x": 10.9,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-calf"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "deer-elk-adult-*|deer-albinoelk-adult-*|tameddeer-*",
+              "text": "objective-line-herd-raise-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-break",
+          "x": 12.71,
+          "y": 5.0,
+          "shape": "square",
+          "requires": [
+            "herd-raise"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "tameddeer-*|*elk*tame*",
+              "text": "objective-line-herd-break-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-buy",
+          "x": 12.71,
+          "y": 5.97,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "tameddeer-*|*elk*tame*",
+              "text": "objective-line-herd-buy-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-pack",
+          "x": 16.35,
+          "y": 5.97,
+          "shape": "square",
+          "requires": [
+            "herd-ride"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoovedwearables-*-saddlebags*",
+              "text": "objective-line-herd-pack-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-ctrap",
+          "x": 1.82,
+          "y": -1.81,
+          "shape": "square",
+          "requires": [
+            "herd-trap"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:trapcrate-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "herd-big",
+          "x": 3.63,
+          "y": -1.81,
+          "shape": "square",
+          "requires": [
+            "herd-ctrap"
+          ],
+          "objectives": [
+            {
+              "type": "entitynear",
+              "code": "pig-*|sheep-*|goat-*|deer-*",
+              "text": "objective-line-herd-big-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "textiles",
+      "quests": [
+        {
+          "code": "tailor-hides",
+          "x": 1.96,
+          "y": 0.0,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-raw-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-salt",
+          "x": 3.91,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "tailor-hides"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-salted-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-soak",
+          "x": 3.91,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-hides",
+            "tailor-lime"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-soaked-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-oil",
+          "x": 3.91,
+          "y": 1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-hides"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-oiled-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-pelt",
+          "x": 5.59,
+          "y": 1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-oil"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-pelt-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-fur",
+          "x": 7.26,
+          "y": 1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-pelt"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clothes-*-fur*|game:clothes-*-*-fur*|game:armor-*-hide-*",
+              "text": "objective-line-tailor-fur-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-scrape",
+          "x": 5.59,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-soak"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-scraped-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-lime",
+          "x": 1.96,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-findlime"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:limewaterportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-weak",
+          "x": 5.59,
+          "y": -1.67,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:weaktanninportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-strong",
+          "x": 7.26,
+          "y": -1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-weak"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:strongtanninportion"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-prep",
+          "x": 7.26,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-weak",
+            "tailor-scrape"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-prepared-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-leather",
+          "x": 8.94,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-prep",
+            "tailor-strong"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:leather-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            },
+            {
+              "code": "game:leather-normal-plain",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-backpack",
+          "x": 10.62,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-leather"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:backpack-normal"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "tailor-findlime",
+          "x": 0.0,
+          "y": -0.83,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:lime|game:powder-borax",
+              "text": "objective-line-tailor-findlime-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-saddle",
+          "x": 10.62,
+          "y": -1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-leather"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoovedwearables-*-saddle1",
+              "text": "objective-line-tailor-saddle-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-bridle",
+          "x": 12.29,
+          "y": -1.67,
+          "shape": "square",
+          "requires": [
+            "tailor-saddle"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hoovedwearables-*-bridle*",
+              "text": "objective-line-tailor-bridle-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-sleather",
+          "x": 12.29,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-backpack"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:leather-sturdy-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-sbackpack",
+          "x": 13.97,
+          "y": -0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-sleather"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:backpack-sturdy"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-armour",
+          "x": 10.62,
+          "y": 0.0,
+          "shape": "square",
+          "requires": [
+            "tailor-leather"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:armor-*-jerkin-*|game:armor-*-sewn-*|game:armor-*-improvised-*",
+              "text": "objective-line-tailor-armour-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-huge",
+          "x": 10.62,
+          "y": 0.83,
+          "shape": "square",
+          "requires": [
+            "tailor-leather"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:hide-prepared-huge|game:hide-scraped-huge|game:hide-soaked-huge",
+              "text": "objective-line-tailor-huge-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-master",
+          "x": 16.77,
+          "y": 1.67,
+          "shape": "star",
+          "requires": [
+            "tailor-bridle",
+            "tailor-sbackpack",
+            "tailor-armour",
+            "tailor-huge",
+            "tailor-fur",
+            "tailor-sack",
+            "tailor-shirt",
+            "tailor-trousers",
+            "tailor-dyecloth",
+            "tailor-dyeblue"
+          ],
+          "rail": 15.37,
+          "objectives": [],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 10
+            },
+            {
+              "code": "game:shears-copper",
+              "count": 1
+            },
+            {
+              "code": "game:leather-normal-plain",
+              "count": 4
+            },
+            {
+              "code": "game:flaxtwine",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "code": "tailor-twine",
+          "x": 0.0,
+          "y": 3.78,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:flaxtwine"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:flaxtwine",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "code": "tailor-linen",
+          "x": 1.96,
+          "y": 3.78,
+          "shape": "square",
+          "requires": [
+            "tailor-twine"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:linen-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-kit",
+          "x": 1.96,
+          "y": 4.62,
+          "shape": "square",
+          "requires": [
+            "tailor-twine"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:sewingkit"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-sack",
+          "x": 3.91,
+          "y": 2.95,
+          "shape": "square",
+          "requires": [
+            "tailor-linen"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:linensack"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-cloth",
+          "x": 3.91,
+          "y": 3.78,
+          "shape": "square",
+          "requires": [
+            "tailor-linen"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cloth-plain"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            },
+            {
+              "code": "game:cloth-plain",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "code": "tailor-shirt",
+          "x": 5.87,
+          "y": 3.78,
+          "shape": "square",
+          "requires": [
+            "tailor-cloth"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clothes-upperbody-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-trousers",
+          "x": 5.87,
+          "y": 4.62,
+          "shape": "square",
+          "requires": [
+            "tailor-cloth"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:clothes-lowerbody-*"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-alum",
+          "x": 3.91,
+          "y": 5.45,
+          "shape": "square",
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:dilutedalumportion|game:dilutedboraxportion|game:dilutedcassiteriteportion|game:dilutedchromiteportion",
+              "text": "objective-line-tailor-alum-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-mordant",
+          "x": 5.87,
+          "y": 5.45,
+          "shape": "square",
+          "requires": [
+            "tailor-cloth",
+            "tailor-alum"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cloth-mordant"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-yellow",
+          "x": 7.82,
+          "y": 5.45,
+          "shape": "square",
+          "requires": [
+            "tailor-mordant"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:dye-yellow"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-dyecloth",
+          "x": 9.78,
+          "y": 5.45,
+          "shape": "square",
+          "requires": [
+            "tailor-yellow"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cloth-yellow"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-woad",
+          "x": 7.82,
+          "y": 6.28,
+          "shape": "square",
+          "requires": [
+            "tailor-mordant"
+          ],
+          "objectives": [
+            {
+              "type": "holds",
+              "code": "game:dye-woad|game:dye-blue",
+              "text": "objective-line-tailor-woad-0"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "code": "tailor-dyeblue",
+          "x": 9.78,
+          "y": 6.28,
+          "shape": "square",
+          "requires": [
+            "tailor-woad"
+          ],
+          "objectives": [
+            {
+              "type": "obtain",
+              "code": "game:cloth-blue"
+            }
+          ],
+          "rewards": [
+            {
+              "code": "game:gear-rusty",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+	"code": "fieldmarker",
+	"class": "BlockFieldMarker",
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Marks out a field for farmers, like MineColonies' scarecrow. Model (0.225.0, tools/models/marker_models.py): a scarecrow
+	// two blocks tall on a pole, with a square hay bale head, a leather jacket and a straw hat.
+	"shape": { "base": "createacolony:block/fieldmarker" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"black": { "base": "game:block/black" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"brown": { "base": "game:block/cloth/linen/brown" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"cobble": { "base": "game:block/stone/cobblestone/granite1" },
+		"hay": { "base": "game:block/hay/normal-side" },
+		"haytop": { "base": "game:block/hay/normal-top" },
+		"leather": { "base": "game:block/leather/plain" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"rope": { "base": "game:block/cloth/reedrope" },
+		"straw": { "base": "createacolony:block/scenes/straw" }
+	},
+	// Two blocks tall to look at, but only the post is solid.
+	"collisionbox": { "x1": 0.375, "y1": 0, "z1": 0.375, "x2": 0.625, "y2": 1.5, "z2": 0.625 },
+	"selectionbox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 2, "z2": 0.9375 },
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 1,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

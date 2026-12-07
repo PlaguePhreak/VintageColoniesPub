@@ -1,0 +1,36 @@
+{
+	"code": "workstation-healer",
+	"class": "BlockWorkStation",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "healer",
+		// A work station: it goes inside a Church's zone and uses the Church's storage, plus these few slots.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 9 },
+		"quantityColumns": { "hut": 3 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The Healer's Station. Scene model (0.225.0, tools/models/hut_scenes.py): a folding cot with a pillow and a blanket, a basin, bandages and a satchel.
+	"shape": { "base": "createacolony:block/workstation-healer" },
+	"textures": {
+		"bandage": { "base": "game:item/medicine/linen/plain" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"ceramic": { "base": "game:block/clay/ceramic" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"greenblanket": { "base": "game:block/wood/bed/normal/blanket/greenplaid-head" },
+		"leather": { "base": "game:block/leather/plain" },
+		"pillow": { "base": "game:block/wood/bed/normal/pillow" },
+		"red": { "base": "game:block/cloth/linen/red" },
+		"white": { "base": "game:block/cloth/linen/white" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

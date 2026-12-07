@@ -1,0 +1,35 @@
+{
+	"code": "hut-boardinghouse",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "boardinghouse",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Boarding House. Scene model (0.225.0, tools/models/hut_scenes.py): a bunk bed with two blankets, a ladder and a chest.
+	"shape": { "base": "createacolony:block/hut-boardinghouse" },
+	"textures": {
+		"bedside": { "base": "game:block/wood/bed/normal/side1" },
+		"blanket": { "base": "game:block/wood/bed/normal/blanket/blueplaid-head" },
+		"chest": { "base": "game:block/wood/chest/aged/sides" },
+		"chestlid": { "base": "game:block/wood/chest/aged/lid" },
+		"greenblanket": { "base": "game:block/wood/bed/normal/blanket/greenplaid-head" },
+		"mattress": { "base": "game:block/wood/bed/normal/matress" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"pillow": { "base": "game:block/wood/bed/normal/pillow" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

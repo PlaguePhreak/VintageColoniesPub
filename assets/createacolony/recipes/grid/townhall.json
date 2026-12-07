@@ -1,0 +1,10 @@
+{
+	"ingredientPattern": "PPP,PWP,PPP",
+	"ingredients": {
+		"P": { "type": "item", "code": "game:plank-*" },
+		"W": { "type": "item", "code": "createacolony:builderswand" }
+	},
+	"width": 3,
+	"height": 3,
+	"output": { "type": "block", "code": "createacolony:townhall" }
+}

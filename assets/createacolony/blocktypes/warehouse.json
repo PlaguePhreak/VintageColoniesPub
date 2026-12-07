@@ -1,0 +1,30 @@
+{
+	"code": "warehouse",
+	"class": "BlockWarehouse",
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// Scene model (0.225.0, tools/models/hut_scenes.py): a banded chest with a crate on top, a tied sack, a barrel and a tally board.
+	"shape": { "base": "createacolony:block/hut-warehouse" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"barrellid": { "base": "game:block/wood/barrel/lid" },
+		"bucket": { "base": "game:block/wood/bucket/aged-sides" },
+		"burlap": { "base": "game:block/cloth/burlap/sides" },
+		"burlapstitch": { "base": "game:block/cloth/burlap/sides-stiches" },
+		"chest": { "base": "game:block/wood/chest/aged/sides" },
+		"chestlid": { "base": "game:block/wood/chest/aged/lid" },
+		"crate": { "base": "game:block/wood/crate/aged-sides" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"label": { "base": "game:block/wood/crate/label-building" },
+		"oak": { "base": "game:block/wood/planks/oak1" },
+		"paper": { "base": "game:block/cloth/paper/blank-small" },
+		"rope": { "base": "game:block/cloth/reedrope" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

@@ -1,0 +1,1056 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"aged": "game:block/wood/debarked/aged",
+		"barrellid": "game:block/wood/barrel/lid",
+		"bucket": "game:block/wood/bucket/aged-sides",
+		"burlap": "game:block/cloth/burlap/sides",
+		"burlapstitch": "game:block/cloth/burlap/sides-stiches",
+		"chest": "game:block/wood/chest/aged/sides",
+		"chestlid": "game:block/wood/chest/aged/lid",
+		"crate": "game:block/wood/crate/aged-sides",
+		"iron": "game:block/metal/ingot/iron",
+		"label": "game:block/wood/crate/label-building",
+		"oak": "game:block/wood/planks/oak1",
+		"paper": "game:block/cloth/paper/blank-small",
+		"rope": "game:block/cloth/reedrope"
+	},
+	"elements": [
+		{
+			"name": "Chest",
+			"from": [
+				0.8,
+				0,
+				5
+			],
+			"to": [
+				11.2,
+				6.5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#chest",
+					"uv": [
+						0.8,
+						9.5,
+						11.2,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#chest",
+					"uv": [
+						0.8,
+						9.5,
+						11.2,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#chest",
+					"uv": [
+						5,
+						9.5,
+						13.5,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#chest",
+					"uv": [
+						5,
+						9.5,
+						13.5,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#chestlid",
+					"uv": [
+						0.8,
+						5,
+						11.2,
+						13.5
+					]
+				},
+				"down": {
+					"texture": "#chest",
+					"uv": [
+						0.8,
+						5,
+						11.2,
+						13.5
+					]
+				}
+			}
+		},
+		{
+			"name": "ChestLid",
+			"from": [
+				0.6,
+				6.5,
+				4.8
+			],
+			"to": [
+				11.4,
+				8.5,
+				13.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#chestlid",
+					"uv": [
+						0.6,
+						7.5,
+						11.4,
+						9.5
+					]
+				},
+				"south": {
+					"texture": "#chestlid",
+					"uv": [
+						0.6,
+						7.5,
+						11.4,
+						9.5
+					]
+				},
+				"east": {
+					"texture": "#chestlid",
+					"uv": [
+						4.8,
+						7.5,
+						13.7,
+						9.5
+					]
+				},
+				"west": {
+					"texture": "#chestlid",
+					"uv": [
+						4.8,
+						7.5,
+						13.7,
+						9.5
+					]
+				},
+				"up": {
+					"texture": "#chestlid",
+					"uv": [
+						0.6,
+						4.8,
+						11.4,
+						13.7
+					]
+				},
+				"down": {
+					"texture": "#chestlid",
+					"uv": [
+						0.6,
+						4.8,
+						11.4,
+						13.7
+					]
+				}
+			}
+		},
+		{
+			"name": "Latch",
+			"from": [
+				5.3,
+				5,
+				13.5
+			],
+			"to": [
+				6.7,
+				7.2,
+				13.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						5.3,
+						8.8,
+						6.7,
+						11.0
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						5.3,
+						8.8,
+						6.7,
+						11.0
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						13.5,
+						8.8,
+						13.9,
+						11.0
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						13.5,
+						8.8,
+						13.9,
+						11.0
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						5.3,
+						13.5,
+						6.7,
+						13.9
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						5.3,
+						13.5,
+						6.7,
+						13.9
+					]
+				}
+			}
+		},
+		{
+			"name": "BandL",
+			"from": [
+				2.2,
+				0,
+				4.9
+			],
+			"to": [
+				2.8,
+				8.6,
+				13.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						2.2,
+						7.4,
+						2.8,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						2.2,
+						7.4,
+						2.8,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						4.9,
+						7.4,
+						13.8,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						4.9,
+						7.4,
+						13.8,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						2.2,
+						4.9,
+						2.8,
+						13.8
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						2.2,
+						4.9,
+						2.8,
+						13.8
+					]
+				}
+			}
+		},
+		{
+			"name": "BandR",
+			"from": [
+				9.2,
+				0,
+				4.9
+			],
+			"to": [
+				9.8,
+				8.6,
+				13.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						9.2,
+						7.4,
+						9.8,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						9.2,
+						7.4,
+						9.8,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						4.9,
+						7.4,
+						13.8,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						4.9,
+						7.4,
+						13.8,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						9.2,
+						4.9,
+						9.8,
+						13.8
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						9.2,
+						4.9,
+						9.8,
+						13.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Crate",
+			"from": [
+				2,
+				8.5,
+				6
+			],
+			"to": [
+				9.5,
+				14.5,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#crate",
+					"uv": [
+						2,
+						1.5,
+						9.5,
+						7.5
+					]
+				},
+				"south": {
+					"texture": "#label",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#crate",
+					"uv": [
+						6,
+						1.5,
+						12.5,
+						7.5
+					]
+				},
+				"west": {
+					"texture": "#crate",
+					"uv": [
+						6,
+						1.5,
+						12.5,
+						7.5
+					]
+				},
+				"up": {
+					"texture": "#crate",
+					"uv": [
+						2,
+						6,
+						9.5,
+						12.5
+					]
+				},
+				"down": {
+					"texture": "#crate",
+					"uv": [
+						2,
+						6,
+						9.5,
+						12.5
+					]
+				}
+			}
+		},
+		{
+			"name": "Sack",
+			"from": [
+				11.6,
+				0,
+				9
+			],
+			"to": [
+				15.6,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#burlapstitch",
+					"uv": [
+						11.6,
+						10,
+						15.6,
+						16
+					]
+				},
+				"south": {
+					"texture": "#burlapstitch",
+					"uv": [
+						11.6,
+						10,
+						15.6,
+						16
+					]
+				},
+				"east": {
+					"texture": "#burlapstitch",
+					"uv": [
+						9,
+						10,
+						14,
+						16
+					]
+				},
+				"west": {
+					"texture": "#burlapstitch",
+					"uv": [
+						9,
+						10,
+						14,
+						16
+					]
+				},
+				"up": {
+					"texture": "#burlap",
+					"uv": [
+						11.6,
+						9,
+						15.6,
+						14
+					]
+				},
+				"down": {
+					"texture": "#burlapstitch",
+					"uv": [
+						11.6,
+						9,
+						15.6,
+						14
+					]
+				}
+			}
+		},
+		{
+			"name": "SackNeck",
+			"from": [
+				12.6,
+				6,
+				10.5
+			],
+			"to": [
+				14.6,
+				7.2,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#burlap",
+					"uv": [
+						12.6,
+						8.8,
+						14.6,
+						10.0
+					]
+				},
+				"south": {
+					"texture": "#burlap",
+					"uv": [
+						12.6,
+						8.8,
+						14.6,
+						10.0
+					]
+				},
+				"east": {
+					"texture": "#burlap",
+					"uv": [
+						10.5,
+						8.8,
+						12.5,
+						10.0
+					]
+				},
+				"west": {
+					"texture": "#burlap",
+					"uv": [
+						10.5,
+						8.8,
+						12.5,
+						10.0
+					]
+				},
+				"up": {
+					"texture": "#burlap",
+					"uv": [
+						12.6,
+						10.5,
+						14.6,
+						12.5
+					]
+				},
+				"down": {
+					"texture": "#burlap",
+					"uv": [
+						12.6,
+						10.5,
+						14.6,
+						12.5
+					]
+				}
+			}
+		},
+		{
+			"name": "SackTie",
+			"from": [
+				12.4,
+				6.6,
+				10.3
+			],
+			"to": [
+				14.8,
+				7,
+				12.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#rope",
+					"uv": [
+						12.4,
+						9,
+						14.8,
+						9.4
+					]
+				},
+				"south": {
+					"texture": "#rope",
+					"uv": [
+						12.4,
+						9,
+						14.8,
+						9.4
+					]
+				},
+				"east": {
+					"texture": "#rope",
+					"uv": [
+						10.3,
+						9,
+						12.7,
+						9.4
+					]
+				},
+				"west": {
+					"texture": "#rope",
+					"uv": [
+						10.3,
+						9,
+						12.7,
+						9.4
+					]
+				},
+				"up": {
+					"texture": "#rope",
+					"uv": [
+						12.4,
+						10.3,
+						14.8,
+						12.7
+					]
+				},
+				"down": {
+					"texture": "#rope",
+					"uv": [
+						12.4,
+						10.3,
+						14.8,
+						12.7
+					]
+				}
+			}
+		},
+		{
+			"name": "SackTop",
+			"from": [
+				12.2,
+				7.2,
+				10
+			],
+			"to": [
+				15,
+				7.8,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#burlap",
+					"uv": [
+						12.2,
+						8.2,
+						15.0,
+						8.8
+					]
+				},
+				"south": {
+					"texture": "#burlap",
+					"uv": [
+						12.2,
+						8.2,
+						15.0,
+						8.8
+					]
+				},
+				"east": {
+					"texture": "#burlap",
+					"uv": [
+						10,
+						8.2,
+						13,
+						8.8
+					]
+				},
+				"west": {
+					"texture": "#burlap",
+					"uv": [
+						10,
+						8.2,
+						13,
+						8.8
+					]
+				},
+				"up": {
+					"texture": "#burlap",
+					"uv": [
+						12.2,
+						10,
+						15.0,
+						13
+					]
+				},
+				"down": {
+					"texture": "#burlap",
+					"uv": [
+						12.2,
+						10,
+						15.0,
+						13
+					]
+				}
+			}
+		},
+		{
+			"name": "TallyPost",
+			"from": [
+				13,
+				0,
+				2.2
+			],
+			"to": [
+				14,
+				13,
+				3.2
+			],
+			"faces": {
+				"north": {
+					"texture": "#aged",
+					"uv": [
+						13,
+						3,
+						14,
+						16
+					]
+				},
+				"south": {
+					"texture": "#aged",
+					"uv": [
+						13,
+						3,
+						14,
+						16
+					]
+				},
+				"east": {
+					"texture": "#aged",
+					"uv": [
+						2.2,
+						3,
+						3.2,
+						16
+					]
+				},
+				"west": {
+					"texture": "#aged",
+					"uv": [
+						2.2,
+						3,
+						3.2,
+						16
+					]
+				},
+				"up": {
+					"texture": "#aged",
+					"uv": [
+						13,
+						2.2,
+						14,
+						3.2
+					]
+				},
+				"down": {
+					"texture": "#aged",
+					"uv": [
+						13,
+						2.2,
+						14,
+						3.2
+					]
+				}
+			}
+		},
+		{
+			"name": "TallyBoard",
+			"from": [
+				10.6,
+				8,
+				3.2
+			],
+			"to": [
+				15.6,
+				13.5,
+				3.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#oak",
+					"uv": [
+						10.6,
+						2.5,
+						15.6,
+						8.0
+					]
+				},
+				"south": {
+					"texture": "#oak",
+					"uv": [
+						10.6,
+						2.5,
+						15.6,
+						8.0
+					]
+				},
+				"east": {
+					"texture": "#oak",
+					"uv": [
+						3.2,
+						2.5,
+						3.7,
+						8.0
+					]
+				},
+				"west": {
+					"texture": "#oak",
+					"uv": [
+						3.2,
+						2.5,
+						3.7,
+						8.0
+					]
+				},
+				"up": {
+					"texture": "#oak",
+					"uv": [
+						10.6,
+						3.2,
+						15.6,
+						3.7
+					]
+				},
+				"down": {
+					"texture": "#oak",
+					"uv": [
+						10.6,
+						3.2,
+						15.6,
+						3.7
+					]
+				}
+			}
+		},
+		{
+			"name": "TallyPaper",
+			"from": [
+				11.1,
+				8.6,
+				3.7
+			],
+			"to": [
+				15.1,
+				13,
+				3.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#paper",
+					"uv": [
+						11.1,
+						3,
+						15.1,
+						7.4
+					]
+				},
+				"south": {
+					"texture": "#paper",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				},
+				"east": {
+					"texture": "#paper",
+					"uv": [
+						3.7,
+						3,
+						3.8,
+						7.4
+					]
+				},
+				"west": {
+					"texture": "#paper",
+					"uv": [
+						3.7,
+						3,
+						3.8,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#paper",
+					"uv": [
+						11.1,
+						3.7,
+						15.1,
+						3.8
+					]
+				},
+				"down": {
+					"texture": "#paper",
+					"uv": [
+						11.1,
+						3.7,
+						15.1,
+						3.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Barrel",
+			"from": [
+				1,
+				0,
+				0.6
+			],
+			"to": [
+				5.4,
+				7,
+				4.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#bucket",
+					"uv": [
+						1,
+						9,
+						5.4,
+						16
+					]
+				},
+				"south": {
+					"texture": "#bucket",
+					"uv": [
+						1,
+						9,
+						5.4,
+						16
+					]
+				},
+				"east": {
+					"texture": "#bucket",
+					"uv": [
+						0.6,
+						9,
+						4.6,
+						16
+					]
+				},
+				"west": {
+					"texture": "#bucket",
+					"uv": [
+						0.6,
+						9,
+						4.6,
+						16
+					]
+				},
+				"up": {
+					"texture": "#barrellid",
+					"uv": [
+						1,
+						0.6,
+						5.4,
+						4.6
+					]
+				},
+				"down": {
+					"texture": "#bucket",
+					"uv": [
+						1,
+						0.6,
+						5.4,
+						4.6
+					]
+				}
+			}
+		},
+		{
+			"name": "BarrelHoop",
+			"from": [
+				0.8,
+				4.6,
+				0.4
+			],
+			"to": [
+				5.6,
+				5.2,
+				4.8
+			],
+			"faces": {
+				"north": {
+					"texture": "#iron",
+					"uv": [
+						0.8,
+						10.8,
+						5.6,
+						11.4
+					]
+				},
+				"south": {
+					"texture": "#iron",
+					"uv": [
+						0.8,
+						10.8,
+						5.6,
+						11.4
+					]
+				},
+				"east": {
+					"texture": "#iron",
+					"uv": [
+						0.4,
+						10.8,
+						4.8,
+						11.4
+					]
+				},
+				"west": {
+					"texture": "#iron",
+					"uv": [
+						0.4,
+						10.8,
+						4.8,
+						11.4
+					]
+				},
+				"up": {
+					"texture": "#iron",
+					"uv": [
+						0.8,
+						0.4,
+						5.6,
+						4.8
+					]
+				},
+				"down": {
+					"texture": "#iron",
+					"uv": [
+						0.8,
+						0.4,
+						5.6,
+						4.8
+					]
+				}
+			}
+		}
+	]
+}

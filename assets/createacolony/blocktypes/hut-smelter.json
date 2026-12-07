@@ -1,0 +1,36 @@
+{
+	"code": "hut-smelter",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "smelter",
+		// The hut's own storage; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Smelter's Hut. Scene model (0.225.0, tools/models/hut_scenes.py): a brick bloomery glowing inside, bellows, a crucible and copper ingots.
+	"shape": { "base": "createacolony:block/hut-smelter" },
+	"textures": {
+		"bloombase": { "base": "game:block/clay/bloomery/base" },
+		"bloomchimney": { "base": "game:block/clay/bloomery/chimney" },
+		"bloomfront": { "base": "game:block/clay/bloomery/front" },
+		"ceramic": { "base": "game:block/clay/ceramic" },
+		"copper": { "base": "game:block/metal/ingot/copper" },
+		"ember": { "base": "game:block/coal/ember" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"leather": { "base": "game:block/leather/plain" },
+		"planks": { "base": "game:block/wood/planks/aged1" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}

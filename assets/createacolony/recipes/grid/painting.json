@@ -1,0 +1,11 @@
+{
+	// A blank canvas: 8 boards around 4 linen, as PlaguePhreak asked. Put it in the middle of the grid with buckets of dye around it to paint a picture (src/Block/PaintingRecipes.cs).
+	"ingredientPattern": "PPP,PLP,PPP",
+	"ingredients": {
+		"P": { "type": "item", "code": "game:plank-*" },
+		"L": { "type": "block", "code": "game:linen-normal-down", "quantity": 4 }
+	},
+	"width": 3,
+	"height": 3,
+	"output": { "type": "block", "code": "createacolony:painting-blank-north" }
+}

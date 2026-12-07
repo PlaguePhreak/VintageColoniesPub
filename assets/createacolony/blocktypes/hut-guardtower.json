@@ -1,0 +1,38 @@
+{
+	"code": "hut-guardtower",
+	"class": "BlockColonyHut",
+	"entityClass": "ColonyHut",
+	"attributes": {
+		"buildingType": "guardtower",
+		// The tower's own storage, for weapons, armor and the Minimum stock; chests next to it add more.
+		"defaultType": "hut",
+		"inventoryClassName": "colonyhut",
+		"quantitySlots": { "hut": 25 },
+		"quantityColumns": { "hut": 5 },
+		"dialogTitleLangCode": { "hut": "createacolony:hut-storage" }
+	},
+	"creativeinventory": { "general": ["*"], "vintagecolonies": ["*"] },
+	"blockmaterial": "Wood",
+	"drawtype": "json",
+	// The seed of the Guard Tower. Scene model (0.225.0, tools/models/hut_scenes.py): a chest with a map and a horn, a spear rack with a shield, and a lantern on a pole.
+	"shape": { "base": "createacolony:block/hut-guardtower" },
+	"textures": {
+		"aged": { "base": "game:block/wood/debarked/aged" },
+		"blue": { "base": "game:block/cloth/linen/blue" },
+		"bone": { "base": "game:block/creature/bone" },
+		"brass": { "base": "game:block/metal/ingot/brass" },
+		"candle": { "base": "game:block/candle" },
+		"chest": { "base": "game:block/wood/chest/aged/sides" },
+		"chestlid": { "base": "game:block/wood/chest/aged/lid" },
+		"debarked": { "base": "game:block/wood/debarked/oak" },
+		"iron": { "base": "game:block/metal/ingot/iron" },
+		"map": { "base": "createacolony:block/scenes/map" },
+		"planks": { "base": "game:block/wood/planks/aged1" }
+	},
+	"sideopaque": { "all": false },
+	"sidesolid": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" }
+}
