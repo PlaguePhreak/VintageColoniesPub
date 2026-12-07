@@ -961,6 +961,14 @@ public class ColonyConfig
     // Raids (0.181.0 design doc)
     /// <summary>Raids can happen at all; each colony can also switch them off on its Town Hall Settings tab.</summary>
     public bool Raids = true;
+    /// <summary>
+    /// Beta 1.0 (PlaguePhreak): whether a newly founded colony starts with raids on. Off by default, so new colonies get no
+    /// raids until an officer turns them on with the Raids button on the Town Hall Settings tab.
+    /// Colonies founded before this keep their own setting.
+    /// </summary>
+    public bool RaidsOnInNewColonies = false;
+    /// <summary>Beta 1.0 (PlaguePhreak): whether a newly founded colony starts with the Restless on. Off by default; the Town Hall turns them on.</summary>
+    public bool RestlessOnInNewColonies = false;
     /// <summary>A colony is raided once it has this many grown settlers (PlaguePhreak: whatever the Town Hall level).</summary>
     public int RaidMinSettlers = 8;
     /// <summary>Days between raids: at least RaidMinDays, usually up to an in-game month, never more than RaidMaxDays (PlaguePhreak).</summary>
