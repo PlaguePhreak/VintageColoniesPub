@@ -4,7 +4,7 @@ A Vintage Story mod inspired by MineColonies. Found a colony, recruit settlers, 
 on its own: settlers build, farm, hunt, craft, haul and stand guard, and a Mayor plans the town.
 
 ## Status
-- **Beta, in testing.** The current build is 0.227.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
+- **Beta, in testing.** The current build is 0.228.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
 - Most features are built but are still being tested in long games, so expect bugs.
 - Single player comes first. Multiplayer is planned for later.
 
@@ -77,6 +77,8 @@ You can also place huts yourself with the Builder's Wand, and turn the Mayor's c
 A build pack is a folder of WorldEdit designs. Put a folder with a `packinfo.json` (name, author and description)
 in `ModConfig/createacolony/blueprints/` and it shows on the Builder's Wand. The mod copies an **Example pack**
 to `ModConfig/createacolony/Example pack/` the first time it runs, with a read-me and the folder layout to copy.
+Each building has one file per level (`level1.json`, `level2.json`, ...). There is no top level: a building
+goes as high as its pack has files. Around 5 levels is recommended (the Boarding House has at most 2).
 Type `/colony reloadblueprints` to load a new pack without restarting.
 
 The mod comes with **Default Test 1** (the starting pack) and **Plague's Pack**.

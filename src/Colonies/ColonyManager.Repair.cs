@@ -59,12 +59,12 @@ public partial class ColonyManager
 
     /// <summary>
     /// Things a repair does not take out where the blueprint has air: anything with a block entity (beds,
-    /// racks, shelves, signs, chests) and paintings.
+    /// racks, shelves, signs, chests).
     /// </summary>
     bool IsKeptInRepair(BuildStep step, BlockPos pos)
     {
         if (step.BlockId != 0) return false;
         var ba = sapi.World.BlockAccessor;
-        return ba.GetBlockEntity(pos) != null || ba.GetBlock(pos) is BlockPainting;
+        return ba.GetBlockEntity(pos) != null;
     }
 }

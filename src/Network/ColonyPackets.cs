@@ -590,7 +590,7 @@ public class HutSnapshot
     [ProtoMember(309)] public bool IsStation;
     /// <summary>The level Force upgrade would raise this hut to, 0 when it can't (ColonyManager.ForceUpgradeLevel).</summary>
     [ProtoMember(2601)] public int ForceUpgradeTo;
-    /// <summary>The highest level any hut can have (BlueprintLibrary.MaxLevels).</summary>
+    /// <summary>The highest level this hut can reach: its pack's last level file, or Force upgrade's top (BuildingTypes.TopLevel).</summary>
     [ProtoMember(2602)] public int TopLevel;
     /// <summary>A Market's For sale tab (ColonyManager.Market.cs): one row per kind it can sell.</summary>
     [ProtoMember(3500)] public bool IsMarket;

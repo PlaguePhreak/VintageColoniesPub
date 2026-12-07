@@ -140,7 +140,14 @@ public class MinePiece
 /// </summary>
 public class BlueprintLibrary
 {
-    public const int MaxLevels = 5;
+    /// <summary>
+    /// How many levels a pack is advised to have (0.226.1): huts have no top level of their own any more and go as high
+    /// as their pack has level files, with no gaps. Force upgrade still stops here, and quarry depth is sized for it.
+    /// </summary>
+    public const int RecommendedLevels = 5;
+
+    /// <summary>Level files are looked for up to here at most, so a broken pack can't make the search run on.</summary>
+    public const int SafetyLevels = 50;
 
     readonly ICoreServerAPI sapi;
     readonly ColonyConfig config;
@@ -251,7 +258,7 @@ public class BlueprintLibrary
         int max = 0;
         if (type == BuildingTypes.MineshaftEntrance) max = EntranceStyle(style) != null ? 1 : 0;
         else
-        for (int level = 1; level <= MaxLevels; level++)
+        for (int level = 1; level <= BuildingTypes.LevelLimit(type); level++)
         {
             if (FindJson(style, type, variant, level) != null) max = level;
             else break;
@@ -934,7 +941,7 @@ public class BlueprintLibrary
         if (waypoints.TryGetValue("quarry", out var pit))
         {
             int r = Math.Max(1, Math.Max(config.QuarryRadius, config.QuarryMaxRadius));
-            int depth = Math.Clamp(config.QuarryDepthPerLevel * MaxLevels, 1, 8 * r - 1);
+            int depth = Math.Clamp(config.QuarryDepthPerLevel * RecommendedLevels, 1, 8 * r - 1);
             for (int i = -r; i <= r; i++)
             for (int j = -r; j <= r; j++)
             for (int k = 1; k <= depth; k++)
@@ -1063,8 +1070,11 @@ public static class BuildingTypes
     public const string Residence = "residence";
     /// <summary>The Boarding House (ColonyManager.Boarding.cs): many beds, at most two levels; boarders would rather have a home of their own.</summary>
     public const string BoardingHouse = "boardinghouse";
-    /// <summary>The highest level a building of this type can reach.</summary>
-    public static int TopLevel(string type) => type == BoardingHouse ? 2 : BlueprintLibrary.MaxLevels;
+    /// <summary>The highest level Force upgrade can raise a building of this type to, with no level file (2 for the Boarding House, else the recommended 5).</summary>
+    public static int TopLevel(string type) => type == BoardingHouse ? 2 : BlueprintLibrary.RecommendedLevels;
+
+    /// <summary>The highest level files are read for: 2 for the Boarding House, else the safety stop (no top level, 0.226.1).</summary>
+    public static int LevelLimit(string type) => type == BoardingHouse ? 2 : BlueprintLibrary.SafetyLevels;
     public const string Prospector = "prospector";
     public const string Miner = "miner";
     public const string Quarry = "quarry";

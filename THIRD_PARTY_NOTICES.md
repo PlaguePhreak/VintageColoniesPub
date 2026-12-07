@@ -1,9 +1,5 @@
 # Third-party notices
 
-assets/createacolony/config/blueprints/medievaloak/ (with its alt/ types) is converted from the Medieval Oak style of MineColonies (https://github.com/ldtteam/minecolonies, by ldtteam), from the copy supplied by the mod's author. MineColonies is distributed under the GNU General Public License v3.0; check its terms before shipping these blueprints publicly.
-
-assets/createacolony/textures/icons/worldmap/vc-*.svg are made by tools/icons/marker_icons.py from icons by Lorc, Delapouite and other contributors at game-icons.net (https://game-icons.net), used under the Creative Commons Attribution 3.0 Unported licence (https://creativecommons.org/licenses/by/3.0/). They were recoloured, scaled, and some have a letter added. The letters are drawn from DejaVu Sans Bold (https://dejavu-fonts.github.io), whose glyphs are free to use and change under the Bitstream Vera / DejaVu font licence.
-
 src/Corpses/ (the corpse entity, the Corpse Compass, /returnthings and the corpse config) and assets/createacolony/entities/corpse.json, itemtypes/corpsecompass.json, shapes/item/corpsecompass.json, textures/item/corpsecompass/, recipes/grid/corpsecompass.json, patches/corpsecompass.json and config/hasdeathwaypointsmods.json are ported from Player Corpse by DArkHekRoMaNT (https://github.com/DArkHekRoMaNT/PlayerCorpse, https://mods.vintagestory.at/playercorpse), used under the MIT License. They were changed to work without CommonLib, updated for Vintage Story 1.22, and extended to settlers:
 
 ```

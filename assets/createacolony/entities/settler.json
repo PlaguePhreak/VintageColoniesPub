@@ -73,7 +73,7 @@
 					{ "code": "settlerlight", "animation": "walk", "priority": 1.4, "movespeed": 0.02 },
 					// D2 (PlaguePhreak 6 Dec): a cracked vessel within 8 blocks of a settler out working is broken and its loot taken to storage, see AiTaskSettlerLoot.
 					{ "code": "settlerloot", "animation": "walk", "priority": 1.35, "movespeed": 0.02 },
-					// Now and then: put up a painting, rack or shelf at home (any settler near home), see AiTaskSettlerDecorate.
+					// Now and then: put up a rack, shelf or mount at home (any settler near home), see AiTaskSettlerDecorate.
 					{ "code": "settlerdecorate", "animation": "walk", "priority": 1.3, "movespeed": 0.02 },
 					// On a service day: go to the Church for the service (AiTaskSettlerWorship).
 					{ "code": "settlerworship", "animation": "walk", "priority": 1.28, "movespeed": 0.02 },

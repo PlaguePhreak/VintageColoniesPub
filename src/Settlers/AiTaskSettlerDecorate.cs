@@ -11,7 +11,7 @@ namespace CreateAColony.Settlers;
 
 /// <summary>
 /// Now and then a settler makes its home nicer with things the household owns (ColonyManager.Decor.cs): it
-/// fetches a painting, or a rack, shelf, mount or pole and what goes on it, from the chests at home (the rack
+/// fetches a rack, shelf, mount or pole and what goes on it, from the chests at home (the rack
 /// may come from the warehouse), puts it up inside the home and takes anything left over back to a chest at
 /// home. Any grown-up settler does it, jobless or not, when it is near home; it looks again every
 /// DecorCheckSeconds, so it is a short break from work, not a job.
@@ -35,7 +35,7 @@ public class AiTaskSettlerDecorate : SettlerTaskBase
 
     public AiTaskSettlerDecorate(EntityAgent entity, JsonObject taskConfig, JsonObject aiConfig) : base(entity, taskConfig, aiConfig) { }
 
-    // Putting up a painting is a pleasure, not work.
+    // Putting up a shelf or rack at home is a pleasure, not work.
     protected override bool CountsForWillpower => false;
 
     public override bool ShouldExecute()
@@ -54,7 +54,7 @@ public class AiTaskSettlerDecorate : SettlerTaskBase
         if (citizen.JobCode == Jobs.Priest && manager.IsServiceTime(out _)) return false;
         // Halfway through a delivery it is helping with: that comes first.
         if (colony.Requests.Exists(r => r.LeasedByCitizenId == citizen.CitizenId)) return false;
-        // The clergy decorate their Church instead of their home: they hang its paintings.
+        // The clergy decorate their Church instead of their home.
         if (manager.DecorPlaceOf(colony, citizen) is not { } home || home.HasWorkOrder || home.Removing) return false;
         var h = home.HutPos;
         if (entity.Pos.XYZ.SquareDistanceTo(h.X, h.Y, h.Z) > manager.Config.DecorRange * manager.Config.DecorRange) return false;
@@ -213,7 +213,7 @@ public class AiTaskSettlerDecorate : SettlerTaskBase
 
     public override string Describe(Colony colony, CitizenRecord citizen) => step switch
     {
-        Step.Hang => Lang.Get("createacolony:activity-decorate-" + (plan?.Kind.ToString().ToLowerInvariant() ?? "painting")),
+        Step.Hang when plan != null => Lang.Get("createacolony:activity-decorate-" + plan.Kind.ToString().ToLowerInvariant()),
         Step.Return => Lang.Get("createacolony:activity-chores-store"),
         _ => Lang.Get("createacolony:activity-decorate-fetch")
     };
