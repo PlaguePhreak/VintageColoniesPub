@@ -4,7 +4,7 @@ A Vintage Story mod inspired by MineColonies. Found a colony, recruit settlers, 
 on its own: settlers build, farm, hunt, craft, haul and stand guard, and a Mayor plans the town.
 
 ## Status
-- **Beta, in testing.** The current build is 0.228.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
+- **Beta, in testing.** The current build is 0.229.0. Releases will be named Beta 1.0, Beta 1.1 and so on.
 - Most features are built but are still being tested in long games, so expect bugs.
 - Single player comes first. Multiplayer is planned for later.
 
@@ -97,6 +97,8 @@ happened and attach:
 ## Credits and licence
 - Made by PlaguePhreak.
 - Player Corpse by DArkHekRoMaNT (MIT) is built in. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Map marker icons are made from icons by Lorc, Delapouite and others at [game-icons.net](https://game-icons.net),
+  under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - The code will be released under the MIT licence with the Beta.
 
 ## More
