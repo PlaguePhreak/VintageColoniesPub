@@ -11,8 +11,9 @@ HOW TO MAKE YOUR OWN PACK
 3. Open packinfo.json in Notepad and change the name, author and description.
    The name is what players see on the Builder's Wand.
 4. Put your WorldEdit exports in the building folders, named level1.json,
-   level2.json and so on (up to level5.json). No gaps: without level2.json
-   the building stops at level 1.
+   level2.json and so on. There is no top level; around 5 levels is
+   recommended. No gaps: without level2.json the building stops at level 1.
+   (The Boarding House has at most 2 levels.)
 5. In game, type /colony reloadblueprints, open the Builder's Wand, go to
    Change pack and pick your pack.
 

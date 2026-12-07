@@ -6,6 +6,8 @@ Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 - New map marker icons, all drawn for this mod: 24 simple pictures (pickaxe, paw, apple, skull...) with letters
   in the corner to tell things apart ("Cu" for copper, "W" for wolf). The old icons from game-icons.net are gone.
   Markers already on the map pick up the new icons.
+- Buildings have no top level any more: they go as high as their build pack has level files (around 5 is
+  recommended; the Boarding House stays at 2). Force upgrade still stops at level 5.
 
 ## 0.227.0 (development build)
 - Settlers, children, bandits and the Restless use only the game's own player model and animations. The old
