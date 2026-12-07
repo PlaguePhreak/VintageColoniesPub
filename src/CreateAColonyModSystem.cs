@@ -57,7 +57,6 @@ public class CreateAColonyModSystem : ModSystem
         api.RegisterBlockClass("BlockWorkStation", typeof(BlockWorkStation));
         api.RegisterBlockEntityClass("ColonyHut", typeof(BlockEntityColonyHut));
         api.RegisterBlockClass("BlockFieldMarker", typeof(BlockFieldMarker));
-        api.RegisterBlockClass("BlockPainting", typeof(BlockPainting));
         api.RegisterBlockEntityClass("GraveMarker", typeof(BlockEntityGraveMarker));
         api.RegisterItemClass("ItemShroudedBody", typeof(Items.ItemShroudedBody));
         api.RegisterItemClass("ItemBuildersWand", typeof(Items.ItemBuildersWand));

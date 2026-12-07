@@ -16,7 +16,7 @@ namespace CreateAColony.Colonies;
 /// ChurchServiceEveryDays days: settlers with enough Faith walk to the Church (AiTaskSettlerWorship), and
 /// afterwards they are happier, a little more faithful and learn faster for a day, with a small chance of a
 /// level in a random skill. Devout settlers who miss it are unhappy. The clergy hold funerals for the newly dead
-/// (grief fades faster), write the colony's events into chronicle books and hang the church's paintings
+/// (grief fades faster), write the colony's events into chronicle books and decorate the church
 /// (AiTaskSettlerPriest, AiTaskSettlerDecorate).
 /// Settlers give the church a tithe of their wages (Colony.TithePercent, from ColonyManager.Economy.cs's
 /// OnWagePaid) as coins in its storage, and the church spends them on charity: food for the hungry when the
@@ -126,7 +126,7 @@ public partial class ColonyManager
     }
 
     /// <summary>
-    /// What stays in a Church's storage: coins, books and writing tools, paintings and bookshelves, and for its
+    /// What stays in a Church's storage: coins, books and writing tools, bookshelves, and for its
     /// stations their healing things, tools and what their recipes take. The rest goes to the warehouse.
     /// </summary>
     ItemMatch ChurchJunk(Colony colony, Building church)
@@ -138,7 +138,7 @@ public partial class ColonyManager
     }
 
     static bool IsChurchThing(ItemStack s) =>
-        s.Collectible is ItemBook || IsWritingTool(s) || s.Block is BlockPainting || IsDecorMount(DecorKind.Books, s);
+        s.Collectible is ItemBook || IsWritingTool(s) || IsDecorMount(DecorKind.Books, s);
 
     /// <summary>Where a settler puts up decorations: the clergy their Church, everyone else their home.</summary>
     public Building? DecorPlaceOf(Colony colony, CitizenRecord c) =>

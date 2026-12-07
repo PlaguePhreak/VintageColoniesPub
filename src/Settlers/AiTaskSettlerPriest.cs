@@ -13,8 +13,8 @@ namespace CreateAColony.Settlers;
 /// The working day of the clergy (job Priest, the bishop too; ColonyManager.Church.cs). On a service day they stand
 /// at the Church's hut block through the service's hours, which is what makes it a service. Otherwise they hold a
 /// funeral at the grave of anyone newly dead, and when enough has happened in the colony they fetch a blank book
-/// and an ink and quill from the Church's storage and write a chronicle at the hut block. The Church's paintings
-/// they hang through AiTaskSettlerDecorate. With nothing to do they stay near the Church.
+/// and an ink and quill from the Church's storage and write a chronicle at the hut block. The Church's decorations
+/// they put up through AiTaskSettlerDecorate. With nothing to do they stay near the Church.
 /// </summary>
 public class AiTaskSettlerPriest : SettlerTaskBase
 {

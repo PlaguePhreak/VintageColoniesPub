@@ -2424,13 +2424,13 @@ public class ColonyConfig
 
     // Home decorations (see ColonyManager.Decor.cs)
     /// <summary>
-    /// Settlers put up things the household owns inside their home: paintings, antlers and other trophies on an
+    /// Settlers put up things the household owns inside their home: antlers and other trophies on an
     /// antler mount, weapons on a tool rack, books in a bookshelf, bottles in a bottle rack (A Culinary Artillery)
     /// and banners on a wall pole (Heraldry : Banners). The things come from chests in the home; the empty rack,
     /// shelf, mount or pole from a chest at home or the warehouse.
     /// </summary>
     public bool SettlersDecorate = true;
-    /// <summary>How many of each kind of rack, shelf, mount or pole a home gets at most (paintings have no limit but wall space).</summary>
+    /// <summary>How many of each kind of rack, shelf, mount or pole a home gets at most.</summary>
     public int DecorPerKind = 2;
     /// <summary>How often, in real seconds, a settler looks for something to put up at home.</summary>
     public float DecorCheckSeconds = 90;

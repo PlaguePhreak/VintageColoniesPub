@@ -12,7 +12,7 @@ using ItemMatch = System.Func<Vintagestory.API.Common.ItemStack, bool>;
 namespace CreateAColony.Colonies;
 
 /// <summary>What a settler can put up at home, each with the block it goes on.</summary>
-public enum DecorKind { Painting, Trophy, Weapons, Books, Bottles, Banner }
+public enum DecorKind { Trophy, Weapons, Books, Bottles, Banner }
 
 /// <summary>
 /// One decoration a settler is going to put up: where, and where it gets the things for it. Fill means the
@@ -24,9 +24,9 @@ public sealed class DecorPlan
     public BlockPos Spot = new(0);
     public BlockFacing Wall = BlockFacing.NORTH;
     public bool Fill;
-    /// <summary>The chest with the painting, rack, shelf or pole, or null when it is up already.</summary>
+    /// <summary>The chest with the rack, shelf, mount or pole, or null when it is up already.</summary>
     public BlockPos? MountFrom;
-    /// <summary>The chest with what goes on it (antlers, weapons, books, bottles, a banner); null for a painting.</summary>
+    /// <summary>The chest with what goes on it (antlers, weapons, books, bottles, a banner).</summary>
     public BlockPos? ContentFrom;
     /// <summary>How many things to put on it.</summary>
     public int Want;
@@ -34,8 +34,7 @@ public sealed class DecorPlan
 
 /// <summary>
 /// Settlers decorate their homes with things the household owns, the things in the chests of their home:
-/// they hang paintings, put antlers and other trophies on an antler mount, weapons on a tool rack, books in
-/// a bookshelf, bottles in A Culinary Artillery's bottle rack and banners on a Heraldry wall pole. The rack,
+/// they put antlers and other trophies on an antler mount, weapons on a tool rack, books in a bookshelf, bottles in A Culinary Artillery's bottle rack and banners on a Heraldry wall pole. The rack,
 /// shelf, mount or pole comes from a chest at home, else from the warehouse. A Hunter may also take trophies
 /// from its hut and the warehouse. Everything goes inside the home, under its roof: wall pieces against a
 /// wall at about eye height, shelves and racks on the floor with their back to a wall, never next to a door
@@ -54,14 +53,13 @@ public partial class ColonyManager
 
     // ---- What goes where ------------------------------------------------------------------
 
-    /// <summary>The item of the block a decoration goes on: a painting itself, or an empty rack, shelf, mount or pole.</summary>
+    /// <summary>The item of the block a decoration goes on: an empty rack, shelf, mount or pole.</summary>
     public static bool IsDecorMount(DecorKind kind, ItemStack? s)
     {
         if (s?.Block is not { } block) return false;
         string path = block.Code.Path;
         return kind switch
         {
-            DecorKind.Painting => block is BlockPainting p && p.Art != BlockPainting.Blank,
             DecorKind.Trophy => block is BlockAntlerMount,
             DecorKind.Weapons => block is BlockToolRack,
             DecorKind.Books => block is BlockBookshelf,
@@ -72,20 +70,15 @@ public partial class ColonyManager
     }
 
     /// <summary>
-    /// Church paintings go up only in a Church, and a Church gets only those (the clergy put them up there,
-    /// ColonyManager.Church.cs). The clergy leave blank books in the Church's storage for writing the records in.
+    /// The clergy decorate their Church (ColonyManager.Church.cs), but leave blank books in its storage for
+    /// writing the records in.
     /// </summary>
-    public static bool SuitsPlace(Building place, ItemStack s)
-    {
-        bool church = place.Type == BuildingTypes.Church;
-        if (s.Block is BlockPainting painting) return painting.Religious == church;
-        return !church || !IsBlankBook(s);
-    }
+    public static bool SuitsPlace(Building place, ItemStack s) => place.Type != BuildingTypes.Church || !IsBlankBook(s);
 
     public static bool IsDecorMountFor(Building place, DecorKind kind, ItemStack? s) => IsDecorMount(kind, s) && SuitsPlace(place, s!);
     public static bool IsDecorContentFor(Building place, DecorKind kind, ItemStack? s) => IsDecorContent(kind, s) && SuitsPlace(place, s!);
 
-    /// <summary>What goes on a decoration's rack, shelf, mount or pole. Nothing goes on a painting.</summary>
+    /// <summary>What goes on a decoration's rack, shelf, mount or pole.</summary>
     public static bool IsDecorContent(DecorKind kind, ItemStack? s)
     {
         if (s?.Collectible is not { } c) return false;
@@ -123,8 +116,7 @@ public partial class ColonyManager
     {
         var stack = new ItemStack(block);
         foreach (var kind in DecorKinds) if (IsDecorMount(kind, stack)) return kind;
-        // An empty canvas hung by a player is still a painting, for the room it takes.
-        return block is BlockPainting ? DecorKind.Painting : null;
+        return null;
     }
 
     /// <summary>Hangs on a wall (true) or stands on the floor with its back to one (false).</summary>
@@ -153,11 +145,10 @@ public partial class ColonyManager
 
     // ---- Looking at a home ----------------------------------------------------------------
 
-    /// <summary>What a home has up already: its decorations by kind, and the air the bigger paintings hang over.</summary>
+    /// <summary>What a home has up already: its decorations by kind.</summary>
     sealed class HomeDecor
     {
         public readonly Dictionary<DecorKind, List<BlockPos>> Mounts = new();
-        public readonly HashSet<BlockPos> Covered = new();
         public BlockPos Min = new(0), Max = new(0);
     }
 
@@ -176,36 +167,8 @@ public partial class ColonyManager
             if (block.Id == 0 || DecorKindOf(block) is not { } kind) continue;
             if (!seen.Mounts.TryGetValue(kind, out var list)) seen.Mounts[kind] = list = new List<BlockPos>();
             list.Add(pos.Copy());
-            if (block is BlockPainting painting && BlockFacing.FromCode(painting.Variant["side"]) is { } wall)
-            {
-                foreach (var cell in PaintingCells(pos, wall, painting.Size)) seen.Covered.Add(cell);
-            }
         }
         return seen;
-    }
-
-    /// <summary>How many blocks wide and tall a painting of this size is.</summary>
-    static (int W, int H) PaintingSize(string size) => size switch
-    {
-        "wide" => (2, 1),
-        "tall" => (1, 2),
-        "large" => (2, 2),
-        _ => (1, 1)
-    };
-
-    /// <summary>
-    /// The blocks a painting covers: its own, and up and to the right as you look at the wall (paintings.py
-    /// draws the north one that way, and the game turns it for the other walls).
-    /// </summary>
-    static IEnumerable<BlockPos> PaintingCells(BlockPos pos, BlockFacing wall, string size)
-    {
-        var (w, h) = PaintingSize(size);
-        var right = wall.GetCW();
-        for (int i = 0; i < w; i++)
-        for (int j = 0; j < h; j++)
-        {
-            yield return pos.AddCopy(right.Normali.X * i, j, right.Normali.Z * i);
-        }
     }
 
     /// <summary>The block turned to hang on or stand against this wall: its "side" variant, which for all of these is the side the wall is on.</summary>
@@ -258,13 +221,11 @@ public partial class ColonyManager
     }
 
     /// <summary>
-    /// A block a decoration can take: air, inside the home's walls (not the yard round it), under a roof, and
-    /// not already covered by a painting.
+    /// A block a decoration can take: air, inside the home's walls (not the yard round it) and under a roof.
     /// </summary>
     bool FreeIndoors(HomeDecor seen, BlockPos pos)
     {
         if (pos.X <= seen.Min.X || pos.X >= seen.Max.X || pos.Z <= seen.Min.Z || pos.Z >= seen.Max.Z || pos.Y < seen.Min.Y || pos.Y > seen.Max.Y) return false;
-        if (seen.Covered.Contains(pos)) return false;
         var ba = sapi.World.BlockAccessor;
         return ba.GetBlock(pos).Id == 0 && ba.GetRainMapHeightAt(pos.X, pos.Z) > pos.Y;
     }
@@ -278,13 +239,11 @@ public partial class ColonyManager
 
     /// <summary>
     /// Where a decoration can go in the home, nearest the settler's bed first: a wall spot at the right height
-    /// for wall pieces (paintings with room for their size), or a floor spot with its back to a wall and room
+    /// for wall pieces, or a floor spot with its back to a wall and room
     /// in front for shelves and racks. Null when there is no room.
     /// </summary>
     (BlockPos Pos, BlockFacing Wall)? FindDecorSpot(HomeDecor seen, DecorKind kind, Block mount, BlockPos near)
     {
-        var ba = sapi.World.BlockAccessor;
-        string size = mount is BlockPainting painting ? painting.Size : "small";
         var spots = new List<(BlockPos, BlockFacing, double)>();
         var pos = new BlockPos(0);
         for (int x = seen.Min.X + 1; x < seen.Max.X; x++)
@@ -305,7 +264,7 @@ public partial class ColonyManager
             foreach (var wall in BlockFacing.HORIZONTALS)
             {
                 if (TurnedFor(mount, wall) is not { } turned) continue;
-                if (OnWall(kind) ? !WallFits(seen, pos, wall, turned, kind, size) : !FloorFits(seen, pos, wall)) continue;
+                if (OnWall(kind) ? !WallFits(seen, pos, wall, turned, kind) : !FloorFits(seen, pos, wall)) continue;
                 double score = pos.DistanceSqTo(near.X, near.Y, near.Z) - (kind == DecorKind.Trophy && h == 2 ? 2 : 0);
                 spots.Add((pos.Copy(), wall, score));
             }
@@ -315,14 +274,9 @@ public partial class ColonyManager
         return (best.Item1, best.Item2);
     }
 
-    bool WallFits(HomeDecor seen, BlockPos pos, BlockFacing wall, Block turned, DecorKind kind, string size)
+    bool WallFits(HomeDecor seen, BlockPos pos, BlockFacing wall, Block turned, DecorKind kind)
     {
-        var cells = kind == DecorKind.Painting ? PaintingCells(pos, wall, size).ToList() : new List<BlockPos> { pos };
-        foreach (var cell in cells)
-        {
-            if (cell != pos && !FreeIndoors(seen, cell)) return false;
-            if (!WallHolds(cell, wall, turned)) return false;
-        }
+        if (!WallHolds(pos, wall, turned)) return false;
         if (kind == DecorKind.Banner)
         {
             // Room below for the banner to hang.
@@ -365,16 +319,6 @@ public partial class ColonyManager
         for (int n = 0; n < DecorKinds.Length; n++)
         {
             var kind = DecorKinds[(start + n) % DecorKinds.Length];
-            if (kind == DecorKind.Painting)
-            {
-                // The clergy fetch church paintings from the warehouse too; settlers hang what is in their own home.
-                var paintings = home.Type == BuildingTypes.Church ? spare : chests;
-                if (FirstWith(paintings, s => IsDecorMountFor(home, kind, s), unreachable) is not { } from) continue;
-                var block = from.Inventory.First(s => !s.Empty && IsDecorMountFor(home, kind, s.Itemstack)).Itemstack.Block;
-                seen ??= LookAtHome(home);
-                if (FindDecorSpot(seen, kind, block, near) is not { } spot) continue;
-                return new DecorPlan { Kind = kind, Spot = spot.Pos, Wall = spot.Wall, MountFrom = from.Pos.Copy() };
-            }
 
             // A Hunter keeps its own trophies, from its hut or the warehouse.
             var sources = chests;
@@ -413,7 +357,7 @@ public partial class ColonyManager
     // ---- Putting it up --------------------------------------------------------------------
 
     /// <summary>
-    /// Puts the decoration up from what the settler carries: places the painting, rack, shelf, mount or pole
+    /// Puts the decoration up from what the settler carries: places the rack, shelf, mount or pole
     /// if it is not up yet, then puts the antlers, weapons, books, bottles or banner on it. False if the spot
     /// was taken in the meantime or nothing could be put up.
     /// </summary>
@@ -427,7 +371,7 @@ public partial class ColonyManager
             if (sample?.Block is not { } mount || TurnedFor(mount, plan.Wall) is not { } turned) return false;
             var seen = LookAtHome(home);
             bool fits = FreeIndoors(seen, plan.Spot) && (OnWall(plan.Kind)
-                ? WallFits(seen, plan.Spot, plan.Wall, turned, plan.Kind, mount is BlockPainting p ? p.Size : "small")
+                ? WallFits(seen, plan.Spot, plan.Wall, turned, plan.Kind)
                 : FloorFits(seen, plan.Spot, plan.Wall));
             if (!fits) return false;
             var stack = TakeFromPack(colony, citizen, s => IsDecorMount(plan.Kind, s) && s.Collectible == sample.Collectible, 1);
