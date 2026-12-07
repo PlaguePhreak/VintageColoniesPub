@@ -8,6 +8,8 @@ Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
   Markers already on the map pick up the new icons.
 - Buildings have no top level any more: they go as high as their build pack has level files (around 5 is
   recommended; the Boarding House stays at 2). Force upgrade still stops at level 5.
+- Paintings taken out for now: the painting block, blank canvas, dye recipes and all 22 pictures are gone.
+  Settlers and the priest no longer hang paintings; the other home decorations stay. Art comes back later.
 
 ## 0.227.0 (development build)
 - Settlers, children, bandits and the Restless use only the game's own player model and animations. The old

@@ -52,9 +52,9 @@ player. Everything below "In the Beta" is built but still being tested. Plans ca
 2. **Buildings for the newer huts**, made by PlaguePhreak: Piggery, Shepherd's, Goatherd's and Herdsman's Huts,
    Tannery, Boarding House, Graveyard, Stonemason, Bakery, Fisher, Fletcher, Composter, Armourer and Weaponsmith
 3. **Butcher's Hut, the rest**: smoking racks, offal and sinew from the Butchering mod
-4. **New paintings** for settlers' homes and the Church
 
 ## Later
+- Paintings for settlers' homes and the Church (taken out before the Beta, art comes back later)
 - More bandit groups for raids: Hill Raiders, River Reavers, Rust Brigands, Storm Cultists and Deserters
 - More monster races: goblins, orcs, the Ancient Dead and Nachzehrers
 - Colony chronicle: settlers remember small stories, and the Town Hall writes the colony's history
