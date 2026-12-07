@@ -88,7 +88,7 @@ The mod comes with **Default Test 1** (the starting pack) and **Plague's Pack**.
 - Everything else is in `ModConfig/createacolony.json`.
 
 ## Report a bug
-Open an issue on this page: [Issues](https://github.com/PlaguePhreak/Vintage-Colonies/issues). Please say what
+Open an issue on this page: [Issues](https://github.com/PlaguePhreak/VintageColoniesPub/issues). Please say what
 happened and attach:
 - the colony report: type `/colony report` in game, then attach the newest file from
   `VintagestoryData/ModData/createacolony/reports/`
