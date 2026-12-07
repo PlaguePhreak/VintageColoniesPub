@@ -77,6 +77,8 @@ You can also place huts yourself with the Builder's Wand, and turn the Mayor's c
 A build pack is a folder of WorldEdit designs. Put a folder with a `packinfo.json` (name, author and description)
 in `ModConfig/createacolony/blueprints/` and it shows on the Builder's Wand. The mod copies an **Example pack**
 to `ModConfig/createacolony/Example pack/` the first time it runs, with a read-me and the folder layout to copy.
+Each building has one file per level (`level1.json`, `level2.json`, ...). There is no top level: a building
+goes as high as its pack has files. Around 5 levels is recommended (the Boarding House has at most 2).
 Type `/colony reloadblueprints` to load a new pack without restarting.
 
 The mod comes with **Default Test 1** (the starting pack) and **Plague's Pack**.

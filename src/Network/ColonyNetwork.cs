@@ -1612,7 +1612,8 @@ public partial class ColonyNetwork : ModSystem
             snapshot.HostName = Manager.HostOf(colony, building) is { } host ? ColonyManager.BuildingName(host) : "";
         }
         snapshot.ForceUpgradeTo = Manager.ForceUpgradeLevel(building);
-        snapshot.TopLevel = BuildingTypes.TopLevel(building.Type);
+        // No top level of its own (0.226.1): as high as the pack has files, or Force upgrade can reach.
+        snapshot.TopLevel = System.Math.Max(Manager.Blueprints.MaxLevel(building), BuildingTypes.TopLevel(building.Type));
         if (building.Type == BuildingTypes.Market) AddMarket(snapshot, colony, building);
         AddRequests(snapshot, colony, building, viewerUid);
         if (building.Type == BuildingTypes.CourierStation) AddCouriers(snapshot, colony);
