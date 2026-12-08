@@ -1,0 +1,10 @@
+{
+	"ingredientPattern": "PXP,PXP,PPP",
+	"ingredients": {
+		"P": { "type": "item", "code": "game:firewood" },
+		"X": { "type": "block", "code": "game:chest-east" }
+	},
+	"width": 3,
+	"height": 3,
+	"output": { "type": "block", "code": "createacolony:warehouse" }
+}

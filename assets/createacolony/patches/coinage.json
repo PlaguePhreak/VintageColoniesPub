@@ -6,5 +6,12 @@
 		"path": "/enabled",
 		"value": true,
 		"dependsOn": [ { "modid": "coinage" } ]
+	},
+	{
+		"file": "createacolony:recipes/grid/hut-mint-firewood.json",
+		"op": "replace",
+		"path": "/enabled",
+		"value": true,
+		"dependsOn": [ { "modid": "coinage" } ]
 	}
 ]
