@@ -326,8 +326,17 @@ public partial class ColonyManager
     public bool ForeignBed(Colony colony, BlockPos pos)
     {
         if (!Config.NoBedsInForeignHouses) return false;
-        if (!InWorldStructure(pos)) return false;
-        return !colony.Buildings.Any(b => !b.IsStation && !b.Removing && b.Level >= 1 && InBuildingBox(b, pos));
+        if (colony.Buildings.Any(b => !b.IsStation && !b.Removing && b.Level >= 1 && InBuildingBox(b, pos))) return false;
+        if (InWorldStructure(pos)) return true;
+        // B1.0.4 (Test World 11 bug 2, PlaguePhreak 8 Dec 04:11): the game's structure list missed a trader's house, so two
+        // settlers slept in its beds 150 blocks out. A bed under a land claim that is not the colony's and belongs to no
+        // player (a trader's house) is never a settler's.
+        string own = ClaimDescription(colony);
+        if ((sapi.World.Claims.Get(pos) ?? Array.Empty<LandClaim>()).Any(c => c.Description != own && string.IsNullOrEmpty(c.OwnedByPlayerUid))) return true;
+        // B1.0.4: a bed outside the colony's own buildings counts only within BedMaxDistance of the Town Hall (0 = no limit).
+        double r = Config.BedMaxDistance;
+        if (r > 0 && pos.DistanceSqTo(colony.TownHallPos.X, colony.TownHallPos.Y, colony.TownHallPos.Z) > r * r) return true;
+        return false;
     }
 
     bool InBuildingBox(Building b, BlockPos pos)

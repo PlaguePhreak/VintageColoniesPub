@@ -480,6 +480,11 @@ public partial class ColonyManager : ModSystem
             config.NeverFightCodes = (config.NeverFightCodes ?? System.Array.Empty<string>()).Where(c => !c.Contains("bear")).ToArray();
             if (config.GroupFightRadius < 64) config.GroupFightRadius = 64;
         }
+        if (config.ConfigVersion < 46)
+        {
+            // B1.0.4 (Test World 11 bug 2): beds outside the colony's buildings only within 64 blocks of the Town Hall.
+            if (config.BedMaxDistance <= 0) config.BedMaxDistance = 64;
+        }
         config.ConfigVersion = ColonyConfig.CurrentConfigVersion;
     }
 

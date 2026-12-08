@@ -2,6 +2,13 @@
 
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
+## Beta 1.0.4 (1.0.4)
+- Settlers no longer sleep in traders' beds. A bed under a land claim that is not the colony's and belongs to no
+  player (a trader's house) is never a settler's, even when the game's list of generated buildings misses the house.
+- A bed outside the colony's own buildings only counts within 64 blocks of the Town Hall (setting BedMaxDistance).
+  Settlers already in such a bed look for another.
+- The download is named createacolony_B1.0.4.zip.
+
 ## Beta 1.0.3 (1.0.3)
 - Settlers fight bears together. When a bear hurts a settler or walks onto colony land, every armed adult settler
   within 64 blocks drops their work and fights it; the player counts as one of the fighters. A settler alone still

@@ -9,7 +9,7 @@ public class ColonyConfig
     /// <summary>B1.0.2 (review fix 18): the short file with the settings players change most. Its values win over this file's.</summary>
     public const string MainFileName = "createacolony-main.json";
     /// <summary>Bumped when a default changes in a way old config files should pick up; see ColonyManager.UpgradeConfig.</summary>
-    public const int CurrentConfigVersion = 45;
+    public const int CurrentConfigVersion = 46;
 
     /// <summary>A note at the top of the file for players who open it (B1.0.2).</summary>
     public string ReadMe = "Every setting of Vintage Colonies. The ones players change most are also in " + MainFileName
@@ -1096,6 +1096,8 @@ public class ColonyConfig
     public bool DepositEarly = true;
     /// <summary>Bug 7: beds in houses the colony did not build (traders' houses, ruins) are nobody's.</summary>
     public bool NoBedsInForeignHouses = true;
+    /// <summary>B1.0.4 (Test World 11 bug 2): a bed outside the colony's own buildings counts only this close to the Town Hall (0 = no limit).</summary>
+    public float BedMaxDistance = 64f;
     /// <summary>Bugs 8 + 13: everyone within 32 blocks comes to help a hurt settler, and together they fight anything.</summary>
     public bool SettlersFightAsGroup = true;
     /// <summary>Bug 14: creatures never fought (they can't be killed); settlers walk away and nobody comes to help.</summary>
