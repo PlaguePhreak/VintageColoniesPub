@@ -68,15 +68,15 @@ public partial class ColonyManager
             double now = cal.TotalDays;
             foreach (var c in colony.Citizens.Where(c => c.Alive && !c.Visitor))
             {
-                if (c.HomeJob != null && c.OnPartTime)
+                if (c.LoanJob != null)
                 {
-                    lines.Add($"  {c.Name}: {PartTimeLine(colony, c)}");
+                    var home = c.LoanWorkplacePos == null ? null : GetBuilding(colony, c.LoanWorkplacePos);
+                    lines.Add($"  {c.Name}: lent from {(home == null ? c.LoanJob : BuildingName(home))}, back in {Math.Max(0, (c.LentUntilTotalDays - now) * cal.HoursPerDay):0.#} game hours or when that hut can work again{(c.OnPartTime ? "; " + PartTimeLine(colony, c) : "")}.");
                     continue;
                 }
-                if (c.HomeJob != null)
+                if (c.OnPartTime)
                 {
-                    var home = c.HomeWorkplacePos == null ? null : GetBuilding(colony, c.HomeWorkplacePos);
-                    lines.Add($"  {c.Name}: lent from {(home == null ? c.HomeJob : BuildingName(home))}, back in {Math.Max(0, (c.LentUntilTotalDays - now) * cal.HoursPerDay):0.#} game hours or when that hut can work again.");
+                    lines.Add($"  {c.Name}: {PartTimeLine(colony, c)}");
                     continue;
                 }
                 if (c.WorkplacePos == null || !stuckSince.TryGetValue((colony.ColonyId, c.CitizenId), out double since)) continue;

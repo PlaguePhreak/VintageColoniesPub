@@ -1131,7 +1131,8 @@ public partial class ColonyNetwork : ModSystem
                 TraitsText = Manager.TraitsText(c),
                 Weapon = c.Alive && !c.IsChild && !c.Visitor ? Manager.WeaponText(c) : "",
                 GuardRanged = c.GuardRanged,
-                HomeJob = c.HomeJob ?? ""
+                // The real job of a settler lent out or away part time (B1.0.2: a loan has its own field).
+                HomeJob = c.LoanJob ?? c.HomeJob ?? ""
             });
             if (!c.Alive || c.IsChild || c.Visitor) continue;
             var view = snapshot.Citizens[^1];
@@ -1144,7 +1145,7 @@ public partial class ColonyNetwork : ModSystem
             }
             view.JobTraits = Jobs.All.Where(j => j.Length > 0 && Manager.JobTraitFor(c, j).Length > 0).ToList();
             view.OnPartTime = c.OnPartTime;
-            view.MainJob = (c.OnPartTime ? c.HomeJob : c.JobCode) ?? "";
+            view.MainJob = ColonyManager.RealJobOf(c) ?? "";
             foreach (var pos in c.PartTimeHuts)
             {
                 if (Manager.GetBuilding(colony, pos) is not { } hut) continue;
@@ -1366,7 +1367,7 @@ public partial class ColonyNetwork : ModSystem
             Name = citizen.Name,
             Job = ColonyManager.JobLabel(citizen),
             OnPartTime = citizen.OnPartTime,
-            HomeJob = citizen.OnPartTime ? citizen.HomeJob ?? "" : "",
+            HomeJob = citizen.OnPartTime ? ColonyManager.RealJobOf(citizen) ?? "" : "",
             State = !citizen.Alive ? "dead" : citizen.IsDowned ? "downed" : citizen.Visitor ? "visitor" : citizen.WaitingForRoom ? "waiting"
                 : citizen.Saturation >= 0 && citizen.Saturation < config.SaturationMax * config.EatBelowFraction ? "hungry" : "ok",
             FoodPercent = citizen.Saturation < 0 ? 100 : (int)(100 * citizen.Saturation / config.SaturationMax),

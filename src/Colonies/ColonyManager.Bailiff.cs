@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
 
 namespace CreateAColony.Colonies;
 
@@ -51,21 +52,57 @@ public partial class ColonyManager
     /// <summary>Jobs the bailiff never moves anyone out of: guards keep watch and healers wait for the hurt.</summary>
     static bool KeepsPost(string? job) => job is null or Jobs.Bailiff or Jobs.Mayor or Jobs.Guard or Jobs.Healer or Jobs.Builder or Jobs.Courier or Jobs.Priest;
 
-    /// <summary>A lent worker goes back to normal: they keep whatever job they have now.</summary>
+    /// <summary>
+    /// The settler keeps the job it has now: it is no longer lent out and no longer away part time. Used when a player,
+    /// the Mayor or the apprentice rules give it a job, so that job is never undone later. B1.0.2: before, a settler
+    /// away part time lost the new job when its part time ended.
+    /// </summary>
     public static void EndLoan(CitizenRecord c)
     {
-        c.LentWaiting = false;
+        ClearLoan(c);
         c.HomeJob = null;
         c.HomeWorkplacePos = null;
+        c.OnPartTime = false;
+    }
+
+    /// <summary>Ends only the Bailiff's loan; part time is left as it is.</summary>
+    static void ClearLoan(CitizenRecord c)
+    {
+        c.LoanJob = null;
+        c.LoanWorkplacePos = null;
+        c.LentWaiting = false;
         c.LentUntilTotalDays = 0;
     }
 
-    /// <summary>Free places at a hut, counting workers lent away from it as still there.</summary>
+    /// <summary>True while the Bailiff has lent this settler out (B1.0.2, review fix 9: the loan has its own fields).</summary>
+    public static bool OnLoan(CitizenRecord c) => c.LoanJob != null;
+
+    /// <summary>The settler's real job: its own, also while lent out or away part time. Null for none.</summary>
+    public static string? RealJobOf(CitizenRecord c) =>
+        c.LoanJob != null ? NullIfEmpty(c.LoanJob) : c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;
+
+    /// <summary>
+    /// B1.0.2 (review fix 9): saves from before B1.0.2 kept a loan in HomeJob. A settler with HomeJob set but not on part
+    /// time is on loan: it moves to the loan's own fields.
+    /// </summary>
+    static void MoveOldLoans(Colony colony)
+    {
+        foreach (var c in colony.Citizens.Where(c => c.HomeJob != null && !c.OnPartTime && c.LoanJob == null))
+        {
+            c.LoanJob = c.HomeJob;
+            c.LoanWorkplacePos = c.HomeWorkplacePos?.Copy();
+            c.HomeJob = null;
+            c.HomeWorkplacePos = null;
+        }
+    }
+
+    /// <summary>Free places at a hut, counting workers lent away from it, or away part time, as still there.</summary>
     int FreePlaces(Colony colony, Building hut)
     {
         string? job = JobOf(hut.Type);
         if (job == null) return 0;
-        int away = colony.Citizens.Count(c => c.Alive && c.HomeJob == job && c.HomeWorkplacePos != null && c.HomeWorkplacePos.Equals(hut.HutPos));
+        int away = colony.Citizens.Count(c => c.Alive && (c.LoanJob == job && c.LoanWorkplacePos != null && c.LoanWorkplacePos.Equals(hut.HutPos)
+            || c.OnPartTime && c.HomeJob == job && c.HomeWorkplacePos != null && c.HomeWorkplacePos.Equals(hut.HutPos)));
         // 0.216.0: part-timers working here now have part-time places, not the full-time ones.
         return WorkerSlots(hut) - WorkersAt(colony, hut).Count(w => !w.OnPartTime) - away;
     }
@@ -145,10 +182,19 @@ public partial class ColonyManager
     void TickBailiff(Colony colony, double now)
     {
         var bailiff = BailiffOnDuty(colony);
-        if (bailiff == null) return;
+        long ms = sapi.World.ElapsedMilliseconds;
+        if (bailiff == null)
+        {
+            // B1.0.2 (review fix 10): lent workers still go home when their time is up, with no Bailiff on duty to send them.
+            if (!lastBailiffLoanCheck.TryGetValue(colony.ColonyId, out long lastBack) || ms - lastBack >= BailiffJobCheckMs)
+            {
+                lastBailiffLoanCheck[colony.ColonyId] = ms;
+                SendLentWorkersBack(colony, null, now);
+            }
+            return;
+        }
         AnswerWanderers(colony, bailiff, now);
 
-        long ms = sapi.World.ElapsedMilliseconds;
         if (colony.BailiffGivesJobs && (!lastBailiffJobCheck.TryGetValue(colony.ColonyId, out long last) || ms - last >= BailiffJobCheckMs))
         {
             lastBailiffJobCheck[colony.ColonyId] = ms;
@@ -196,7 +242,7 @@ public partial class ColonyManager
 
     /// <summary>Settlers the bailiff may put to work: grown, at home in the colony and without a job.</summary>
     IEnumerable<CitizenRecord> Jobless(Colony colony) =>
-        colony.Citizens.Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.WaitingForRoom && !c.IsDowned && c.JobCode == null && c.HomeJob == null);
+        colony.Citizens.Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.WaitingForRoom && !c.IsDowned && c.JobCode == null && c.HomeJob == null && c.LoanJob == null);
 
     /// <summary>
     /// Gives each hut with a free place the jobless settler best at its job, through the job picker (0.207.0): the
@@ -220,8 +266,8 @@ public partial class ColonyManager
     void LendStuckWorkers(Colony colony, CitizenRecord bailiff, double now)
     {
         double need = Math.Max(0, Config.BailiffStuckHours) / 24.0;
-        foreach (var c in colony.Citizens.Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.IsDowned && c.HomeJob == null
-            && !KeepsPost(c.JobCode) && c.WorkplacePos != null).ToList())
+        foreach (var c in colony.Citizens.Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.IsDowned && c.HomeJob == null && c.LoanJob == null
+            && !c.OnPartTime && !KeepsPost(c.JobCode) && c.WorkplacePos != null).ToList())
         {
             var key = (colony.ColonyId, c.CitizenId);
             // A job a player gave by hand stays until the player changes it (0.201.0).
@@ -289,8 +335,8 @@ public partial class ColonyManager
         }
         if (target != null && Config.PartTimeWork && PartTimeSlots(target) > 0) target = null;
         if (target == null && !HaulingNeeded(colony)) return false;
-        c.HomeJob = c.JobCode;
-        c.HomeWorkplacePos = c.WorkplacePos!.Copy();
+        c.LoanJob = c.JobCode;
+        c.LoanWorkplacePos = c.WorkplacePos!.Copy();
         c.LentUntilTotalDays = now + Math.Max(0.05, Config.BailiffLendDays);
         c.LentWaiting = waiting;
         c.LastMovedTotalDays = now;
@@ -306,6 +352,8 @@ public partial class ColonyManager
         return true;
     }
 
+    static bool IsAt(BlockPos? pos, Building hut) => pos != null && pos.Equals(hut.HutPos);
+
     /// <summary>Why the Bailiff could not move a stuck worker last time it tried, for the report (0.205.0, note 88).</summary>
     readonly Dictionary<(string, int), string> noLendWhy = new();
 
@@ -320,12 +368,18 @@ public partial class ColonyManager
         return noLendWhy.GetValueOrDefault((colony.ColonyId, c.CitizenId));
     }
 
-    /// <summary>Lent workers whose time is up go back to their own hut, if their place there is still free; else they stay.</summary>
-    void SendLentWorkersBack(Colony colony, CitizenRecord bailiff, double now)
+    /// <summary>
+    /// Lent workers whose time is up go back to their own hut, if their place there is still free; else they stay.
+    /// B1.0.2: also with no Bailiff on duty (review fix 10; bailiff is null then), and a lent worker away part time ends
+    /// that first, so it goes home to its real job (fix 9).
+    /// </summary>
+    void SendLentWorkersBack(Colony colony, CitizenRecord? bailiff, double now)
     {
-        foreach (var c in colony.Citizens.Where(c => c.HomeJob != null && !c.OnPartTime).ToList())
+        foreach (var c in colony.Citizens.Where(c => c.LoanJob != null).ToList())
         {
-            var home = c.HomeWorkplacePos == null ? null : GetBuilding(colony, c.HomeWorkplacePos);
+            var home = c.LoanWorkplacePos == null ? null : GetBuilding(colony, c.LoanWorkplacePos);
+            // What the loan has them doing now: the loan hut's job, or hauling (null). Part time keeps it in HomeJob.
+            string? loanWork = c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;
             // Back as soon as their own hut can work again (0.201.0): something it asked for has come, or nothing is
             // asked for any more. Otherwise when the day is up.
             bool early = false;
@@ -336,17 +390,22 @@ public partial class ColonyManager
                 early = lastDelivery.TryGetValue((colony.ColonyId, home.BuildingId), out double delivered) && delivered > lentAt
                     || c.LentWaiting && RequestsOf(colony, home).Count == 0
                     // Lent to hauling and nothing needs carrying (0.205.0, note 107).
-                    || c.JobCode == null && !HaulingNeeded(colony);
+                    || loanWork == null && !HaulingNeeded(colony);
                 if (!early) continue;
             }
-            string homeJob = c.HomeJob!;
+            string homeJob = c.LoanJob!;
             if (early) Mod.Logger.Notification("[bailiff] {0}: {1} goes back to {2} early, it can work again", colony.Name, c.Name, BuildingName(home!));
-            EndLoan(c);
+            ClearLoan(c);
             MarkDirty(colony);
             if (!c.Alive || home == null || home.Removing || JobOf(home.Type) != homeJob || FreePlaces(colony, home) <= 0) continue;
+            if (c.OnPartTime) EndPartTime(colony, c, "its loan is over: back to its own hut");
             c.JobCode = homeJob;
             c.WorkplacePos = home.HutPos.Copy();
-            LogEvent(colony, "event-bailiff-back", bailiff.Name, c.Name, BuildingName(home));
+            // Never a part-time place at its own hut.
+            c.PartTimeHuts.RemoveAll(p => p.Equals(home.HutPos));
+            c.MayorPartTimeHuts.RemoveAll(p => p.Equals(home.HutPos));
+            if (bailiff != null) LogEvent(colony, "event-bailiff-back", bailiff.Name, c.Name, BuildingName(home));
+            else LogEvent(colony, "event-lent-back", c.Name, BuildingName(home));
         }
     }
 
@@ -393,9 +452,9 @@ public partial class ColonyManager
             }
             var workers = WorkersAt(colony, hut);
             double now = sapi.World.Calendar.TotalDays;
-            foreach (var away in colony.Citizens.Where(c => c.Alive && c.HomeJob != null && c.HomeWorkplacePos != null && c.HomeWorkplacePos.Equals(hut.HutPos)))
+            foreach (var away in colony.Citizens.Where(c => c.Alive && (IsAt(c.LoanWorkplacePos, hut) || c.LoanJob == null && c.OnPartTime && IsAt(c.HomeWorkplacePos, hut))))
             {
-                if (away.OnPartTime)
+                if (away.LoanJob == null)
                 {
                     lines.Add(name + ": " + away.Name + " is " + PartTimeLine(colony, away));
                     continue;
@@ -405,7 +464,7 @@ public partial class ColonyManager
                 lines.Add(at != null ? Lang.Get("createacolony:estate-lent", name, away.Name, BuildingName(at), hours)
                     : Lang.Get("createacolony:estate-lent-hauling", name, away.Name, hours));
             }
-            if (workers.Count == 0 && colony.Citizens.Any(c => c.HomeWorkplacePos != null && c.HomeWorkplacePos.Equals(hut.HutPos))) continue;
+            if (workers.Count == 0 && colony.Citizens.Any(c => IsAt(c.HomeWorkplacePos, hut) || IsAt(c.LoanWorkplacePos, hut))) continue;
             if (workers.Count == 0)
             {
                 lines.Add(Lang.Get("createacolony:estate-no-worker", name));

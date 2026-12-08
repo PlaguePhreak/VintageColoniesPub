@@ -59,7 +59,9 @@ public partial class ColonyManager
     {
         var wants = new Dictionary<string, int>();
         if (!Config.JobBags) return wants;
-        switch (citizen.JobCode)
+        // B1.0.2 (review N2): bags follow the settler's real job, so a Hunter lent out or away part time keeps its quiver,
+        // and a part-timer at the Hunter's Hut does not swap its baskets for one.
+        switch (RealJobOf(citizen))
         {
             case Jobs.Hunter:
                 wants[BagKindQuiver] = 1;

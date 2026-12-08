@@ -198,7 +198,7 @@ public partial class ColonyManager
         colony.LinkMines();
         LogEvent(colony, "event-removed", BuildingName(building));
         CancelBuildRequests(colony, building);
-        foreach (var c in colony.Citizens.Where(c => c.WorkplacePos != null && c.WorkplacePos.Equals(hutPos))) c.WorkplacePos = null;
+        ForgetHut(colony, hutPos, JobOf(building.Type));
         MarkDirty(colony);
         RefreshClaim(colony);
     }

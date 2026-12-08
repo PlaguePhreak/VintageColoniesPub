@@ -496,6 +496,8 @@ public class ColonyReportSystem : ModSystem
             {
                 // 0.217.0 (test 6.2, bug 53): a part-timer's own job, with the part-time job after it, as in the settler window.
                 string jobText = c.OnPartTime ? $"{(string.IsNullOrEmpty(c.HomeJob) ? "none" : c.HomeJob)} (part time: {c.JobCode ?? "none"})" : c.JobCode ?? "none";
+                // B1.0.2: a worker the Bailiff lent out, with its own job.
+                if (c.LoanJob != null) jobText += $" (lent out from: {c.LoanJob})";
                 sb.AppendLine($"- {c.Name} (id {c.CitizenId}), job {jobText}");
                 try
                 {

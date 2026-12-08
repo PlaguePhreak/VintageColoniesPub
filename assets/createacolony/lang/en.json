@@ -5537,6 +5537,7 @@
 	"event-bailiff-lent": "{0} the bailiff sent {1} from the {2} to the {3} for a day ({4})",
 	"event-bailiff-lent-hauling": "{0} the bailiff told {1} from the {2} to carry things for a day ({3})",
 	"event-bailiff-back": "{0} the bailiff sent {1} back to the {2}",
+	"event-lent-back": "{0} went back to the {1}: the loan is over",
 	"estate-lent": "{0}: {1} is helping at the {2} (back in {3} hours)",
 	"estate-lent-hauling": "{0}: {1} is carrying things (back in {2} hours)",
 	"bailiff-rent": "Collect taxes",

@@ -147,7 +147,6 @@ public partial class ColonyManager
     }
 
     /// <summary>The job a settler really has, also while it is away working part time.</summary>
-    static string? RealJobOf(CitizenRecord c) => c.OnPartTime ? (string.IsNullOrEmpty(c.HomeJob) ? null : c.HomeJob) : c.JobCode;
 
     /// <summary>The opening's fixed part-time places, as (job, hut type) pairs from MayorOpeningPartTime ("craftsman>farmer").</summary>
     IEnumerable<(string Job, string Type)> OpeningPartTimes()

@@ -34,14 +34,21 @@ public partial class ColonyManager
         return pos == null ? null : GetBuilding(colony, pos);
     }
 
+    /// <summary>
+    /// True for the settler's own hut, and (B1.0.2, review fix 9) the hut it was lent away from: never a part-time place
+    /// at either.
+    /// </summary>
+    bool IsOwnHut(Colony colony, CitizenRecord c, Building hut) =>
+        OwnHutOf(colony, c) == hut || c.LoanWorkplacePos != null && c.LoanWorkplacePos.Equals(hut.HutPos);
+
     /// <summary>Gives a settler a part-time place at the hut. Returns a lang key on failure.</summary>
     public string? AddPartTime(Colony colony, Building hut, CitizenRecord c)
     {
         string? job = JobOf(hut.Type);
         if (job == null || PartTimeSlots(hut) == 0 || !c.Alive || c.IsChild || c.Visitor) return "createacolony:bad-building";
         if (c.PartTimeHuts.Any(p => p.Equals(hut.HutPos))) return null;
-        if (OwnHutOf(colony, c) == hut) return "createacolony:parttime-own-hut";
-        if (KeepsPost(c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) && (c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) != null) return "createacolony:parttime-keeps-post";
+        if (IsOwnHut(colony, c, hut)) return "createacolony:parttime-own-hut";
+        if (KeepsPost(RealJobOf(c)) && RealJobOf(c) != null) return "createacolony:parttime-keeps-post";
         if (IncapableOfJob(c, job) != null) return "createacolony:job-incapable";
         if (PartTimersOf(colony, hut).Count >= PartTimeSlots(hut)) return "createacolony:parttime-full";
         if (c.PartTimeHuts.Count >= Math.Max(1, Config.PartTimeHutsPerSettler)) return "createacolony:parttime-too-many";
@@ -98,13 +105,12 @@ public partial class ColonyManager
     {
         var list = new List<(string, int)>();
         if (!Config.PartTimeWork || !c.Alive || c.IsChild || c.Visitor || c.PartTimeHuts.Count >= Math.Max(1, Config.PartTimeHutsPerSettler)) return list;
-        string? main = c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;
+        string? main = RealJobOf(c);
         if (main != null && KeepsPost(main)) return list;
-        var own = OwnHutOf(colony, c);
         foreach (var hut in colony.Buildings.OrderBy(b => b.BuildingId))
         {
             if (JobOf(hut.Type) is not { } job || list.Any(l => l.Item1 == job)) continue;
-            if (hut == own || PartTimeSlots(hut) == 0 || PartTimersOf(colony, hut).Count >= PartTimeSlots(hut)) continue;
+            if (IsOwnHut(colony, c, hut) || PartTimeSlots(hut) == 0 || PartTimersOf(colony, hut).Count >= PartTimeSlots(hut)) continue;
             if (c.PartTimeHuts.Any(p => p.Equals(hut.HutPos)) || IncapableOfJob(c, job) != null) continue;
             list.Add((job, hut.BuildingId));
         }
@@ -178,10 +184,10 @@ public partial class ColonyManager
             bool waiting = own != null && WaitsForDelivery(colony, own, ownStatus);
             if (!c.OnPartTime)
             {
+                // B1.0.2 (review fix 9): a lent worker keeps its loan (and its real job) in LoanJob; HomeJob only holds
+                // what it leaves for part time.
                 c.HomeJob = c.JobCode ?? "";
                 c.HomeWorkplacePos = c.WorkplacePos?.Copy();
-                c.LentUntilTotalDays = 0;
-                c.LentWaiting = false;
                 partTimeLeft[(colony.ColonyId, c.CitizenId)] = (hours, waiting);
             }
             c.JobCode = job;
@@ -238,7 +244,7 @@ public partial class ColonyManager
         var own = c.HomeWorkplacePos == null ? null : GetBuilding(colony, c.HomeWorkplacePos);
         if (own == null) return; // no job of its own: stays a part-timer all day
         // Test 9.1 bug 24: in a food emergency the food hut comes first.
-        if (FoodEmergency(colony) && emergencyPlaces.TryGetValue((colony.ColonyId, c.CitizenId), out var place) && place.Equals(part.HutPos)) return;
+        if (FoodEmergency(colony) && c.EmergencyPlace != null && c.EmergencyPlace.Equals(part.HutPos)) return;
         if (OwnHutHasWork(colony, c, own)) EndPartTime(colony, c, "its own hut has work again");
     }
 
@@ -349,7 +355,7 @@ public partial class ColonyManager
             var pick = colony.Citizens
                 .Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.WaitingForRoom && !c.IsDowned && !c.JobSetByPlayer
                     && c.PartTimeHuts.Count < Math.Max(1, Config.PartTimeHutsPerSettler) && !c.PartTimeHuts.Any(p => p.Equals(hut.HutPos))
-                    && OwnHutOf(colony, c) != hut && !(KeepsPost(c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) && (c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) != null)
+                    && !IsOwnHut(colony, c, hut) && !(KeepsPost(RealJobOf(c)) && RealJobOf(c) != null)
                     && IncapableOfJob(c, job) == null
                     && !FitsFreeJob(colony, c) && !MayorPartTimePaused(c)
                     && idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)) >= Config.PartTimeMayorIdleHours)
@@ -403,8 +409,7 @@ public partial class ColonyManager
     /// <summary>True when a jobless settler fits a free full-time place (it gets that job first, not part-time work).</summary>
     bool FitsFreeJob(Colony colony, CitizenRecord c)
     {
-        bool jobless = c.OnPartTime ? string.IsNullOrEmpty(c.HomeJob) : c.JobCode == null;
-        if (!jobless) return false;
+        if (RealJobOf(c) != null) return false;
         return FreeFullTimePlaceFits(colony, c);
     }
 

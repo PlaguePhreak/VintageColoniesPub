@@ -162,10 +162,22 @@ public class CitizenRecord
     /// <summary>The job a former trader takes once there is room and a hut for it.</summary>
     [ProtoMember(242)] public string PlannedJob = "";
     // 110-119: the bailiff (ColonyManager.Bailiff.cs).
-    /// <summary>A worker the bailiff lent to another hut while its own could not work: its own job and hut, and when it goes back.</summary>
+    /// <summary>
+    /// While away part time: the settler's own job and hut ("" for a settler with no job of its own). Before B1.0.2 the
+    /// Bailiff's loans used these too; they now have LoanJob and LoanWorkplacePos (review fix 9).
+    /// </summary>
     [ProtoMember(110)] public string? HomeJob;
     [ProtoMember(111)] public BlockPos? HomeWorkplacePos;
+    /// <summary>When a lent worker goes back to its own hut (total days).</summary>
     [ProtoMember(112)] public double LentUntilTotalDays;
+    /// <summary>
+    /// B1.0.2 (review fix 9): a worker the Bailiff lent out: its own job and hut, kept apart from part time's HomeJob, so
+    /// a lent settler who also goes part time never loses its real job. Null when not lent.
+    /// </summary>
+    [ProtoMember(5410)] public string? LoanJob;
+    [ProtoMember(5411)] public BlockPos? LoanWorkplacePos;
+    /// <summary>B1.0.2 (review fix 12): the food hut the food emergency gave this settler a part-time place at, saved so it is taken back after a reload.</summary>
+    [ProtoMember(5412)] public BlockPos? EmergencyPlace;
     /// <summary>
     /// Part-time work (0.216.0, PlaguePhreak 23:39): the huts (up to two) where this settler helps out when its own hut has
     /// nothing for it to do. While OnPartTime, JobCode and WorkplacePos are the part-time hut's, and HomeJob and

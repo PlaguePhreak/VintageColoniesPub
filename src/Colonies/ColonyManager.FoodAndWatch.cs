@@ -134,8 +134,6 @@ public partial class ColonyManager
     // ---- Bug 24: the food emergency ----------------------------------------------------------------------------
 
     readonly HashSet<string> foodEmergency = new();
-    /// <summary>Part-time places the food emergency added, to take back when it ends: (colony, citizen) to hut.</summary>
-    readonly Dictionary<(string, int), BlockPos> emergencyPlaces = new();
 
     public bool FoodEmergency(Colony colony) => foodEmergency.Contains(colony.ColonyId);
 
@@ -151,6 +149,13 @@ public partial class ColonyManager
         if (Config.FoodEmergencyDays <= 0) return;
         double days = FoodDays(colony);
         bool on = FoodEmergency(colony);
+        // B1.0.2 (review fix 12): the places are saved with each settler, so an emergency still under way when the world
+        // was saved goes on after a reload, and its places are taken back when it ends.
+        if (!on && colony.Citizens.Any(c => c.EmergencyPlace != null))
+        {
+            foodEmergency.Add(colony.ColonyId);
+            on = true;
+        }
         if (!on && days < Config.FoodEmergencyDays)
         {
             foodEmergency.Add(colony.ColonyId);
@@ -165,15 +170,14 @@ public partial class ColonyManager
             on = false;
             Mod.Logger.Notification("[createacolony] [food] {0}: food emergency over ({1:0.#} days)", colony.Name, days);
             LogEvent(colony, "event-food-emergency-over", days.ToString("0.#"));
-            foreach (var key in emergencyPlaces.Keys.Where(k => k.Item1 == colony.ColonyId).ToList())
+            foreach (var c in colony.Citizens.Where(c => c.EmergencyPlace != null))
             {
-                if (colony.Citizens.Find(c => c.CitizenId == key.Item2) is { } c)
-                {
-                    c.PartTimeHuts.RemoveAll(p => p.Equals(emergencyPlaces[key]));
-                    if (c.OnPartTime && c.WorkplacePos?.Equals(emergencyPlaces[key]) == true) EndPartTime(colony, c, "the food emergency is over");
-                }
-                emergencyPlaces.Remove(key);
+                var place = c.EmergencyPlace!;
+                c.EmergencyPlace = null;
+                c.PartTimeHuts.RemoveAll(p => p.Equals(place));
+                if (c.OnPartTime && c.WorkplacePos?.Equals(place) == true) EndPartTime(colony, c, "the food emergency is over");
             }
+            MarkDirty(colony);
         }
         if (!on) return;
         RelightFoodFires(colony);
@@ -183,16 +187,16 @@ public partial class ColonyManager
         if (foodHuts.Count == 0) return;
         foreach (var c in colony.Citizens.Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.IsDowned && !c.WaitingForRoom && c.ApprenticeAt == null))
         {
-            string? job = c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;
+            string? job = RealJobOf(c);
             if (IsFoodJob(job) || job != null && KeepsPost(job)) continue;
-            if (emergencyPlaces.ContainsKey((colony.ColonyId, c.CitizenId))) continue;
+            if (c.EmergencyPlace != null) continue;
             var hut = foodHuts.Where(h => IncapableOfJob(c, JobOf(h.Type)!) == null && PartTimersOf(colony, h).Count < PartTimeSlots(h))
                 .OrderBy(h => h.Type == BuildingTypes.Farmer && colony.Fields.Count == 0)
                 .ThenBy(h => c.WorkplacePos == null ? 0 : h.HutPos.DistanceSqTo(c.WorkplacePos.X, c.WorkplacePos.Y, c.WorkplacePos.Z))
                 .FirstOrDefault();
             if (hut == null) continue;
             if (!c.PartTimeHuts.Any(p => p.Equals(hut.HutPos))) c.PartTimeHuts.Insert(0, hut.HutPos.Copy());
-            emergencyPlaces[(colony.ColonyId, c.CitizenId)] = hut.HutPos.Copy();
+            c.EmergencyPlace = hut.HutPos.Copy();
             if (c.OnPartTime) EndPartTime(colony, c, "food emergency: food work first");
             c.PartTimeCheckAtHours = 0;
             TryPartTime(colony, c, sapi.World.Calendar.TotalHours, "");

@@ -292,7 +292,7 @@ public partial class ColonyManager
         var roles = new List<string>();
         if (!c.Alive) return roles;
         if (MayorOf(colony)?.CitizenId == c.CitizenId) roles.Add("Mayor");
-        string? job = c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;
+        string? job = RealJobOf(c);
         if (job != null && job != Jobs.Mayor) roles.Add(Lang.Get("createacolony:job-" + job));
         foreach (var p in c.PartTimeHuts)
             if (GetBuilding(colony, p) is { } b) roles.Add("part-time " + BuildingName(b) + (c.OnPartTime && c.WorkplacePos?.Equals(p) == true ? " (there now)" : ""));

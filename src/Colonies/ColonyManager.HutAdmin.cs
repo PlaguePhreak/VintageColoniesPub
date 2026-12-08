@@ -60,6 +60,8 @@ public partial class ColonyManager
     public string? UnassignWorker(Colony colony, Building hut, CitizenRecord citizen)
     {
         if (!WorkersAt(colony, hut).Contains(citizen)) return "createacolony:bad-citizen";
+        // B1.0.2: a part-timer working here loses only this part-time place, not its own job.
+        if (citizen.OnPartTime) return RemovePartTime(colony, hut, citizen);
         citizen.JobCode = null;
         citizen.WorkplacePos = null;
         EndLoan(citizen);

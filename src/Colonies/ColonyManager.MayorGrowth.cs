@@ -183,8 +183,8 @@ public partial class ColonyManager
         if (!HerdHutHasAnimals(hut)) return false; // 0.217.5 (bug 65)
         var pick = colony.Citizens
             .Where(c => c.Alive && !c.Visitor && !c.IsChild && !c.WaitingForRoom && !c.IsDowned && !c.JobSetByPlayer && !MayorPartTimePaused(c)
-                && c.PartTimeHuts.Count < Math.Max(1, Config.PartTimeHutsPerSettler) && OwnHutOf(colony, c) != hut
-                && !(KeepsPost(c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) && (c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode) != null)
+                && c.PartTimeHuts.Count < Math.Max(1, Config.PartTimeHutsPerSettler) && !IsOwnHut(colony, c, hut)
+                && !(KeepsPost(RealJobOf(c)) && RealJobOf(c) != null)
                 && IncapableOfJob(c, job) == null)
             .OrderByDescending(c => idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)))
             .ThenByDescending(c => JobScore(c, job)).FirstOrDefault();

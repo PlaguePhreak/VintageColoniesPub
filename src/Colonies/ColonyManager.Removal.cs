@@ -63,13 +63,46 @@ public partial class ColonyManager
     /// <summary>The hut's workers lose their job, a Miner's Hut's mine is left derelict, and its guards go back to their tower.</summary>
     void LetWorkersGo(Colony colony, Building building)
     {
-        foreach (var c in colony.Citizens.Where(c => c.WorkplacePos != null && c.WorkplacePos.Equals(building.HutPos)))
-        {
-            if (JobOf(building.Type) is { } job && c.JobCode == job) c.JobCode = null;
-            c.WorkplacePos = null;
-        }
+        ForgetHut(colony, building.HutPos, JobOf(building.Type));
         building.MineGuards.Clear();
         LeaveMine(colony, building);
+        MarkDirty(colony);
+    }
+
+    /// <summary>
+    /// A hut is gone or being taken down: everyone tied to it lets it go. B1.0.2 (review fix 11): also workers away from
+    /// it, lent out or part time, who before came back to a job at a hut that was no longer there.
+    /// </summary>
+    void ForgetHut(Colony colony, BlockPos hutPos, string? job)
+    {
+        foreach (var c in colony.Citizens)
+        {
+            if (c.WorkplacePos != null && c.WorkplacePos.Equals(hutPos))
+            {
+                // A part-timer working there goes back to its own job.
+                if (c.OnPartTime) EndPartTime(colony, c, "the hut it helped at is gone");
+                else
+                {
+                    if (job != null && c.JobCode == job) c.JobCode = null;
+                    c.WorkplacePos = null;
+                }
+            }
+            if (c.OnPartTime && c.HomeWorkplacePos != null && c.HomeWorkplacePos.Equals(hutPos))
+            {
+                // Away part time from it: no own job to go back to.
+                c.HomeJob = "";
+                c.HomeWorkplacePos = null;
+                Diary(c, "its own hut is gone; it has no job of its own now");
+            }
+            if (c.LoanWorkplacePos != null && c.LoanWorkplacePos.Equals(hutPos))
+            {
+                // Lent away from it: the loan is over and it keeps what it does now.
+                ClearLoan(c);
+                Diary(c, "the hut it was lent away from is gone; it stays where it was lent");
+            }
+            c.PartTimeHuts.RemoveAll(p => p.Equals(hutPos));
+            c.MayorPartTimeHuts.RemoveAll(p => p.Equals(hutPos));
+        }
         MarkDirty(colony);
     }
 

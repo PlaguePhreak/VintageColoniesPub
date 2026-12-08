@@ -998,6 +998,7 @@ public partial class ColonyManager : ModSystem
                 if (data == null) continue;
                 var colony = SerializerUtil.Deserialize<Colony>(data);
                 MoveOffOldStyles(colony);
+                MoveOldLoans(colony);
                 colonies[colony.ColonyId] = colony;
             }
             catch (Exception e)

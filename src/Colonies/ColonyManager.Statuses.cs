@@ -24,10 +24,10 @@ public partial class ColonyManager
         if (tasks?.GetTask<AiTaskSettlerCourier>()?.TroubleText(colony, c) is { } trouble) return trouble;
         if (c.JobCode == Jobs.Mayor) return MayorIdleReason(colony);
         if (c.JobCode == Jobs.Bailiff) return null;
-        if (string.IsNullOrEmpty(c.JobCode) && c.HomeJob == null && PackEmpty(c) && NoJobWhy(colony, c) is { } why) return why;
+        if (string.IsNullOrEmpty(c.JobCode) && c.HomeJob == null && c.LoanJob == null && PackEmpty(c) && NoJobWhy(colony, c) is { } why) return why;
         if (string.IsNullOrEmpty(c.JobCode))
         {
-            return Lang.Get(c.HomeJob != null ? "createacolony:idle-why-lent" : PackEmpty(c) ? "createacolony:idle-why-nojob" : "createacolony:idle-why-nojob-carrying", PackItems(c).Count);
+            return Lang.Get(c.LoanJob != null ? "createacolony:idle-why-lent" : PackEmpty(c) ? "createacolony:idle-why-nojob" : "createacolony:idle-why-nojob-carrying", PackItems(c).Count);
         }
         if (c.JobCode == Jobs.Courier)
         {
