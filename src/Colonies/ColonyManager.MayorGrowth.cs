@@ -186,7 +186,9 @@ public partial class ColonyManager
                 && c.PartTimeHuts.Count < Math.Max(1, Config.PartTimeHutsPerSettler) && !IsOwnHut(colony, c, hut)
                 && !(KeepsPost(RealJobOf(c)) && RealJobOf(c) != null)
                 && IncapableOfJob(c, job) == null)
-            .OrderByDescending(c => idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)))
+            // B1.0.5 (Test 10 Q25): the Mayor is the Hunter only when nobody else can be.
+            .OrderBy(c => job == Jobs.Hunter && IsWorkingMayor(colony, c) ? 1 : 0)
+            .ThenByDescending(c => idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)))
             .ThenByDescending(c => JobScore(c, job)).FirstOrDefault();
         if (pick == null || AddPartTime(colony, hut, pick) != null) return false;
         // 0.217.4: the Mayor's own place, so its rules (take back when unneeded) apply to it.

@@ -66,9 +66,9 @@ public partial class ColonyManager
         scanners.TryGetValue((hut.BuildingId, kind), out var scanner) && (scanner.Sweeping || scanner.Unseen.Count > 0);
 
     /// <summary>The scanner for one kind of thing around a hut, made fresh when the hut's range changed.</summary>
-    AreaScanner Scanner(Building hut, string kind, AreaScanner.ColumnScan scan)
+    AreaScanner Scanner(Building hut, string kind, AreaScanner.ColumnScan scan, int range = 0)
     {
-        int radius = Math.Max(1, GatherRadius(hut));
+        int radius = range > 0 ? range : Math.Max(1, GatherRadius(hut));
         var key = (hut.BuildingId, kind);
         if (!scanners.TryGetValue(key, out var scanner) || scanner.Radius != radius || !scanner.Center.Equals(hut.HutPos))
         {

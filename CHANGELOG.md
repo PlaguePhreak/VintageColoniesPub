@@ -2,6 +2,46 @@
 
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
+## Beta 1.0.5 (1.0.5)
+Fights, storms, hunting and the start of a colony: the fixes approved after Test 10 (bugs 5, 6, 7, 10, Q25, R1-R4).
+
+Fighting back
+- A settler that is caught while running (the attacker keeps up with it for 10 seconds) always turns and fights if it
+  has a weapon, whatever its health or job. Before, a hurt Hunter or a badly hurt settler kept running and was cut
+  down from behind. Creatures on the "never fight" list (the Deepsplit shiver) are still never fought.
+- A creature that hits hard (a wolf that can kill in 3 bites) only keeps a settler from fighting it alone. Beside
+  another armed settler, or when caught, it fights. A weak settler alone runs to the nearest armed settler, not home.
+- A settler fighting alone that is losing (it would fall before the animal does) runs to the nearest armed settler
+  and shouts for help: everyone armed within 48 blocks comes. Settings: CallForHelpWhenLosing, CallForHelpRadius.
+
+Storms
+- A settler that is hit during a storm fights back wherever it is. The "stay inside" rule only stops settlers going
+  out to help or starting fights.
+- Settlers hide in their bed's building, the Town Hall, their work hut, or else the nearest finished building of any
+  kind. With no finished building at all, everyone gathers at the Town Hall and stays together, and the colony log
+  says so once per storm.
+- A settler that can't reach its shelter tries again every 30 seconds, moves on to the next shelter after 3 tries,
+  and in the end joins the nearest group of settlers. Before, it crouched where it was for the whole storm.
+
+Hunting
+- The Hunter only hunts animals that fight back hard (boars) with a bow ready or with others near to help
+  (setting HunterSafePrey). The animal it is hunting, if it turns on the Hunter, is fought to the end.
+- A Hunter at half health or below goes home to rest and stops hunting until it is well.
+- The Mayor is never the Hunter while another settler can be. A Mayor already hunting hands the place over to a
+  settler without a job.
+
+Start of a colony
+- The opening always has the Farmer's Hut, seeds or not, and a Hunter's Hut right after it, for meat while the first
+  crops grow. Before, with no seeds the Farmer's Hut was swapped for a Fisher's or Hunter's Hut.
+- A Farmer with no seeds anywhere in the colony picks fully grown wild crops within 96 blocks of its hut for their
+  seeds, then sows them (setting FarmerWildCropRadius).
+
+Crafting
+- The Craftsman can now make Primitive Survival cordage, snares and deadfalls from that mod's crafting grid recipes
+  (with the mod installed). They were on its list, but a list entry that names a mod never matched anything, so no hut
+  made them. The Hunter keeps hunting while it waits for snares.
+- The download is named createacolony_B1.0.5.zip.
+
 ## Beta 1.0.4 (1.0.4)
 - Settlers no longer sleep in traders' beds. A bed under a land claim that is not the colony's and belongs to no
   player (a trader's house) is never a settler's, even when the game's list of generated buildings misses the house.

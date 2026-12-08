@@ -72,7 +72,8 @@ public class AiTaskSettlerDefend : SettlerTaskBase
         // Dead, gone or left alone long enough: done.
         if (attacker == null) return false;
         // Test 9.1 bug 30: badly hurt it always breaks off and runs inside, even from a group fight or as a helper.
-        if (m.BadlyHurt(entity))
+        // B1.0.5 (R3): not while caught: running did not work, so it fights on.
+        if (m.BadlyHurt(entity) && !m.IsCornered(entity))
         {
             m.BreakOff(entity);
             m.Diary(citizen, "badly hurt: breaks off the fight and runs inside");
@@ -158,7 +159,7 @@ public class AiTaskSettlerDefend : SettlerTaskBase
     void Strike(Colony colony, CitizenRecord citizen, Entity target)
     {
         var m = manager!;
-        if (m.BadlyHurt(entity)) return; // Test 9.1 bug 30: never another blow below 30%
+        if (m.BadlyHurt(entity) && !m.IsCornered(entity)) return; // Test 9.1 bug 30: never another blow below 30% (B1.0.5 R3: unless caught)
         // Test 9 bug 12 (PlaguePhreak 13:39): never a hoe: the work tool goes away and the best weapon carried comes out.
         if (Hand?.Itemstack is not { } inHand || !ColonyManager.IsSelfDefenceWeapon(inHand)) HoldBestWeapon(colony, citizen);
         var hand = Hand;

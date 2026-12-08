@@ -43,7 +43,7 @@ public partial class ColonyManager
             var inputParts = Config.HutRecipeInputParts.GetValueOrDefault(type);
             kinds = ScanGridRecipes(part => inputParts == null || inputParts.Contains(FirstPart(part.Code)),
                 tool => tools.Any(s => tool.SatisfiesAsIngredient(s, false)),
-                output => domains.Contains(output.Collectible.Code.Domain) && outputs.Any(o => OutputMatches(o, output.Collectible.Code)) && JewelleryFits(type, output),
+                output => outputs.Any(o => OutputMatches(o, output.Collectible.Code, domains)) && JewelleryFits(type, output),
                 type == BuildingTypes.Armourer ? System.Math.Max(Config.HutRecipeMaxInputs, Config.ArmourerMaxInputs) : Config.HutRecipeMaxInputs,
                 traits, type is BuildingTypes.Tailor or BuildingTypes.Jeweller or BuildingTypes.Craftsman ? 2 : 1, bySlots: true); // the Craftsman: rough furniture takes an axe and a knife (0.215.7)
         }
@@ -55,8 +55,22 @@ public partial class ColonyManager
     /// An entry of config HutRecipeOutputs: the first part of the code (firewood), or with a *, a pattern for the
     /// whole path (armor-*-linen).
     /// </summary>
-    static bool OutputMatches(string entry, AssetLocation code) =>
-        entry.Contains('*') ? WildcardUtil.Match(entry, code.Path) : FirstPart(code) == entry;
+    /// <remarks>
+    /// B1.0.5 (Test 10 bug 10): an entry may name its mod (primitivesurvival:snare-*); then only that mod's things match, whatever
+    /// the hut's HutRecipeDomains. Before, such entries matched nothing, so no hut made Primitive Survival cordage, snares or
+    /// deadfalls although the Craftsman's list had them. Entries without a mod name match the hut's HutRecipeDomains.
+    /// </remarks>
+    static bool OutputMatches(string entry, AssetLocation code, string[] domains)
+    {
+        int colon = entry.IndexOf(':');
+        if (colon >= 0)
+        {
+            if (entry[..colon] != code.Domain) return false;
+            entry = entry[(colon + 1)..];
+        }
+        else if (!domains.Contains(code.Domain)) return false;
+        return entry.Contains('*') ? WildcardUtil.Match(entry, code.Path) : FirstPart(code) == entry;
+    }
 
     /// <summary>The Jeweller makes only jewellery, and the Tailor every other piece of clothing; the Armourer only metal armor.</summary>
     bool JewelleryFits(string type, ItemStack output) => type switch

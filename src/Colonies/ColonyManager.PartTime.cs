@@ -359,7 +359,9 @@ public partial class ColonyManager
                     && IncapableOfJob(c, job) == null
                     && !FitsFreeJob(colony, c) && !MayorPartTimePaused(c)
                     && idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)) >= Config.PartTimeMayorIdleHours)
-                .OrderByDescending(c => idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)))
+                // B1.0.5 (Test 10 Q25): the Mayor is the Hunter only when nobody else can be.
+            .OrderBy(c => job == Jobs.Hunter && IsWorkingMayor(colony, c) ? 1 : 0)
+            .ThenByDescending(c => idleHours.GetValueOrDefault((colony.ColonyId, c.CitizenId)))
                 .ThenByDescending(c => JobScore(c, job)).FirstOrDefault();
             if (pick == null) continue;
             if (AddPartTime(colony, hut, pick) != null) continue;

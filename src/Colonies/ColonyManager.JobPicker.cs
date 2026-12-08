@@ -31,13 +31,41 @@ public partial class ColonyManager
         return 0;
     }
 
-    /// <summary>The best settler for a job out of these, or null when none can do it.</summary>
-    public CitizenRecord? PickWorker(IEnumerable<CitizenRecord> free, string job) =>
-        free.Where(c => IncapableOfJob(c, job) == null)
-            .OrderByDescending(c => JobScore(c, job))
+    /// <summary>
+    /// The best settler for a job out of these, or null when none can do it. B1.0.5 (Test 10 Q25, PlaguePhreak): the Mayor is
+    /// never the Hunter while someone else can be (Mayor Ingrid died hunting in Test 10).
+    /// </summary>
+    public CitizenRecord? PickWorker(IEnumerable<CitizenRecord> free, string job, Colony? colony = null)
+    {
+        var able = free.Where(c => IncapableOfJob(c, job) == null).ToList();
+        if (job == Jobs.Hunter && colony != null && able.Count > 1) able.RemoveAll(c => IsWorkingMayor(colony, c));
+        return able.OrderByDescending(c => JobScore(c, job))
             .ThenBy(c => c.JoinedTotalDays)
             .ThenBy(c => c.CitizenId)
             .FirstOrDefault();
+    }
+
+    /// <summary>The Mayor working a hut beside its planning (MayorAlwaysWorks).</summary>
+    bool IsWorkingMayor(Colony colony, CitizenRecord c) => colony.WorkingMayorId != 0 && c.CitizenId == colony.WorkingMayorId;
+
+    /// <summary>
+    /// B1.0.5 (Test 10 Q25): a working Mayor that is the Hunter hands the place to a settler without a job who can hunt, and is
+    /// free for another hut. Not when the player gave the Mayor that job.
+    /// </summary>
+    int MayorLeavesHunting(Colony colony, List<CitizenRecord> free, System.Action<CitizenRecord, Building, string> hired)
+    {
+        if (colony.WorkingMayorId == 0 || colony.Citizens.Find(c => c.CitizenId == colony.WorkingMayorId) is not { } mayor) return 0;
+        if (mayor.JobCode != Jobs.Hunter || mayor.JobSetByPlayer || mayor.OnPartTime || mayor.LoanJob != null || mayor.WorkplacePos is not { } at) return 0;
+        if (GetBuilding(colony, at) is not { } hut || PickWorker(free.Where(c => c != mayor), Jobs.Hunter) is not { } other) return 0;
+        free.Remove(other);
+        TakeJob(other, hut, Jobs.Hunter);
+        mayor.JobCode = null;
+        mayor.WorkplacePos = null;
+        free.Add(mayor);
+        hired(other, hut, Jobs.Hunter);
+        Mod.Logger.Notification("[createacolony] [jobs] {0}: Mayor {1} hands the Hunter's place to {2}", colony.Name, mayor.Name, other.Name);
+        return 1;
+    }
 
     /// <summary>Gives a settler a place at a hut.</summary>
     void TakeJob(CitizenRecord c, Building hut, string job)
@@ -154,7 +182,7 @@ public partial class ColonyManager
         if (free.Count == 0) return 0;
         var waiting = colony.Citizens.Where(c => c.Alive && !c.Visitor && c.JobCode != null && c.WorkplacePos == null)
             .GroupBy(c => c.JobCode!).ToDictionary(g => g.Key, g => g.Count());
-        int given = 0;
+        int given = MayorLeavesHunting(colony, free, hired);
         foreach (var hut in HutsToFill(colony))
         {
             string job = JobOf(hut.Type)!;
@@ -164,7 +192,7 @@ public partial class ColonyManager
             places -= keep;
             while (places > 0 && free.Count > 0)
             {
-                var pick = PickWorker(free, job);
+                var pick = PickWorker(free, job, colony);
                 if (pick == null) break;
                 free.Remove(pick);
                 places--;

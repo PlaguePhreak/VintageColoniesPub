@@ -92,11 +92,11 @@ public class AiTaskSettlerFlee : SettlerTaskBase
         if (m.HunterStandsGround(citizen, entity, state.Attacker)) return false; // bug 29: the hunter turns on it
         attacker = state.Attacker;
         m.KeepFleeing(entity, attacker);
-        // Test 9.1 bug 25: the attacker keeps up FleeTurnSeconds: turn and fight with whoever is near (not badly hurt,
-        // not bees or deadly ones, not in a storm outdoors).
+        // Test 9.1 bug 25: the attacker keeps up FleeTurnSeconds: turn and fight with whoever is near (not bees, not a creature
+        // on NeverFightCodes). B1.0.5 (R1, R3, R4): whatever its health, in a storm too, and however hard it hits.
         if (entity.Pos.SquareDistanceTo(attacker.Pos.XYZ) <= 4 * 4) closeFor += dt; else closeFor = 0;
-        if (m.Config.FleeTurnSeconds > 0 && closeFor >= m.Config.FleeTurnSeconds && !m.BadlyHurt(entity) && !m.IsBeeSwarm(attacker)
-            && !m.Deadly(attacker, entity) && !m.StormKeepsInside(colony, entity))
+        if (m.Config.FleeTurnSeconds > 0 && closeFor >= m.Config.FleeTurnSeconds && !m.IsBeeSwarm(attacker)
+            && !m.NeverFights(attacker, entity))
         {
             closeFor = 0;
             m.MarkCornered(entity);

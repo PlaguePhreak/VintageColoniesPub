@@ -994,7 +994,7 @@ public partial class ColonyManager
             return false;
         }
         if (BailiffHires(colony)) return true;
-        var pick = PickWorker(Jobless(colony), job);
+        var pick = PickWorker(Jobless(colony), job, colony);
         if (pick == null) return PartTimeFor(colony, mayor, hut, job);
         TakeJob(pick, hut, job);
         LogEvent(colony, "event-mayor-hired", mayor.Name, pick.Name, "@job-" + job, BuildingName(hut));

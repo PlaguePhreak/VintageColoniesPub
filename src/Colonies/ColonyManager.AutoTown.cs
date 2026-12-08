@@ -50,7 +50,7 @@ public partial class ColonyManager
     {
         int i = System.Array.IndexOf(Config.MayorStartOrder ?? System.Array.Empty<string>(), type);
         if (i >= 0) return i;
-        // 0.224.0 (Test 10 S2): a Hunter's or Fisher's Hut taking the Farmer's place in the opening ranks as the Farmer.
+        // 0.224.0 (Test 10 S2): a Hunter's or Fisher's Hut ranks as the Farmer (B1.0.5: the opening's Hunter's Hut sits beside it).
         if (type is BuildingTypes.Hunter or BuildingTypes.Fisher && System.Array.IndexOf(Config.MayorStartOrder ?? System.Array.Empty<string>(), BuildingTypes.Farmer) is int f and >= 0) return f;
         return type == BuildingTypes.CourierStation ? 50 : 99;
     }

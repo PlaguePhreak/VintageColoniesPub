@@ -144,8 +144,12 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
     }
 
     /// <summary>0.216.0 (bug 40): an animal let go, or standing where she may not go today, is not picked.</summary>
+    /// <remarks>B1.0.5 (Test 10 bug 5): nor one that goes after players (a boar) without a bow ready or others near (HunterMayTake).</remarks>
     bool SkipPrey(long id) => LetGo(id) || Colony is { } c && Citizen is { } me && entity.World.GetEntityById(id) is { } e
-        && (manager!.IsOffLimits(c, me, e.Pos.XYZ) || manager.NearUnguardedThreat(c, e.Pos.XYZ));
+        && (manager!.IsOffLimits(c, me, e.Pos.XYZ) || manager.NearUnguardedThreat(c, e.Pos.XYZ) || !manager.HunterMayTake(me, entity, e));
+
+    /// <summary>B1.0.5 (Test 10 bug 5): a crop eater it may take on (a boar only with a bow ready or others near).</summary>
+    bool SkipPest(long id) => LetGo(id) || Citizen is { } me && entity.World.GetEntityById(id) is { } e && !manager!.HunterMayTake(me, entity, e);
 
     bool LetGo(long id)
     {
@@ -337,8 +341,8 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
             if (knifeChest == null) m.EnsureToolRequest(colony, hut, hut, new ColonyManager.ToolNeed(EnumTool.Knife, 0));
         }
         // An animal eating the crops first: the farmer called for it.
-        bool onPest = preyId != 0 && entity.World.GetEntityById(preyId) is { } current && m.IsCropPest(colony, current) && !LetGo(preyId);
-        if (!onPest && m.CropPestForHunter(colony, entity.Pos.XYZ, LetGo) is { } pest)
+        bool onPest = preyId != 0 && entity.World.GetEntityById(preyId) is { } current && m.IsCropPest(colony, current) && !SkipPest(preyId);
+        if (!onPest && m.CropPestForHunter(colony, entity.Pos.XYZ, SkipPest) is { } pest)
         {
             preyId = pest.EntityId;
             chaseStartMs = now;
@@ -388,7 +392,7 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
         {
             letGo.Remove(attacker.EntityId);
             // Bug 29 (0.215.6): any animal that is not a predator is fought back, on the hunt list or not.
-            if (m.IsPrey(colony, hut, attacker) || m.HunterStandsGround(citizen, entity, attacker))
+            if (m.IsPrey(colony, hut, attacker) && m.HunterMayTake(citizen, entity, attacker) || m.HunterStandsGround(citizen, entity, attacker))
             {
                 preyId = attacker.EntityId;
                 chaseStartMs = now;
@@ -482,7 +486,7 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
             else m.WarnOfMonster(colony, citizen, near);
         }
         bool fightingBack = prey != null && m.FleeingFrom(entity) is { } hurtBy && hurtBy.EntityId == prey.EntityId && m.HunterStandsGround(citizen, entity, prey);
-        if (!group && !fightingBack && (prey == null || !(m.IsPrey(colony, hut, prey) || m.IsCropPest(colony, prey)) || LetGo(preyId)))
+        if (!group && !fightingBack && (prey == null || !(m.IsPrey(colony, hut, prey) || m.IsCropPest(colony, prey)) || SkipPrey(preyId) && !onPest))
         {
             // Spear fishing (0.216.0, PlaguePhreak's picks): only with nothing on land to hunt, or while food is low.
             if (roam == 0 && m.FoodDays(colony) < m.Config.MayorFoodDaysLow && PlanFishing(colony, citizen, hut)) return true;
@@ -535,6 +539,7 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
             m.Diary(citizen, $"let {prey.GetName()} go: not hit or shot for {(int)m.Config.HunterChaseSeconds} seconds, it was {(int)entity.Pos.DistanceTo(prey.Pos.XYZ)} blocks away");
             m.Tally(citizen, "animals let go");
             preyId = 0;
+            m.SetHuntTarget(entity, 0);
             SetStatus("hunter-lost");
             return false;
         }
@@ -548,6 +553,8 @@ public class AiTaskSettlerHunter : AiTaskSettlerWorker
             finish = low || entity.Pos.DistanceTo(prey.Pos.XYZ) <= m.Config.RangedCloseRange;
         }
         shooting = ranged != null && !finish;
+        // B1.0.5 (Test 10 bug 5): the animal it is after; if it turns on the hunter, it is fought to the end.
+        m.SetHuntTarget(entity, prey.EntityId);
         workRange = shooting ? System.Math.Min(m.RangeOf(ranged!), ShootRangeFor(prey)) : 2.2f;
         SetStatus(onPest ? "hunter-pest" : "hunting");
         return GoWork(prey.Pos.AsBlockPos);

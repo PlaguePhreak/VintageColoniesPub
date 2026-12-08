@@ -186,30 +186,21 @@ public partial class ColonyManager
 
     // ---- S2 (PlaguePhreak 05:28): food starts earlier -----------------------------------------------------------------
 
-    readonly Dictionary<string, (long Ms, string[] Order)> startOrderCache = new();
-
     /// <summary>
-    /// The Mayor's opening list (config MayorStartOrder). With no crop seeds anywhere in the colony, the Farmer's Hut
-    /// becomes a Fisher's Hut when water is near the Town Hall (EarlyFoodWaterRadius), else a Hunter's Hut. Once one of
-    /// those stands it stays in the list. Worked out at most every 30 seconds.
+    /// The Mayor's opening list (config MayorStartOrder). B1.0.5 (Test 10 bug 7 + Q26, PlaguePhreak 7 Dec): the Farmer's Hut
+    /// always stays in it, seeds or not (a Farmer with no seeds picks wild crops for them), and a Hunter's Hut comes right after
+    /// it, for meat while the first crops grow (config EarlyFoodWithoutSeeds). Before, with no seeds the Farmer's Hut was
+    /// swapped for a Fisher's or Hunter's Hut.
     /// </summary>
     public string[] StartOrder(Colony colony)
     {
         var order = Config.MayorStartOrder ?? Array.Empty<string>();
-        if (!Config.EarlyFoodWithoutSeeds || !order.Contains(BuildingTypes.Farmer)) return order;
-        long now = sapi.World.ElapsedMilliseconds;
-        if (startOrderCache.TryGetValue(colony.ColonyId, out var cached) && now - cached.Ms < 30_000) return cached.Order;
-        string? swap = colony.Buildings.Any(b => b.Type == BuildingTypes.Fisher && !b.Removing) ? BuildingTypes.Fisher
-            : colony.Buildings.Any(b => b.Type == BuildingTypes.Hunter && !b.Removing) ? BuildingTypes.Hunter : null;
-        if (swap == null && !colony.Buildings.Any(b => b.Type == BuildingTypes.Farmer && !b.Removing) && !ColonyHasSeeds(colony))
-        {
-            swap = CanMayorBuild(colony, BuildingTypes.Fisher) && FindSurfaceWaterFar(colony, colony.TownHallPos, Math.Max(8, Config.EarlyFoodWaterRadius)) != null
-                ? BuildingTypes.Fisher : BuildingTypes.Hunter;
-            Mod.Logger.Notification("[createacolony] [food] {0}: no crop seeds, so the opening has a {1} instead of a Farmer's Hut", colony.Name, TypeName(swap));
-        }
-        var result = swap == null ? order : order.Select(t => t == BuildingTypes.Farmer ? swap : t).ToArray();
-        startOrderCache[colony.ColonyId] = (now, result);
-        return result;
+        if (!Config.EarlyFoodWithoutSeeds || order.Contains(BuildingTypes.Hunter)) return order;
+        int farmer = Array.IndexOf(order, BuildingTypes.Farmer);
+        if (farmer < 0) return order;
+        var list = order.ToList();
+        list.Insert(farmer + 1, BuildingTypes.Hunter);
+        return list.ToArray();
     }
 
 

@@ -38,6 +38,8 @@ public class AiTaskSettlerFarmer : AiTaskSettlerWorker
     int pestMisses;
     /// <summary>True while walking to plant a berry cutting (0.209.17).</summary>
     bool plantingBush;
+    /// <summary>B1.0.5 (Test 10 bug 7): true while walking to pick a wild crop for its seeds.</summary>
+    bool pickingWild;
     long chaseStartMs;
     readonly Dictionary<long, long> letGo = new();
 
@@ -141,6 +143,7 @@ public class AiTaskSettlerFarmer : AiTaskSettlerWorker
     {
         var m = manager!;
         plantingBush = false;
+        pickingWild = false;
         if (PlanChase(colony, citizen, hut)) return true;
 
         // Pick up a watering can and fertilizer from the hut once; the farmer keeps them.
@@ -265,6 +268,17 @@ public class AiTaskSettlerFarmer : AiTaskSettlerWorker
                 }
             }
             m.EnsureSeedRequest(colony, hut, shortOfSeeds, shortAt);
+            // B1.0.5 (Test 10 bug 7, PlaguePhreak): no seeds anywhere in the colony: out like a Gatherer, to pick wild crops for them.
+            if (best == null && !m.PackFull(citizen) && m.Config.FarmerWildCropRadius > 0 && m.ColonyOutOfSeeds(colony)
+                && m.WildCropForSeeds(colony, hut, entity.Pos.XYZ, IsUnreachable) is { } wild)
+            {
+                pickingWild = true;
+                work = FieldWork.None;
+                field = null;
+                workRange = FieldReach;
+                SetStatus("farmer-wild-seeds");
+                return GoWork(wild);
+            }
         }
 
         // The watering can is empty and crops are dry: fill it at the nearest water first.
@@ -322,6 +336,12 @@ public class AiTaskSettlerFarmer : AiTaskSettlerWorker
         {
             plantingBush = false;
             if (!m.PlantCutting(colony, hut, citizen, target)) MarkUnreachable(target);
+            return;
+        }
+        if (pickingWild)
+        {
+            pickingWild = false;
+            if (!m.PickWildCrop(colony, hut, citizen, target)) SkipFor(target, 600_000);
             return;
         }
         switch (work)
@@ -413,5 +433,7 @@ public class AiTaskSettlerFarmer : AiTaskSettlerWorker
 
     protected override bool GuardStalls => true;
 
-    protected override string DescribeWork() => plantingBush ? Lang.Get("createacolony:activity-gatherer-plant") : Lang.Get("createacolony:activity-farmer-" + work.ToString().ToLowerInvariant());
+    protected override string DescribeWork() => plantingBush ? Lang.Get("createacolony:activity-gatherer-plant")
+        : pickingWild ? Lang.Get("createacolony:activity-farmer-wild")
+        : Lang.Get("createacolony:activity-farmer-" + work.ToString().ToLowerInvariant());
 }

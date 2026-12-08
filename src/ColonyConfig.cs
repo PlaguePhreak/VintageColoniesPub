@@ -9,7 +9,7 @@ public class ColonyConfig
     /// <summary>B1.0.2 (review fix 18): the short file with the settings players change most. Its values win over this file's.</summary>
     public const string MainFileName = "createacolony-main.json";
     /// <summary>Bumped when a default changes in a way old config files should pick up; see ColonyManager.UpgradeConfig.</summary>
-    public const int CurrentConfigVersion = 46;
+    public const int CurrentConfigVersion = 47;
 
     /// <summary>A note at the top of the file for players who open it (B1.0.2).</summary>
     public string ReadMe = "Every setting of Vintage Colonies. The ones players change most are also in " + MainFileName
@@ -1150,6 +1150,16 @@ public class ColonyConfig
     public string[] GroupFightCodes = { "game:bear-*", "*:bear-*" };
     public float GroupFightRadius = 64f;
     public int GroupFightMinFighters = 2;
+    /// <summary>
+    /// B1.0.5 (Test 10 bug 6, PlaguePhreak 7 Dec): a settler fighting alone that would fall first (at one blow each) runs to the
+    /// nearest armed settler and shouts for help: everyone armed within CallForHelpRadius comes.
+    /// </summary>
+    public bool CallForHelpWhenLosing = true;
+    public float CallForHelpRadius = 48f;
+    /// <summary>B1.0.5 (Test 10 bug 5): a Hunter only hunts animals that go after players (boars) with a bow ready or GroupHuntSize armed settlers near.</summary>
+    public bool HunterSafePrey = true;
+    /// <summary>B1.0.5 (Test 10 bug 7): a Farmer with no seeds anywhere picks fully grown wild crops this far from its hut for seeds (0 off).</summary>
+    public int FarmerWildCropRadius = 96;
     /// <summary>Test 9.1 bug 29: in a temporal storm settlers go inside a closed building and only fight what gets in.</summary>
     public bool StormSettlersStayInside = true;
     /// <summary>Test 9.1 bug 21: with no Hunter or Butcher, a settler with a knife cuts up dead animals in hut storage.</summary>
@@ -1164,7 +1174,7 @@ public class ColonyConfig
     /// <summary>0.224.0 (Test 10 D1, PlaguePhreak): no Courier's Station; each Warehouse hires CouriersPerWarehouseLevel couriers per level from settlers without a job.</summary>
     public bool WarehouseHiresCouriers = true;
     public int CouriersPerWarehouseLevel = 1;
-    /// <summary>0.224.0 (Test 10 S2): with no crop seeds, the opening's Farmer's Hut becomes a Fisher's Hut (water within EarlyFoodWaterRadius) or a Hunter's Hut.</summary>
+    /// <summary>B1.0.5 (Test 10 bug 7, was S2): the opening has a Hunter's Hut right after the Farmer's Hut. EarlyFoodWaterRadius is no longer used.</summary>
     public bool EarlyFoodWithoutSeeds = true;
     public int EarlyFoodWaterRadius = 48;
     /// <summary>0.224.0 (Test 10 S2): below this many days of food the Gatherer picks food before building materials.</summary>

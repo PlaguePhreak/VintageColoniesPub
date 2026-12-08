@@ -245,6 +245,8 @@ public partial class ColonyManager
     public bool NeedsRest(CitizenRecord c, EntityAgent settler)
     {
         if (!Config.RecoverAtHome || c.IsDowned || c.Visitor || c.JobCode == Jobs.Guard) return false;
+        // B1.0.5 (Test 10 bug 5): a Hunter at half health or below goes home and stops hunting until it is well.
+        if (c.JobCode == Jobs.Hunter && HealthShare(settler) <= Math.Max(Config.RecoverBelowHealth, Config.HunterFleeBelowHealth)) return true;
         return HealthShare(settler) < Config.RecoverBelowHealth || IsSick(c);
     }
 

@@ -4,6 +4,7 @@ using System.Linq;
 using CreateAColony.Settlers;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
@@ -33,15 +34,46 @@ public partial class ColonyManager
     public bool HunterStandsGround(CitizenRecord citizen, Entity settler, Entity? attacker)
     {
         if (citizen.JobCode != Jobs.Hunter || citizen.IsDowned || attacker == null) return false;
-        // 0.216.0 (test 6.1 bug 40): a boar or stag she hunts counts as her prey even though it fights players.
-        if (IsDangerous(attacker.Properties) && !IsOwnPrey(citizen, settler, attacker)) return false;
+        // B1.0.5 (Test 10 bug 5, PlaguePhreak): the animal it is hunting, when it fights back, is fought to the end.
+        if (IsOwnPrey(citizen, settler, attacker)) return true;
+        // 0.216.0 (test 6.1 bug 40): any other animal that fights players (a boar it did not pick): it runs.
+        if (IsDangerous(attacker.Properties)) return false;
         return settler.GetBehavior<EntityBehaviorHealth>() is not { } hp || hp.Health >= hp.MaxHealth * Config.HunterFleeBelowHealth;
     }
 
-    /// <summary>True when the attacker is an animal this hunter's hut hunts, or one she has hit.</summary>
-    bool IsOwnPrey(CitizenRecord citizen, Entity settler, Entity attacker) =>
-        settler is EntitySettler es && es.ColonyId != null && GetById(es.ColonyId) is { } colony && citizen.WorkplacePos != null
-        && GetBuilding(colony, citizen.WorkplacePos) is { } hut && IsPrey(colony, hut, attacker);
+    /// <summary>B1.0.5 (Test 10 bug 5): the animal each hunter is after right now, by the hunter's entity id (AiTaskSettlerHunter).</summary>
+    readonly Dictionary<long, long> huntTargets = new();
+
+    public void SetHuntTarget(Entity hunter, long preyId)
+    {
+        if (preyId == 0) huntTargets.Remove(hunter.EntityId);
+        else huntTargets[hunter.EntityId] = preyId;
+    }
+
+    /// <summary>
+    /// True when the attacker is the animal this hunter is after, or one its hut hunts that it may take on (B1.0.5: a boar
+    /// only with a bow ready or others to help, HunterMayTake).
+    /// </summary>
+    public bool IsOwnPrey(CitizenRecord citizen, Entity settler, Entity attacker)
+    {
+        if (citizen.JobCode != Jobs.Hunter) return false;
+        if (huntTargets.TryGetValue(settler.EntityId, out long target) && target == attacker.EntityId) return true;
+        return settler is EntitySettler es && es.ColonyId != null && GetById(es.ColonyId) is { } colony && citizen.WorkplacePos != null
+            && GetBuilding(colony, citizen.WorkplacePos) is { } hut && IsPrey(colony, hut, attacker) && HunterMayTake(citizen, settler, attacker);
+    }
+
+    /// <summary>
+    /// B1.0.5 (Test 10 bug 5, PlaguePhreak 7 Dec): an animal that fights back hard (a boar: it goes after players) is only hunted
+    /// with a bow or sling ready, or with others to fight beside (GroupHuntSize armed settlers within 12 blocks, the hunter
+    /// included). Anything else may be hunted as before.
+    /// </summary>
+    public bool HunterMayTake(CitizenRecord citizen, Entity hunter, Entity animal)
+    {
+        if (!Config.HunterSafePrey || !IsDangerous(animal.Properties)) return true;
+        var hand = hunter is EntityAgent agent ? Settlers.AiTaskSettlerEat.ToolInHand(agent) : null;
+        if (ReadyRanged(citizen, hand) != null) return true;
+        return FightersNear(hunter) >= Math.Max(2, Config.GroupHuntSize);
+    }
 
     /// <summary>
     /// 0.216.0 (bug 40): never an off-limits spot on or near colony land: within twice the off-limits radius of any of
@@ -172,14 +204,19 @@ public partial class ColonyManager
         if (!SupportAllies(colony)) return;
         // Test 9 bug 14: nobody comes for bees.
         if (IsBeeSwarm(attacker)) return;
-        // Test 9.1 bug 29: nobody goes out to help in a storm, nor against what kills in 2-3 hits.
-        if (StormKeepsInside(colony, settler) || Config.SettlersNeverFightDeadly && Deadly(attacker, settler)) return;
+        // Test 9.1 bug 29: nobody goes out to help in a storm (B1.0.5, R1: only when there is a finished building to hide in).
+        // B1.0.5 (R4): only creatures on NeverFightCodes keep helpers away; a hard hitter is fought together.
+        if (StormKeepsInside(colony, settler) || Config.SettlersNeverFightDeadly && NeverFights(attacker, settler)) return;
         // Test 9 bugs 8 + 13a (PlaguePhreak 13:40): when a settler who is not a guard or hunter is hit, everyone within 32 blocks
         // comes ready to defend, and together they fight anything. Before that only small fights got help.
         if (!Config.SettlersFightAsGroup && TooStrongToFight(attacker)) return;
         double radius = Math.Max(Config.SupportAllyRadius, Config.SettlersFightAsGroup ? 32 : 0);
         if (IsGroupFightFoe(attacker)) radius = Math.Max(radius, Config.GroupFightRadius);
+        // B1.0.5 (Test 10 bug 6): alone and losing, it shouts for help: anyone within CallForHelpRadius comes.
+        bool shouts = LosingAlone(colony, hurt, settler, attacker);
+        if (shouts) radius = Math.Max(radius, Config.CallForHelpRadius);
         long until = sapi.World.ElapsedMilliseconds + (long)(Config.FleeSeconds * 1000);
+        int called = 0;
         foreach (var other in colony.Citizens)
         {
             if (other == hurt || !other.Alive) continue;
@@ -189,7 +226,35 @@ public partial class ColonyManager
             if (DownInCave(ally.Pos.XYZ, settler) || DownInCave(ally.Pos.XYZ, attacker)) continue;
             if (!FightsBack(colony, other, ally, helping: true)) continue;
             fleeing[ally.EntityId] = (attacker.EntityId, until, 0);
+            called++;
         }
+        if (shouts && (!shoutedAt.TryGetValue(settler.EntityId, out long was) || was != attacker.EntityId))
+        {
+            shoutedAt[settler.EntityId] = attacker.EntityId;
+            if (shoutedAt.Count > 200) shoutedAt.Clear();
+            Mod.Logger.Notification("[createacolony] [fight] {0}: {1} is losing to the {2} alone and shouts for help: {3} come", colony.Name, hurt.Name, attacker.GetName(), called);
+            Diary(hurt, $"losing to {attacker.GetName()} alone: shouts for help and runs to the others");
+        }
+    }
+
+    /// <summary>B1.0.5 (Test 10 bug 6): the attacker each settler last shouted for help against, so it is logged once per fight.</summary>
+    readonly Dictionary<long, long> shoutedAt = new();
+
+    /// <summary>
+    /// B1.0.5 (Test 10 bug 6, PlaguePhreak 7 Dec): fighting alone and losing. At one blow each, the settler would fall before
+    /// the creature does (a flint spear's 2.2 against a wolf's 8 a bite). Never when another armed settler is near or it is caught.
+    /// </summary>
+    public bool LosingAlone(Colony colony, CitizenRecord citizen, Entity settler, Entity foe)
+    {
+        if (!Config.CallForHelpWhenLosing || citizen.JobCode == Jobs.Guard) return false;
+        if (settler.GetBehavior<EntityBehaviorHealth>() is not { } hp || foe.GetBehavior<EntityBehaviorHealth>() is not { } its) return false;
+        float bite = worstHitByKind.GetValueOrDefault(foe.Code?.ToString() ?? "");
+        if (bite <= 0 || IsCornered(settler) || FightersNear(settler) >= 2) return false;
+        var weapon = settler is EntityAgent agent ? CivilianWeapon(citizen, Settlers.AiTaskSettlerEat.ToolInHand(agent)) : null;
+        float blow = weapon != null ? WeaponDamage(weapon) * Math.Max(1f, DamageFactor(colony, citizen)) : Config.GuardFistDamage;
+        double mine = Math.Ceiling(hp.Health / bite);
+        double theirs = Math.Ceiling(its.Health / Math.Max(0.1f, blow));
+        return mine <= theirs;
     }
 
     /// <summary>The weapon a settler would fight with: the one in its hand, else the hardest-hitting one it carries.</summary>
@@ -251,11 +316,22 @@ public partial class ColonyManager
     {
         // B1.0.3 (Test World 11 bug 1): a bear with enough fighters near is fought together, however hard it hits.
         if (settler != null && GroupFightReady(foe, settler)) return false;
+        if (OnNeverFightList(foe)) return true;
+        // B1.0.5 (R4): a hard hitter only keeps a settler from fighting alone. Beside another armed settler, or caught, it fights.
+        if (settler == null || IsCornered(settler) || FightersNear(settler) >= 2) return false;
         string code = foe.Code?.ToString() ?? "";
-        if (Config.NeverFightCodes?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, code)) == true) return true;
-        if (settler?.GetBehavior<EntityBehaviorHealth>() is { } hp && worstHitByKind.TryGetValue(code, out float worst)
+        if (settler.GetBehavior<EntityBehaviorHealth>() is { } hp && worstHitByKind.TryGetValue(code, out float worst)
             && worst * Math.Max(1, Config.DeadlyHits) >= hp.MaxHealth) return true;
         return false;
+    }
+
+    /// <summary>B1.0.5 (R4): a creature on NeverFightCodes (the Deepsplit shiver), unless it is a group-fight one with enough fighters near.</summary>
+    public bool NeverFights(Entity foe, Entity? settler) => !(settler != null && GroupFightReady(foe, settler)) && OnNeverFightList(foe);
+
+    bool OnNeverFightList(Entity foe)
+    {
+        string code = foe.Code?.ToString() ?? "";
+        return Config.NeverFightCodes?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, code)) == true;
     }
 
     /// <summary>Test 9.1 bugs 23/30: below FightBackMinHealth (30%) a settler always breaks off and runs inside.</summary>
@@ -271,13 +347,34 @@ public partial class ColonyManager
 
     public void MarkCornered(Entity settler) => cornered[settler.EntityId] = sapi.World.ElapsedMilliseconds + 30_000;
 
-    bool IsCornered(Entity settler) => cornered.TryGetValue(settler.EntityId, out long until) && until > sapi.World.ElapsedMilliseconds;
+    /// <summary>B1.0.5 (R3): caught while running (for 30 s after the attacker kept up FleeTurnSeconds).</summary>
+    public bool IsCornered(Entity settler) => cornered.TryGetValue(settler.EntityId, out long until) && until > sapi.World.ElapsedMilliseconds;
 
     /// <summary>
-    /// Test 9.1 bug 29: during a temporal storm (warned or under way) settlers only fight what gets inside; outdoors they run in.
+    /// Test 9.1 bug 29: during a temporal storm (warned or under way) settlers outdoors don't go to help or start fights.
+    /// B1.0.5 (R1, PlaguePhreak 7 Dec): only once the colony has a finished building to hide in. With none, everyone gathers at
+    /// the Town Hall and fights as a group. A settler that is hit always fights back (FightsBack).
     /// </summary>
     public bool StormKeepsInside(Colony colony, Entity settler) =>
-        (Config.StormSettlersStayInside && IsStormNear() || UndeadNear(colony)) && !InsideBuiltBuilding(colony, settler.Pos.AsBlockPos);
+        (Config.StormSettlersStayInside && IsStormNear() || UndeadNear(colony)) && HasShelterBuilding(colony) && !InsideBuiltBuilding(colony, settler.Pos.AsBlockPos);
+
+    /// <summary>B1.0.5 (R1): the colony has at least one finished building (not a station) to hide in.</summary>
+    public bool HasShelterBuilding(Colony colony) => colony.Buildings.Any(b => !b.IsStation && !b.Removing && b.Level >= 1);
+
+    /// <summary>B1.0.5 (R1): when each colony last wrote that it has no building to hide in from a storm (game days).</summary>
+    readonly Dictionary<string, double> noShelterNoted = new();
+
+    /// <summary>B1.0.5 (R1, Q1 yes): once a storm, with no finished building anywhere, the Mayor writes that everyone gathers at the Town Hall.</summary>
+    public void NoteNoShelter(Colony colony)
+    {
+        if (HasShelterBuilding(colony) || !IsStormNear()) return;
+        double today = sapi.World.Calendar.TotalDays;
+        if (noShelterNoted.TryGetValue(colony.ColonyId, out double at) && today - at < 1) return;
+        noShelterNoted[colony.ColonyId] = today;
+        string mayor = MayorOf(colony)?.Name ?? Lang.Get("createacolony:job-mayor");
+        LogEvent(colony, "event-storm-no-shelter", mayor);
+        Mod.Logger.Notification("[createacolony] [storm] {0}: no finished building to hide in, so everyone gathers at the Town Hall", colony.Name);
+    }
 
     /// <summary>Test 9.1 bug 29: closes every door and gate of the finished building around a spot.</summary>
     public void ShutDoorsAround(Colony colony, BlockPos pos)
@@ -308,14 +405,42 @@ public partial class ColonyManager
 
     /// <summary>
     /// Test 9.1 bugs 29/30: where to hide indoors: its bed when that is inside a finished building, else the Town Hall,
-    /// else its finished work hut.
+    /// else its finished work hut. B1.0.5 (R1, PlaguePhreak): else the nearest finished building of any kind; with none at
+    /// all, the Town Hall spot, where everyone gathers.
     /// </summary>
-    public BlockPos ShelterSpot(Colony colony, CitizenRecord citizen)
+    public BlockPos ShelterSpot(Colony colony, CitizenRecord citizen) =>
+        ShelterSpots(colony, citizen, sapi.World.GetEntityById(citizen.EntityId)?.Pos.XYZ ?? colony.TownHallPos.ToVec3d())[0];
+
+    /// <summary>B1.0.5 (R1, R2): every place to hide, best first (see ShelterSpot). Never empty.</summary>
+    public List<BlockPos> ShelterSpots(Colony colony, CitizenRecord citizen, Vec3d from)
     {
-        if (citizen.HomeBedPos is { } bed && InsideBuiltBuilding(colony, bed)) return bed;
-        if (GetBuilding(colony, colony.TownHallPos) is { Level: >= 1 }) return colony.TownHallPos;
-        if (citizen.WorkplacePos is { } work && GetBuilding(colony, work) is { Level: >= 1, Removing: false }) return work;
-        return citizen.HomeBedPos ?? colony.TownHallPos;
+        var spots = new List<BlockPos>();
+        void Add(BlockPos? p)
+        {
+            if (p != null && !spots.Any(s => s.Equals(p))) spots.Add(p);
+        }
+        if (citizen.HomeBedPos is { } bed && InsideBuiltBuilding(colony, bed)) Add(bed);
+        if (GetBuilding(colony, colony.TownHallPos) is { Level: >= 1, Removing: false }) Add(colony.TownHallPos);
+        if (citizen.WorkplacePos is { } work && GetBuilding(colony, work) is { Level: >= 1, Removing: false, IsStation: false }) Add(work);
+        foreach (var b in colony.Buildings.Where(b => !b.IsStation && !b.Removing && b.Level >= 1)
+                     .OrderBy(b => Sq(b.HutPos.X + 0.5 - from.X) + Sq(b.HutPos.Z + 0.5 - from.Z)))
+            Add(b.HutPos);
+        if (spots.Count == 0) Add(colony.TownHallPos);
+        return spots;
+    }
+
+    /// <summary>
+    /// B1.0.5 (R2): where a settler that can reach no shelter goes last: the nearest other settler that has company
+    /// (another settler within 8 blocks), else the nearest other settler. Null when it is alone.
+    /// </summary>
+    public Vec3d? GroupToJoin(Colony colony, CitizenRecord citizen, Entity settler)
+    {
+        var bodies = colony.Citizens.Where(c => c != citizen && c.Alive && !c.IsDowned)
+            .Select(c => sapi.World.GetEntityById(c.EntityId)).OfType<EntitySettler>().Where(e => e.Alive && e.EntityId != settler.EntityId).ToList();
+        if (bodies.Count == 0) return null;
+        bool Company(EntitySettler e) => bodies.Any(o => o != e && o.Pos.SquareDistanceTo(e.Pos.XYZ) <= 8 * 8);
+        var best = bodies.OrderBy(e => Company(e) ? 0 : 1).ThenBy(e => e.Pos.SquareDistanceTo(settler.Pos.XYZ)).First();
+        return best.Pos.XYZ;
     }
 
     /// <summary>When each creature last hurt a settler (ms). A group of attackers is two or more of a kind that did lately.</summary>
@@ -430,17 +555,25 @@ public partial class ColonyManager
     {
         if (!(helping ? SupportAllies(colony) || MilitiaEngaged(colony, settler) : SelfDefence(colony))) return false;
         if (citizen.JobCode == Jobs.Guard || citizen.IsDowned || citizen.IsChild || citizen.Visitor) return false;
-        if (BadlyHurt(settler)) return false;
-        // Test 9.1 bug 29: in a storm only indoors.
-        if (StormKeepsInside(colony, settler)) return false;
-        // A Hunter keeps at it until under half its health (PlaguePhreak, 3 Dec), then runs.
-        if (citizen.JobCode == Jobs.Hunter && Config.FreshStart && settler.GetBehavior<EntityBehaviorHealth>() is { } hhp
-            && hhp.Health < hhp.MaxHealth * Config.HunterFleeBelowHealth) return false;
+        // B1.0.5 (R3, PlaguePhreak 7 Dec): caught (the attacker kept up while it ran), an armed settler always fights back,
+        // whatever its health or job. Creatures on NeverFightCodes are still never fought.
+        bool caught = !helping && IsCornered(settler);
+        if (BadlyHurt(settler) && !caught) return false;
+        // Test 9.1 bug 29: in a storm only indoors. B1.0.5 (R1): that only stops a settler going to help; one that is hit fights back.
+        if (helping && StormKeepsInside(colony, settler)) return false;
+        // A Hunter keeps at it until under half its health (PlaguePhreak, 3 Dec), then runs. B1.0.5 (Test 10 bug 5): its own prey
+        // it fights to the end.
+        if (!caught && citizen.JobCode == Jobs.Hunter && Config.FreshStart && settler.GetBehavior<EntityBehaviorHealth>() is { } hhp
+            && hhp.Health < hhp.MaxHealth * Config.HunterFleeBelowHealth && !(FleeingFrom(settler) is { } prey && IsOwnPrey(citizen, settler, prey))) return false;
         // A melee weapon, or a bow or sling with something to shoot (PlaguePhreak, 0.178.0: ranged is the last choice, see CivilianWeapon).
         if (CivilianWeapon(citizen, Settlers.AiTaskSettlerEat.ToolInHand(settler)) == null) return false;
         // Test 7 bug 7: one wolf or smaller; run from bears and packs. Hunters keep their own rules (HunterStandsGround).
         if (FleeingFrom(settler) is { } bees && IsBeeSwarm(bees)) return false;
-        if (FleeingFrom(settler) is { } deadly && Config.SettlersNeverFightDeadly && Deadly(deadly, settler)) return false;
+        if (FleeingFrom(settler) is { } deadly && Config.SettlersNeverFightDeadly && (helping ? NeverFights(deadly, settler) : Deadly(deadly, settler))) return false;
+        // B1.0.5 (Test 10 bug 6): alone and losing, it runs to the others and shouts for help (CallAllies) instead of fighting on.
+        // Not a Hunter against its own prey (bug 5: fought to the end).
+        if (!helping && !caught && FleeingFrom(settler) is { } strong && !(citizen.JobCode == Jobs.Hunter && IsOwnPrey(citizen, settler, strong))
+            && LosingAlone(colony, citizen, settler, strong)) return false;
         // Test 9.1 bug 25: a helper or a settler caught while running fights whatever it is (bears and deadly ones aside);
         // a group of attackers no longer keeps the helpers away.
         bool together = helping && Config.SettlersFightAsGroup || IsCornered(settler);
@@ -472,8 +605,15 @@ public partial class ColonyManager
     {
         var here = settler.Pos.XYZ;
         var from = attacker.Pos.XYZ;
+        // B1.0.5 (R4 + Test 10 bug 6, PlaguePhreak): too weak to fight it alone, or losing alone: to the nearest armed settler
+        // (who was called to help), not home.
+        bool badly = BadlyHurt(settler), storm = StormKeepsInside(colony, settler);
+        bool never = Config.SettlersNeverFightDeadly && NeverFights(attacker, settler);
+        bool weakAlone = !never && (Config.SettlersNeverFightDeadly && Deadly(attacker, settler) || LosingAlone(colony, citizen, settler, attacker));
+        if (weakAlone && !badly && !storm && ArmedAllyToRunTo(colony, citizen, settler, attacker) is { } armedAlly)
+            return (armedAlly.Pos.XYZ, armedAlly);
         // Test 9.1 bugs 29/30: badly hurt, in a storm, or from something deadly: straight inside a building.
-        if (BadlyHurt(settler) || StormKeepsInside(colony, settler) || Config.SettlersNeverFightDeadly && Deadly(attacker, settler))
+        if (badly || storm || never || weakAlone)
             return (ShelterSpot(colony, citizen).ToVec3d().Add(0.5, 0, 0.5), null);
         BlockPos homePos = citizen.HomeBedPos ?? citizen.WorkplacePos ?? colony.TownHallPos;
         Vec3d best = homePos.ToVec3d().Add(0.5, 0, 0.5);
@@ -520,6 +660,31 @@ public partial class ColonyManager
             }
         }
         return (best, bestGuard);
+    }
+
+    /// <summary>
+    /// B1.0.5 (R4, Q2 yes): the armed adult settler or guard to run to, within twice CallForHelpRadius, by FleeCost (so not
+    /// past the attacker). Null when there is none.
+    /// </summary>
+    EntityAgent? ArmedAllyToRunTo(Colony colony, CitizenRecord citizen, EntityAgent settler, Entity attacker)
+    {
+        double reach = Math.Max(Config.FleeGuardRadius, Config.CallForHelpRadius * 2);
+        EntityAgent? best = null;
+        double bestCost = double.MaxValue;
+        foreach (var other in colony.Citizens)
+        {
+            if (other == citizen || !other.Alive || other.IsDowned || other.IsChild || other.Visitor) continue;
+            if (sapi.World.GetEntityById(other.EntityId) is not EntityAgent { Alive: true } ally || ally.EntityId == settler.EntityId) continue;
+            if (ally.Pos.SquareDistanceTo(settler.Pos.XYZ) > reach * reach || GuardsRetreating.Contains(ally.EntityId)) continue;
+            if (other.JobCode != Jobs.Guard && CivilianWeapon(other, Settlers.AiTaskSettlerEat.ToolInHand(ally)) == null) continue;
+            double cost = FleeCost(settler.Pos.XYZ, attacker.Pos.XYZ, ally.Pos.XYZ);
+            if (cost < bestCost)
+            {
+                bestCost = cost;
+                best = ally;
+            }
+        }
+        return best;
     }
 
     static double FleeCost(Vec3d here, Vec3d attacker, Vec3d to)
