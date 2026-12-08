@@ -62,6 +62,7 @@ public partial class ColonyManager : ModSystem
         PeatFirstOn = Config.PeatFirst;
 
         api.Event.SaveGameLoaded += OnSaveGameLoaded;
+        api.Event.SaveGameLoaded += () => SafeTimers.Run(api, "Game hook check", ReportGameHooks);
         api.Event.SaveGameLoaded += () => _ = ButcheringMod; // remembers whether the Butchering mod is installed
         api.Event.GameWorldSave += OnGameWorldSave;
         SafeTimers.Every(api, "Colony tick", OnColonyTick, ColonyTickMs, 1000);

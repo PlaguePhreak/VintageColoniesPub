@@ -381,12 +381,12 @@ public static class DoorPathing
         }
     }
 
-    static readonly System.Reflection.MethodInfo? toggleWing = typeof(BEBehaviorDoor).GetMethod("ToggleDoorWing",
+    internal static readonly System.Reflection.MethodInfo? toggleWing = typeof(BEBehaviorDoor).GetMethod("ToggleDoorWing",
         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic, null, new[] { typeof(bool) }, null);
 
-    static readonly System.Reflection.FieldInfo? openedField = typeof(BEBehaviorDoor).GetField("opened",
+    internal static readonly System.Reflection.FieldInfo? openedField = typeof(BEBehaviorDoor).GetField("opened",
         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
-    static readonly System.Reflection.MethodInfo? updateHitBoxes = typeof(BEBehaviorDoor).GetMethod("UpdateHitBoxes",
+    internal static readonly System.Reflection.MethodInfo? updateHitBoxes = typeof(BEBehaviorDoor).GetMethod("UpdateHitBoxes",
         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic, null, System.Type.EmptyTypes, null);
 
     /// <summary>Bug 70: opens or shuts a door's wings (and its other half) as ToggleDoorState does, without its break roll.</summary>
