@@ -14,6 +14,21 @@ namespace CreateAColony.Settlers;
 /// </summary>
 public abstract class SettlerTaskBase : AiTaskBase
 {
+    /// <summary>
+    /// B1.0.2 (review fix 2): a task that hit an error rests until then (game milliseconds). While resting its priority
+    /// is below zero, so the game does not even ask it whether it wants to run, and the settler gets on with its other tasks.
+    /// </summary>
+    long restUntilMs;
+
+    public override float Priority
+    {
+        get => restUntilMs > 0 && entity?.World != null && entity.World.ElapsedMilliseconds < restUntilMs ? -1f : base.Priority;
+        set => base.Priority = value;
+    }
+
+    /// <summary>Makes the task rest for a while after an error (see EntitySettler.OnGameTick).</summary>
+    public void RestAfterError(long ms) => restUntilMs = entity.World.ElapsedMilliseconds + ms;
+
     const int MaxPathAttempts = 3;
     /// <summary>How many spots one path search looks at on the first try; later tries look at three times as many.</summary>
     const int SearchDepth = 2000;

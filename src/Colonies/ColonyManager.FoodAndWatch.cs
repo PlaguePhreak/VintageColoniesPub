@@ -15,15 +15,16 @@ namespace CreateAColony.Colonies;
 /// </summary>
 public partial class ColonyManager
 {
-    void TickTest91(Colony colony, double now)
+    void TickFoodAndWatch(Colony colony, double now)
     {
-        TickCarcasses(colony);
-        TickFoodEmergency(colony);
-        TickQuickHire(colony, now);
-        TickMayorAnswersJoin(colony, now);
-        TickTraderTrade(colony);
-        TickNightWatch(colony);
-        TickTest10(colony, now);
+        Step(colony, "TickCarcasses", () => TickCarcasses(colony));
+        Step(colony, "TickFoodEmergency", () => TickFoodEmergency(colony));
+        Step(colony, "TickQuickHire", () => TickQuickHire(colony, now));
+        Step(colony, "TickMayorAnswersJoin", () => TickMayorAnswersJoin(colony, now));
+        Step(colony, "TickTraderTrade", () => TickTraderTrade(colony));
+        Step(colony, "TickNightWatch", () => TickNightWatch(colony));
+        Step(colony, "TickWarehouseCouriers", () => TickWarehouseCouriers(colony, now));
+        Step(colony, "TickPrimitiveSurvival", () => TickPrimitiveSurvival(colony));
     }
 
     /// <summary>True for the colony's one and only builder.</summary>

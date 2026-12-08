@@ -29,7 +29,7 @@ public partial class ColonyManager
         sapi.Event.OnTrySpawnEntity += OnTrySpawnEnemy;
         sapi.Event.OnEntitySpawn += OnEnemyAppears;
         sapi.Event.OnEntityLoaded += OnEnemyAppears;
-        sapi.Event.RegisterGameTickListener(_ => { if (NoEnemiesOn) ClearEnemies(); }, 10000, 5000);
+        SafeTimers.Every(sapi, "No-enemies test switch", _ => { if (NoEnemiesOn) ClearEnemies(); }, 10000, 5000);
     }
 
     bool IsEnemyCode(AssetLocation? code) => code != null && Config.GuardTargets.Any(p => WildcardUtil.Match(p, code.Path));

@@ -64,8 +64,8 @@ public partial class ColonyManager : ModSystem
         api.Event.SaveGameLoaded += OnSaveGameLoaded;
         api.Event.SaveGameLoaded += () => _ = ButcheringMod; // remembers whether the Butchering mod is installed
         api.Event.GameWorldSave += OnGameWorldSave;
-        api.Event.RegisterGameTickListener(OnColonyTick, ColonyTickMs, 1000);
-        api.Event.RegisterGameTickListener(OnScanTick, ScanTickMs);
+        SafeTimers.Every(api, "Colony tick", OnColonyTick, ColonyTickMs, 1000);
+        SafeTimers.Every(api, "Work-area scanner", OnScanTick, ScanTickMs);
         api.Event.OnEntitySpawn += OnCreatureReady;
         api.Event.OnEntityLoaded += OnCreatureReady;
         api.Event.OnEntityDeath += OnMonsterDeath;
@@ -75,8 +75,8 @@ public partial class ColonyManager : ModSystem
         api.Event.DidPlaceBlock += OnQuestPlace;
         api.Event.DidPlaceBlock += NoteHandTorch;
         api.Event.DidUseBlock += OnQuestUse;
-        api.Event.RegisterGameTickListener(OnFarWorkTick, FarWorkTickMs);
-        api.Event.RegisterGameTickListener(_ => SaveDirty(), DirtySaveMs, DirtySaveMs);
+        SafeTimers.Every(api, "Far-away work", OnFarWorkTick, FarWorkTickMs);
+        SafeTimers.Every(api, "Colony save every half minute", _ => SaveDirty(), DirtySaveMs, DirtySaveMs);
         StartRaids();
         StartTestSafety();
         StartDoors();
@@ -649,87 +649,99 @@ public partial class ColonyManager : ModSystem
     void OnColonyTick(float dt)
     {
         double now = sapi.World.Calendar.TotalDays;
-        LiftAllTraderClaims();
-        RestoreTraderClaims();
-        foreach (var colony in colonies.Values)
+        SafeTimers.Run(sapi, "Colony tick: LiftAllTraderClaims", LiftAllTraderClaims);
+        SafeTimers.Run(sapi, "Colony tick: RestoreTraderClaims", RestoreTraderClaims);
+        foreach (var colony in colonies.Values.ToList())
         {
             if (sapi.World.BlockAccessor.GetChunkAtBlockPos(colony.TownHallPos) == null) continue;
-            EnsureCoreBuildings(colony);
-            RefreshClaim(colony);
-            TickWanderers(colony, now);
-            TickBailiff(colony, now);
-            TickPartTime(colony);
-            TickApprentices(colony);
-            TickAutoTown(colony, now);
-            TickNests(colony, now);
-            TickRot(colony);
-            TickCider(colony);
-            TickMayor(colony, now);
-            TickMoney(colony);
-            TickTraders(colony);
-            TickWaitingForRoom(colony);
-            TickFamilies(colony, now);
-            EnsureSkills(colony);
-            EnsureTraits(colony);
-            EnsurePassions(colony);
-            TickTraits(colony, now);
-            TickSkills(colony, now);
-            TickHappiness(colony);
-            TickChurch(colony);
-            TickGraveyard(colony);
-            TickWinter(colony);
-            TickHomeFires(colony);
-            TickPantries(colony);
-            TickGardens(colony);
-            TickSchool(colony);
-            TickRequests(colony, now);
-            EnsureMinStock(colony);
-            TidyToolRequests(colony);
-            TidyHutRequests(colony);
-            DropStaleStatuses(colony);
-            TrackBuildWaits(colony);
-            TickSpareFuel(colony);
-            TickSettlerKit(colony);
-            TickUpkeep(colony);
-            TickLostSettlers(colony, now);
-            TickTest91(colony, now);
+            Step(colony, "EnsureCoreBuildings", () => EnsureCoreBuildings(colony));
+            Step(colony, "RefreshClaim", () => RefreshClaim(colony));
+            Step(colony, "TickWanderers", () => TickWanderers(colony, now));
+            Step(colony, "TickBailiff", () => TickBailiff(colony, now));
+            Step(colony, "TickPartTime", () => TickPartTime(colony));
+            Step(colony, "TickApprentices", () => TickApprentices(colony));
+            Step(colony, "TickAutoTown", () => TickAutoTown(colony, now));
+            Step(colony, "TickNests", () => TickNests(colony, now));
+            Step(colony, "TickRot", () => TickRot(colony));
+            Step(colony, "TickCider", () => TickCider(colony));
+            Step(colony, "TickMayor", () => TickMayor(colony, now));
+            Step(colony, "TickMoney", () => TickMoney(colony));
+            Step(colony, "TickTraders", () => TickTraders(colony));
+            Step(colony, "TickWaitingForRoom", () => TickWaitingForRoom(colony));
+            Step(colony, "TickFamilies", () => TickFamilies(colony, now));
+            Step(colony, "EnsureSkills", () => EnsureSkills(colony));
+            Step(colony, "EnsureTraits", () => EnsureTraits(colony));
+            Step(colony, "EnsurePassions", () => EnsurePassions(colony));
+            Step(colony, "TickTraits", () => TickTraits(colony, now));
+            Step(colony, "TickSkills", () => TickSkills(colony, now));
+            Step(colony, "TickHappiness", () => TickHappiness(colony));
+            Step(colony, "TickChurch", () => TickChurch(colony));
+            Step(colony, "TickGraveyard", () => TickGraveyard(colony));
+            Step(colony, "TickWinter", () => TickWinter(colony));
+            Step(colony, "TickHomeFires", () => TickHomeFires(colony));
+            Step(colony, "TickPantries", () => TickPantries(colony));
+            Step(colony, "TickGardens", () => TickGardens(colony));
+            Step(colony, "TickSchool", () => TickSchool(colony));
+            Step(colony, "TickRequests", () => TickRequests(colony, now));
+            Step(colony, "EnsureMinStock", () => EnsureMinStock(colony));
+            Step(colony, "TidyToolRequests", () => TidyToolRequests(colony));
+            Step(colony, "TidyHutRequests", () => TidyHutRequests(colony));
+            Step(colony, "DropStaleStatuses", () => DropStaleStatuses(colony));
+            Step(colony, "TrackBuildWaits", () => TrackBuildWaits(colony));
+            Step(colony, "TickSpareFuel", () => TickSpareFuel(colony));
+            Step(colony, "TickSettlerKit", () => TickSettlerKit(colony));
+            Step(colony, "TickUpkeep", () => TickUpkeep(colony));
+            Step(colony, "TickLostSettlers", () => TickLostSettlers(colony, now));
+            Step(colony, "TickFoodAndWatch", () => TickFoodAndWatch(colony, now));
 
             foreach (var citizen in colony.Citizens.ToList())
             {
-                if (!citizen.Alive) continue;
-
-                if (citizen.IsDowned)
-                {
-                    if (now >= citizen.DownedUntilTotalDays)
-                    {
-                        citizen.DownedUntilTotalDays = 0;
-                        citizen.Saturation = Config.SaturationMax * 0.5f;
-                        LogEvent(colony, "event-recovered", citizen.Name);
-                        SpawnEntityFor(colony, citizen);
-                    }
-                    continue;
-                }
-
-                var entity = sapi.World.GetEntityById(citizen.EntityId);
-                if (entity != null && entity.Alive)
-                {
-                    citizen.LastSeenTotalDays = now;
-                    citizen.LastSeenPos = entity.Pos.XYZ.Clone(); // where FarWork looks for it if its land unloads
-                    continue;
-                }
-
-                if (citizen.LastSeenTotalDays > 0 && (now - citizen.LastSeenTotalDays > Config.RespawnMissingAfterDays || GoneFromLoadedLand(citizen)))
-                {
-                    // A lost visitor has simply moved on.
-                    if (citizen.Visitor)
-                    {
-                        ForgetCitizen(colony, citizen);
-                        continue;
-                    }
-                    Mod.Logger.Notification("Settler {0} of {1} was missing, respawning at the Town Hall", citizen.Name, colony.Name);
-                    SpawnEntityFor(colony, citizen);
-                }
+                Step(colony, "settler presence", () => TickPresence(colony, citizen, now));
             }
+        }
+    }
+
+    /// <summary>
+    /// B1.0.2 (review fix 1): one step of the colony tick, with its own safety net. An error in one step is logged (once a
+    /// minute) and the colony's other steps, and the other colonies, still run.
+    /// </summary>
+    void Step(Colony colony, string name, Action step) => SafeTimers.Run(sapi, "Colony tick: " + name + " (" + colony.Name + ")", step);
+
+    /// <summary>A knocked-out settler that has recovered gets up again; a settler whose body went missing is respawned.</summary>
+    void TickPresence(Colony colony, CitizenRecord citizen, double now)
+    {
+        if (!citizen.Alive) return;
+
+        if (citizen.IsDowned)
+        {
+            if (now >= citizen.DownedUntilTotalDays)
+            {
+                citizen.DownedUntilTotalDays = 0;
+                citizen.Saturation = Config.SaturationMax * 0.5f;
+                LogEvent(colony, "event-recovered", citizen.Name);
+                SpawnEntityFor(colony, citizen);
+            }
+            return;
+        }
+
+        var entity = sapi.World.GetEntityById(citizen.EntityId);
+        if (entity != null && entity.Alive)
+        {
+            citizen.LastSeenTotalDays = now;
+            citizen.LastSeenPos = entity.Pos.XYZ.Clone(); // where FarWork looks for it if its land unloads
+            return;
+        }
+
+        if (citizen.LastSeenTotalDays > 0 && (now - citizen.LastSeenTotalDays > Config.RespawnMissingAfterDays || GoneFromLoadedLand(citizen)))
+        {
+            // A lost visitor has simply moved on.
+            if (citizen.Visitor)
+            {
+                ForgetCitizen(colony, citizen);
+                return;
+            }
+            Mod.Logger.Notification("Settler {0} of {1} was missing, respawning at the Town Hall", citizen.Name, colony.Name);
+            SpawnEntityFor(colony, citizen);
         }
     }
 

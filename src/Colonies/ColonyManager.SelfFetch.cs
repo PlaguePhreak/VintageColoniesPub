@@ -116,12 +116,6 @@ public partial class ColonyManager
 
     readonly Dictionary<string, double> lastCourierHire = new();
 
-    void TickTest10(Colony colony, double now)
-    {
-        TickWarehouseCouriers(colony, now);
-        TickPrimitiveSurvival(colony);
-    }
-
     /// <summary>Courier places: CouriersPerWarehouseLevel for each level of each built Warehouse.</summary>
     public int WarehouseCourierPlaces(Colony colony) => !Config.WarehouseHiresCouriers ? 0
         : colony.Buildings.Where(b => b.Type == BuildingTypes.Warehouse && !b.IsStation && !b.Removing)

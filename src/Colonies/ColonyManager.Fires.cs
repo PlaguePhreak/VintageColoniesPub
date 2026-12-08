@@ -49,7 +49,7 @@ public partial class ColonyManager
             Mod.Logger.Warning("Could not watch for fires, so settlers will not put them out: {0}", e.Message);
             return;
         }
-        sapi.Event.RegisterGameTickListener(OnFireTick, FireTickMs);
+        SafeTimers.Every(sapi, "Fires", OnFireTick, FireTickMs);
     }
 
     void StopFires()

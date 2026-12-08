@@ -59,7 +59,7 @@ public partial class ColonyManager
             Mod.Logger.Warning("Could not watch for animals eating crops, so farmers will not chase them: {0}", e.Message);
             return;
         }
-        sapi.Event.RegisterGameTickListener(OnCropWatchTick, CropWatchTickMs);
+        SafeTimers.Every(sapi, "Crop pests", OnCropWatchTick, CropWatchTickMs);
     }
 
     void StopCropWatch()

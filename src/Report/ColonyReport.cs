@@ -67,14 +67,14 @@ public class ColonyReportSystem : ModSystem
         sapi = api;
         serverChannel = api.Network.GetChannel(ChannelName);
         // Never write a report from inside the log handler: check for a serious error every few seconds instead.
-        api.Event.RegisterGameTickListener(_ => { CheckAutoReport(); CheckTimedReport(); }, 5000);
+        SafeTimers.Every(api, "Colony report", _ => { CheckAutoReport(); CheckTimedReport(); }, 5000);
     }
 
     public override void StartClientSide(ICoreClientAPI api)
     {
         capi = api;
         api.Network.GetChannel(ChannelName).SetMessageHandler<ReportFilePacket>(p => WriteClientFile(p.BaseName, p.Auto));
-        api.Event.RegisterGameTickListener(_ =>
+        SafeTimers.Every(api, "Colony report files", _ =>
         {
             if (!seriousPending || writing) return;
             seriousPending = false;

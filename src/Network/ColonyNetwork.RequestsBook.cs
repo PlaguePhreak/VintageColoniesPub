@@ -21,7 +21,7 @@ public partial class ColonyNetwork
 
     void StartRequestsBookServer(ICoreServerAPI api)
     {
-        api.Event.RegisterGameTickListener(_ =>
+        SafeTimers.Every(api, "Requests book refresh", _ =>
         {
             foreach (var (uid, colonyId) in bookViewers.ToList())
             {

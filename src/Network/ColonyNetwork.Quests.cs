@@ -40,7 +40,7 @@ public partial class ColonyNetwork
         {
             if (Manager.Quests.Edited) serverChannel!.SendPacket(new QuestLibraryPacket { Groups = Manager.Quests.ToJson() }, player);
         };
-        api.Event.RegisterGameTickListener(_ =>
+        SafeTimers.Every(api, "Quest book refresh", _ =>
         {
             foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>())
             {
@@ -195,7 +195,7 @@ public partial class ColonyNetwork
             return true;
         });
         // A small book button beside the inventory window while it is open.
-        api.Event.RegisterGameTickListener(_ => KeepQuestButton(api), 250);
+        SafeTimers.Every(api, "Quest button", _ => KeepQuestButton(api), 250);
     }
 
     /// <summary>Asks the server for the quest book; it answers with a snapshot that opens the window.</summary>

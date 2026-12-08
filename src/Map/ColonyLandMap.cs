@@ -123,8 +123,8 @@ public class ColonyLandMap : ModSystem
         {
             if (reason != EnumChunkDirtyReason.NewlyLoaded) changed.Add(Key(coord.X, coord.Z));
         };
-        api.Event.RegisterGameTickListener(_ => FindLoaded(), 5000, 2000);
-        api.Event.RegisterGameTickListener(_ => DrawSome(), 250);
+        SafeTimers.Every(api, "Town map find land", _ => FindLoaded(), 5000, 2000);
+        SafeTimers.Every(api, "Town map draw land", _ => DrawSome(), 250);
     }
 
     static LandMapSave Load(byte[]? data)

@@ -615,7 +615,7 @@ public partial class GuiDialogHut : GuiDialog
     {
         var player = capi.World.Player;
         capi.World.HighlightBlocks(player, HighlightSlot, where.Select(p => p.Copy()).ToList(), where.Select(_ => ColorUtil.ToRgba(160, 255, 200, 60)).ToList());
-        capi.Event.RegisterCallback(_ => capi.World.HighlightBlocks(player, HighlightSlot, new List<BlockPos>()), 6000);
+        SafeTimers.Once(capi, "Hut highlight", _ => capi.World.HighlightBlocks(player, HighlightSlot, new List<BlockPos>()), 6000);
         return true;
     }
 

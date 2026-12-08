@@ -65,7 +65,7 @@ public partial class ColonyManager
     {
         if (raidTickStarted) return;
         raidTickStarted = true;
-        sapi.Event.RegisterGameTickListener(OnRaidTick, RaidTickMs, 1500);
+        SafeTimers.Every(sapi, "Raids", OnRaidTick, RaidTickMs, 1500);
         sapi.Event.OnEntityLoaded += OnRaiderLoaded;
         sapi.Event.OnEntityDeath += OnRaiderDeath;
     }

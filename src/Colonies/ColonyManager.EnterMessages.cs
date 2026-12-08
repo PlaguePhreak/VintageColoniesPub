@@ -22,7 +22,7 @@ public partial class ColonyManager
 
     void StartEnterMessages()
     {
-        sapi.Event.RegisterGameTickListener(OnEnterTick, EnterTickMs, 2000);
+        SafeTimers.Every(sapi, "Entering colony messages", OnEnterTick, EnterTickMs, 2000);
         sapi.Event.PlayerDisconnect += player => playerIn.Remove(player.PlayerUID);
     }
 

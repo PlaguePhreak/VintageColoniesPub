@@ -44,7 +44,7 @@ public class ColonySettlerMapLayer : MarkerMapLayer
 
     public ColonySettlerMapLayer(ICoreAPI api, IWorldMapManager mapSink) : base(api, mapSink)
     {
-        if (api is ICoreServerAPI sapi) sapi.Event.RegisterGameTickListener(_ => SendAll(sapi), SendEveryMs, 1000);
+        if (api is ICoreServerAPI sapi) SafeTimers.Every(sapi, "Settler map dots", _ => SendAll(sapi), SendEveryMs, 1000);
     }
 
     public override string Title => "Colony settlers";

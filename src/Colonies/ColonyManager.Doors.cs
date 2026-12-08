@@ -43,7 +43,7 @@ public partial class ColonyManager
         TryPatch("door pathing", () => DoorPathing.Patch(harmony));
         TryPatch("Pathblock discounts", () => PathBlocks.Patch(harmony));
         TryPatch("step checks", () => StepCheck.Patch(harmony));
-        sapi.Event.RegisterGameTickListener(OnDoorTick, DoorTickMs);
+        SafeTimers.Every(sapi, "Doors", OnDoorTick, DoorTickMs);
     }
 
     void TryPatch(string what, Action patch)

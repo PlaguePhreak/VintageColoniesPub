@@ -86,7 +86,7 @@ public partial class ColonyNetwork : ModSystem
             serverChannel.SendPacket(PackList(), player);
         };
         // Construction progress changes without anyone clicking, so open windows refresh on their own.
-        api.Event.RegisterGameTickListener(_ =>
+        SafeTimers.Every(api, "Open windows refresh", _ =>
         {
             var watched = viewersByColony.Where(kv => kv.Value.Count > 0).Select(kv => kv.Key).Concat(hutViewers.Values.Select(v => v.ColonyId));
             foreach (string colonyId in watched.Distinct().ToList())
@@ -1700,7 +1700,8 @@ public partial class ColonyNetwork : ModSystem
     void OnDisplayRedraw(DisplayRedrawPacket p)
     {
         var pos = new BlockPos(p.X, p.Y, p.Z);
-        capi?.Event.RegisterCallback(_ =>
+        if (capi == null) return;
+        SafeTimers.Once(capi, "Shelf redraw", _ =>
         {
             if (capi.World.BlockAccessor.GetBlockEntity(pos) is not BlockEntityDisplay display) return;
             display.MarkMeshesDirty();

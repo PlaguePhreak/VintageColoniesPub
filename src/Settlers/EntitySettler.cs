@@ -63,7 +63,7 @@ public class EntitySettler : EntityHumanoid
             WatchedAttributes.RegisterModifiedListener("wearablesInv", () =>
             {
                 foreach (int ms in new[] { 250, 1000 })
-                    api.Event.RegisterCallback(_ => { if (State != EnumEntityState.Despawned) MarkShapeModified(); }, ms);
+                    SafeTimers.Once(api, "Settler look refresh", _ => { if (State != EnumEntityState.Despawned) MarkShapeModified(); }, ms);
             });
         }
     }
@@ -129,6 +129,80 @@ public class EntitySettler : EntityHumanoid
     {
         get => WatchedAttributes.GetInt(CitizenIdAttr);
         set { WatchedAttributes.SetInt(CitizenIdAttr, value); WatchedAttributes.MarkPathDirty(CitizenIdAttr); }
+    }
+
+    /// <summary>How long a settler task rests after an error before it may run again.</summary>
+    const long TaskRestAfterErrorMs = 60_000;
+
+    /// <summary>
+    /// B1.0.2 (review fix 2): an error in one of the settler's tasks used to repeat every tick: the game logged it each
+    /// time and the settler stood frozen. Now the error is logged once a minute, the task that threw it is stopped and
+    /// rests for a minute, and the settler carries on with its other tasks.
+    /// </summary>
+    public override void OnGameTick(float dt)
+    {
+        if (Api?.Side != EnumAppSide.Server)
+        {
+            base.OnGameTick(dt);
+            return;
+        }
+        try
+        {
+            base.OnGameTick(dt);
+        }
+        catch (System.Exception e)
+        {
+            var task = FailingTask(e);
+            string who = GetName() ?? "settler";
+            SafeTimers.Report(Api, "Settler task " + (task?.GetType().Name ?? "(not a task)") + " of " + who, e);
+            if (task == null) return;
+            task.RestAfterError(TaskRestAfterErrorMs);
+            if (GetBehavior<EntityBehaviorTaskAI>()?.TaskManager is { } tasks)
+            {
+                var slots = tasks.ActiveTasksBySlot;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    if (slots[i] != task) continue;
+                    try { task.FinishExecute(true); } catch (System.Exception) { /* already failing; just let it go */ }
+                    slots[i] = null;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The settler task in whose code the error happened (lambdas inside a task count too), or null. Shared code in a
+    /// base class (walking, say) does not tell which task called it, so a running task of that kind is taken then.
+    /// </summary>
+    SettlerTaskBase? FailingTask(System.Exception e)
+    {
+        if (GetBehavior<EntityBehaviorTaskAI>()?.TaskManager is not { } tasks) return null;
+        System.Type? shared = null;
+        foreach (var frame in new System.Diagnostics.StackTrace(e, false).GetFrames())
+        {
+            for (var type = frame.GetMethod()?.DeclaringType; type != null; type = type.DeclaringType)
+            {
+                if (!typeof(SettlerTaskBase).IsAssignableFrom(type)) continue;
+                if (type.IsAbstract)
+                {
+                    shared ??= type;
+                    continue;
+                }
+                foreach (var t in tasks.AllTasks)
+                {
+                    if (t is SettlerTaskBase st && st.GetType() == type) return st;
+                }
+            }
+        }
+        if (shared == null) return null;
+        SettlerTaskBase? running = null;
+        foreach (var t in tasks.ActiveTasksBySlot)
+        {
+            if (t is not SettlerTaskBase st || !shared.IsInstanceOfType(st)) continue;
+            if (running != null) return null; // two could have called it: rest neither rather than the wrong one
+            running = st;
+        }
+        return running;
     }
 
     /// <summary>Armor takes the blow first, and a monster striking a settler calls the guards (see ColonyManager.OnSettlerHurt).</summary>
