@@ -85,7 +85,8 @@ The mod comes with **Default Test 1** (the starting pack) and **Plague's Pack**.
 
 ## Settings
 - Most choices are switches on the Town Hall's Settings tab, for each colony.
-- Everything else is in `ModConfig/createacolony.json`.
+- The settings players change most are in `ModConfig/createacolony-main.json`. Its values win.
+- Every setting is in `ModConfig/createacolony.json`.
 
 ## Report a bug
 Open an issue on this page: [Issues](https://github.com/PlaguePhreak/VintageColoniesPub/issues). Please say what

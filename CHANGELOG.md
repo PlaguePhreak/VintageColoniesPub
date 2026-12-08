@@ -2,6 +2,53 @@
 
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
+## Beta 1.0.2 (1.0.2)
+Fixes from the deep code review of Beta 1.0. The download is named createacolony_B1.0.2.zip. It has the 1.0.1
+firewood recipes too.
+
+Crashes and errors
+- An error in one of the mod's timers no longer stalls the whole world: each colony and each step of its tick is
+  checked on its own, and the log gets one line a minute about it.
+- A settler whose task hits an error rests that task for a minute instead of failing every tick.
+- Uses the game's current calls where it used ones the game marks as old, ready for the next game version.
+- At world load the log lists any part of the game or another mod the mod could not find (doors, food shelves,
+  bloomery, stone oven and so on), so a quietly missing feature has a clue.
+
+Saves and settings
+- A colony that cannot be loaded stays on the colony list with a copy of its data kept, so a later fix can bring it
+  back. Players are told in chat.
+- Quest progress that cannot be loaded is kept aside before a fresh quest book starts.
+- A settings file with a typo is kept as a backup (createacolony.json.broken-date-time), the defaults are used, and
+  players are told in chat. Before, the typo wiped every setting.
+- Each colony saves on its own, so an error in one never stops the others being saved.
+- New short settings file ModConfig/createacolony-main.json with the 52 settings players change most. Its values
+  win over the same ones in createacolony.json, which still has every setting.
+
+Settler jobs
+- A worker the Bailiff lent out keeps its real job when it also goes part time or helps in a food emergency. The
+  loan has its own saved note now (older saves move over on load).
+- Lent workers go home when their time is up even with no Bailiff on duty.
+- When a hut is taken down or removed, workers away from it (lent out or part time) let it go too, instead of
+  coming back to a hut that is gone.
+- Giving a settler a job by hand (or the Mayor or the Cook's apprentice rules doing it) ends any part time, so
+  the new job sticks. Taking a part-timer off a hut takes only that part-time place.
+- Food emergency places are saved, so they are taken back when the emergency ends, also after a reload.
+- Bags follow a settler's real job: a Hunter away part time keeps its quiver.
+
+Speed
+- New Town Hall switch on Settings, Town: "Everyone works while you are away" (on). Off: only outdoor workers keep
+  going when no player is near. At most 12 settlers work far out at once (FarWorkMaxSettlers), outdoor jobs first.
+- The colony's chests, beds and fires are looked up once a second and shared, not once per check.
+- Quests are checked once per refresh, and the quest book is only sent when something in it changed.
+- Explorer cave lists and finished field trips are trimmed to their newest entries once a day. Ore sites, ruins
+  and dead settlers are kept (miners, map markers, families and graves use them).
+
+Tidying
+- BerryGardenSize works: a Farmer's Hut plants up to 12 berry bushes along its fields and around the hut
+  (0 = none). The unused MaxConcurrentPathRequestsPerColony setting is gone.
+- One copy of each text line (1,347 repeated lines removed; what players see is unchanged).
+- Unused code removed, and two code files named after tests renamed by what they do.
+
 ## Beta 1.0.1 (1.0.1)
 - Firewood works in place of planks for the Town Hall, Warehouse, Royal Mint, Drop-off, Courier's Station,
   Healer's Station and Grave plot, like it already did for every worker hut. The plank recipes still work.
