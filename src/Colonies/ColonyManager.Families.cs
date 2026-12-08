@@ -444,13 +444,4 @@ public partial class ColonyManager
         }
         return result;
     }
-
-    /// <summary>A short line about one relative for the family lists: name, and "child" or "died" when it applies.</summary>
-    public string RelativeLine(CitizenRecord c)
-    {
-        string text = c.Name;
-        if (!c.Alive) text += " " + Lang.Get("createacolony:family-deceased");
-        else if (c.IsChild) text += " " + Lang.Get("createacolony:family-child-tag");
-        return text;
-    }
 }

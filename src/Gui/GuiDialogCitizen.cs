@@ -586,15 +586,6 @@ public class GuiDialogCitizen : GuiDialog
         Shift = shift
     });
 
-    /// <summary>A client-only inventory of look-only slots filled with the given stacks.</summary>
-    InventoryGeneric ViewInventory(string name, int slots, List<byte[]> data)
-    {
-        var inv = new InventoryGeneric(Math.Max(1, slots), "createacolony-view", $"{name}-{snapshot.CitizenId}", capi, (id, self) => new ViewOnlySlot(self));
-        var stacks = Stacks(data);
-        for (int i = 0; i < stacks.Count && i < inv.Count; i++) inv[i].Itemstack = stacks[i];
-        return inv;
-    }
-
     public override void OnGuiClosed()
     {
         if (!Replaced) network.SendAction(new ColonyActionPacket { ColonyId = snapshot.ColonyId, Action = ColonyAction.CloseWindow });

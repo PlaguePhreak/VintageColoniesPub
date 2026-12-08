@@ -76,12 +76,6 @@ public partial class ColonyManager
         if (who != null) Diary(who, $"could not reach the storage at {chest.ToLocalPosition(sapi)}: the colony leaves it alone for a while");
     }
 
-    /// <summary>A walk to this chest arrived: it is reachable after all.</summary>
-    public void NoteChestReached(BlockPos chest)
-    {
-        if (chestMisses.TryGetValue(chest, out var miss)) miss.Fails = 0;
-    }
-
     public bool ChestOutOfReach(BlockPos pos) =>
         chestMisses.Count > 0 && chestMisses.TryGetValue(pos, out var miss) && miss.UntilHours > sapi.World.Calendar.TotalHours;
 

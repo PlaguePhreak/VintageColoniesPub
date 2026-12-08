@@ -178,18 +178,6 @@ public partial class ColonyManager
         return true;
     }
 
-    /// <summary>Takes back a solid left over in a barrel whose brew is done, so the barrel can be used again.</summary>
-    public void TakeBrewLeftovers(Colony colony, CitizenRecord cook, BlockEntityBarrel barrel)
-    {
-        var slot = barrel.Inventory[0];
-        if (slot.Empty) return;
-        var stack = slot.Itemstack;
-        AddToPack(colony, cook, stack);
-        slot.Itemstack = stack.StackSize > 0 ? stack : null;
-        slot.MarkDirty();
-        barrel.MarkDirty(true);
-    }
-
     /// <summary>A chest (the Cook's Hut storage first, then the warehouse) with something matching, or null.</summary>
     public BlockEntityContainer? BrewSupplyChest(Colony colony, Building hut, ItemMatch match, System.Func<BlockPos, bool> skip) =>
         HutStorage(colony, hut).Concat(WarehouseContainers(colony))

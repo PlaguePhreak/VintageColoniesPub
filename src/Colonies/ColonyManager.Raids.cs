@@ -87,9 +87,6 @@ public partial class ColonyManager
 
     bool MemberOnline(Colony colony) => colony.Members.Any(m => sapi.World.PlayerByUid(m.PlayerUid) is IServerPlayer { ConnectionState: EnumClientState.Playing });
 
-    IEnumerable<IServerPlayer> OnlineMembers(Colony colony) => colony.Members
-        .Select(m => sapi.World.PlayerByUid(m.PlayerUid)).OfType<IServerPlayer>().Where(p => p.ConnectionState == EnumClientState.Playing);
-
     /// <summary>Days to the next raid: at least RaidMinDays, at most an in-game month (or RaidMaxDays, if less).</summary>
     double RaidGap()
     {

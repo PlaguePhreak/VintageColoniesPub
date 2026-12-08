@@ -81,7 +81,7 @@ public partial class ColonyManager
         {
             pos.Set(x, y, z);
             // Banners hang on display blocks such as Heraldry poles; never touch chests and other storage.
-            if (ba.GetBlockEntity(pos) is not BlockEntityDisplay display || display is BlockEntityGenericTypedContainer) continue;
+            if (ba.GetBlockEntity(pos) is not BlockEntityDisplay display) continue;
             bool changed = false;
             foreach (var slot in display.Inventory)
             {

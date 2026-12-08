@@ -94,7 +94,6 @@ public partial class ColonyManager
 
     // ---- Skeps (the game's own) ----
 
-    public static bool IsSkepBlock(Block? b) => b is BlockSkep;
     public static bool IsEmptySkepBlock(Block? b) => b is BlockSkep s && s.IsEmpty();
     public static bool IsColonySkepBlock(Block? b) => b is BlockSkep s && !s.IsEmpty();
 
@@ -249,9 +248,6 @@ public partial class ColonyManager
 
     /// <summary>Forgets what the beekeeper saw, after it changed a hive.</summary>
     public void ForgetApiaryScan(Building hut) => apiaryScans.Remove(hut.BuildingId);
-
-    /// <summary>All the hives the Apiary has: those it looks after, plus the skeps it set out by wild hives.</summary>
-    public int ApiaryHiveCount(Building hut) => ScanApiary(hut).Hives.Count + hut.WildSkeps.Count;
 
     /// <summary>True when the beekeeper may take the bees of this skep: the hut does not keep the last colony, or there is another.</summary>
     public bool MayHarvestSkep(Building hut, ApiaryScan scan) => !hut.KeepLastColony || scan.Colonies.Count() >= 2;

@@ -147,15 +147,6 @@ public partial class ColonyManager
         return lit;
     }
 
-    /// <summary>Lights a filled bloomery (fuel and ore in, chimney on top).</summary>
-    public bool LightBloomery(BlockEntityBloomery bloomery)
-    {
-        if (!HasChimney(bloomery) || !bloomery.CanIgnite()) return false;
-        bool lit = bloomery.TryIgnite();
-        if (lit) bloomery.MarkDirty(true);
-        return lit;
-    }
-
     /// <summary>Takes the bloom out of a burnt bloomery into the smelter's inventory (what does not fit drops beside it).</summary>
     public int TakeBloom(Colony colony, Building hut, CitizenRecord smelter, BlockEntityBloomery bloomery)
     {

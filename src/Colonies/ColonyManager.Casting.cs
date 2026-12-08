@@ -199,9 +199,6 @@ public partial class ColonyManager
         return order.Where(t => CastWanted(colony, t)).ToList();
     }
 
-    /// <summary>The first tool the colony should cast now, or null.</summary>
-    public string? NextCast(Colony colony) => CastQueue(colony).FirstOrDefault();
-
     /// <summary>The request code for a fired mold of this type in any clay ("game:toolmold-*-fired-axe").</summary>
     public string? MoldCode(string type)
     {

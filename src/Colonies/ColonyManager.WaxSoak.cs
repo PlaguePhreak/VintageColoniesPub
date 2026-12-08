@@ -51,9 +51,6 @@ public partial class ColonyManager
         return waxRecipes = list;
     }
 
-    /// <summary>True for something that comes out of a beeswax soak (Langstroth sides, waxed linen, waxed twine).</summary>
-    public bool IsWaxSoakOutput(ItemStack s) => WaxRecipes().Any(r => r.Makes(s));
-
     /// <summary>True for planks, linen or twine a beeswax soak some hut is waiting for takes, or the wax itself.</summary>
     public bool IsWaxSoakInput(Colony colony, ItemStack s) => IsBeeswax(s) || WaxWants(colony).Any(w => w.Recipe.IsOther(s));
 

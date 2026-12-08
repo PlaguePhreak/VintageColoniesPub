@@ -146,10 +146,6 @@ public partial class ColonyManager
 
     public List<ItemStack> PackBags(CitizenRecord citizen) => Resolve(citizen.Bags);
 
-    /// <summary>A reed hand basket (basket, basket-*), never the reed chest or a basket trap.</summary>
-    public static bool IsBasket(ItemStack stack) => stack.Collectible.Code is { Domain: "game" } code
-        && (code.Path == "basket" || code.Path.StartsWith("basket-")) && BagSlots(stack) > 0;
-
     /// <summary>All the settler's slots: its own and its bags' (0.217.0: a basket adds the game's 3, config BasketPackSlots is gone).</summary>
     public int PackSlots(CitizenRecord citizen) => PackPools(citizen).Sum(p => p.Slots);
 
@@ -166,17 +162,6 @@ public partial class ColonyManager
             if ((pools[i].Flags == 0 || (pools[i].Flags & GeneralStorage) != 0) && placed[i].Count < pools[i].Slots) return false;
         }
         return true;
-    }
-
-    /// <summary>True when one more stack of this kind would fit somewhere (a bag only for its kind counts).</summary>
-    public bool PackHasRoomFor(CitizenRecord citizen, ItemStack stack)
-    {
-        var items = PackItems(citizen);
-        var one = stack.Clone();
-        one.StackSize = 1;
-        if (items.Any(s => s.StackSize < s.Collectible.MaxStackSize && s.Equals(sapi.World, one, GlobalConstants.IgnoredStackAttributes))) return true;
-        items.Add(one);
-        return AllFit(items, PackPools(citizen));
     }
 
     /// <summary>How many matching items the settler carries, in its inventory and on its tool bar.</summary>

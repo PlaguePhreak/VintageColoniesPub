@@ -77,10 +77,6 @@ public partial class ColonyManager
     /// <summary>The job name to show for a settler: "bishop" for the bishop, else its job.</summary>
     public static string JobLabel(CitizenRecord c) => IsBishop(c) ? "bishop" : c.JobCode ?? "";
 
-    /// <summary>Clergy who can work now: alive, awake, not sulking, at a Church that stands.</summary>
-    public List<CitizenRecord> ActiveClergy(Colony colony) => colony.Citizens
-        .Where(c => c.Alive && !c.IsDowned && c.JobCode == Jobs.Priest && !IsBrokenDown(c) && ChurchOf(colony, c) != null).ToList();
-
     /// <summary>The Church a member of the clergy works at, or null.</summary>
     public Building? ChurchOf(Colony colony, CitizenRecord clergy) =>
         clergy.WorkplacePos != null && GetBuilding(colony, clergy.WorkplacePos) is { Type: BuildingTypes.Church, Removing: false } church ? church : null;

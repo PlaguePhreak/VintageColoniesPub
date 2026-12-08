@@ -212,10 +212,6 @@ public partial class ColonyManager
             .FirstOrDefault();
     }
 
-    /// <summary>True when the fire pit holds cooked food to take off.</summary>
-    public static bool FireHasFood(BlockEntityFirepit pit) =>
-        !pit.outputSlot.Empty && pit.outputSlot.Itemstack.Collectible.NutritionProps != null;
-
     /// <summary>
     /// 0.215.3 (test 6.1, bug 22, PlaguePhreak): true when the fire pit went out with anything still on it that a fire cooks:
     /// raw food, roots, a pot of food. Whoever uses that fire feeds it and lights it again, as a player would.

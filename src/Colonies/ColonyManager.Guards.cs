@@ -107,12 +107,6 @@ public partial class ColonyManager
         .Where(t => t.Code != null && Config.GuardTargets.Any(p => WildcardUtil.Match(p, t.Code.Path)))
         .Select(t => t.Code.Path).Distinct().OrderBy(c => c).ToList();
 
-    /// <summary>A container holding a weapon: the guard's tower storage first, then the warehouse.</summary>
-    public BlockPos? WeaponChest(Colony colony, Building? tower) => GearContainers(colony, tower)
-        .FirstOrDefault(c => c.Inventory.Any(s => !s.Empty && IsWeapon(s.Itemstack)))?.Pos;
-
-    public BlockPos? WarehouseWeapon(Colony colony) => WeaponChest(colony, null);
-
     /// <summary>Where guards look for weapons and armor: their tower's storage, then the warehouse.</summary>
     public IEnumerable<Vintagestory.GameContent.BlockEntityContainer> GearContainers(Colony colony, Building? tower) =>
         (tower == null ? Enumerable.Empty<Vintagestory.GameContent.BlockEntityContainer>() : HutStorage(colony, tower))

@@ -258,7 +258,4 @@ public partial class ColonyManager
         }
         return code == null ? null : (code, units);
     }
-
-    /// <summary>Ore for one metal of an alloy, as a match.</summary>
-    public static ItemMatch AlloyOre(AlloyPart part) => part.IsOre;
 }

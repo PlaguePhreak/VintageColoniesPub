@@ -173,9 +173,6 @@ public partial class ColonyManager
         return (name, "createacolony:request-maker-building");
     }
 
-    /// <summary>The name alone, for callers that only need it.</summary>
-    public string? FutureMakerName(Colony colony, string code) => FutureMaker(colony, code)?.Name;
-
     /// <summary>True when huts of this type gather the thing by themselves (config HutGathers), as a Forester's Hut does logs.</summary>
     bool Gathers(string type, string code)
     {

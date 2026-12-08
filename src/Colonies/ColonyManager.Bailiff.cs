@@ -74,9 +74,6 @@ public partial class ColonyManager
         c.LentUntilTotalDays = 0;
     }
 
-    /// <summary>True while the Bailiff has lent this settler out (B1.0.2, review fix 9: the loan has its own fields).</summary>
-    public static bool OnLoan(CitizenRecord c) => c.LoanJob != null;
-
     /// <summary>The settler's real job: its own, also while lent out or away part time. Null for none.</summary>
     public static string? RealJobOf(CitizenRecord c) =>
         c.LoanJob != null ? NullIfEmpty(c.LoanJob) : c.OnPartTime ? NullIfEmpty(c.HomeJob) : c.JobCode;

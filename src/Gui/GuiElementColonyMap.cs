@@ -361,13 +361,6 @@ public class GuiElementColonyMap : GuiElement
         return cells;
     }
 
-    /// <summary>Forgets this drag's strokes once the server's answer has them.</summary>
-    public void ClearPending()
-    {
-        pendingCells.Clear();
-        dirty = true;
-    }
-
     // ---- Drawing --------------------------------------------------------------------------
 
     public override void ComposeElements(Context ctx, ImageSurface surface)

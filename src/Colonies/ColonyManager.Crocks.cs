@@ -27,8 +27,6 @@ public partial class ColonyManager
 {
     // ---- What things are ----------------------------------------------------------------------
 
-    public static bool IsCrock(ItemStack s) => s.Block is BlockCrock;
-
     /// <summary>A crock with nothing in it.</summary>
     public bool IsEmptyCrock(ItemStack s) =>
         s.Block is BlockCrock crock && crock.GetQuantityServings(sapi.World, s) <= 0 && (crock.GetNonEmptyContents(sapi.World, s)?.Length ?? 0) == 0;

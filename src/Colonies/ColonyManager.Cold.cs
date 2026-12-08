@@ -117,8 +117,6 @@ public partial class ColonyManager
 
     readonly Dictionary<Building, (long Ms, BlockPos? Pos)> woodPiles = new();
 
-    static bool IsWoodPile(BlockEntity? be) => be is BlockEntityFirewoodPile;
-
     /// <summary>The home's firewood pile (a pile in the home, or one in its design), remembered for a minute.</summary>
     BlockEntityFirewoodPile? HomeWoodPile(Building home)
     {
