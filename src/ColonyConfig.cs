@@ -6,11 +6,44 @@ namespace CreateAColony;
 public class ColonyConfig
 {
     public const string FileName = "createacolony.json";
+    /// <summary>B1.0.2 (review fix 18): the short file with the settings players change most. Its values win over this file's.</summary>
+    public const string MainFileName = "createacolony-main.json";
     /// <summary>Bumped when a default changes in a way old config files should pick up; see ColonyManager.UpgradeConfig.</summary>
-    public const int CurrentConfigVersion = 43;
+    public const int CurrentConfigVersion = 44;
+
+    /// <summary>A note at the top of the file for players who open it (B1.0.2).</summary>
+    public string ReadMe = "Every setting of Vintage Colonies. The ones players change most are also in " + MainFileName
+        + ", and the values there win over the same ones here. Change those in " + MainFileName + ".";
 
     /// <summary>Which defaults this file has been brought up to. Files from before 0.33.0 have none, so read as 0.</summary>
     public int ConfigVersion;
+
+    /// <summary>
+    /// B1.0.2 (review fix 18): the settings that also go in the short main file, createacolony-main.json, in this order.
+    /// The rest stay only in createacolony.json.
+    /// </summary>
+    public static readonly string[] MainSettings =
+    {
+        // Settlers and colony life
+        nameof(Permadeath), nameof(HungerPerDay), nameof(StarvationDamagePerHour), nameof(RespawnMissingAfterDays),
+        nameof(Skills), nameof(Traits), nameof(Happiness), nameof(Willpower), nameof(Families), nameof(FamilyCouplesPerDay),
+        nameof(Wanderers), nameof(TradersJoin), nameof(ColdHurts), nameof(Firefighting), nameof(SettlersDecorate),
+        nameof(HomeGardens), nameof(SettlersPickUpItems), nameof(IdleAnimations), nameof(GreetPlayers), nameof(MarkSettlerDeaths),
+        // Building
+        nameof(PlaceHutsByHand), nameof(BuildersNeedMaterials), nameof(BuildersNeedTools), nameof(AllowForceUpgrade),
+        nameof(MayorAlwaysWorks), nameof(MayorAutoPick),
+        // Work
+        nameof(PartTimeWork), nameof(CustomRecipes), nameof(ResearchTierGate), nameof(Schools), nameof(PeatFirst),
+        nameof(BerryGardenSize), nameof(ForesterRadius), nameof(FarmerOrchardRadius), nameof(GathererRadius), nameof(HunterRadius),
+        nameof(ExplorerRadius), nameof(MinerRadius),
+        // Working while you are away
+        nameof(AllJobsWorkFarOut), nameof(FarWorkMaxSettlers), nameof(FarWorkPlayerDistance), nameof(SettlerSeenRange),
+        // Danger
+        nameof(HostilesAttackSettlers), nameof(Raids), nameof(RaidsOnInNewColonies), nameof(RestlessOnInNewColonies),
+        nameof(FleeWhenAttacked), nameof(FightBackWhenAttacked), nameof(NightWatch), nameof(GuardNightWatch), nameof(StormSettlersStayInside),
+        // Help for testing
+        nameof(PathDebug),
+    };
 
     /// <summary>The mod is designed around permadeath. When false, a killed settler is
     /// knocked out instead and returns to the Town Hall after DownedRecoveryDays.
@@ -45,8 +78,6 @@ public class ColonyConfig
     public string StartingSettlerSpear = "game:spear-generic-flint";
 
     public string[] StartingHelpItems = { "game:cattailtops*128", "game:drygrass*128", "game:stick*64", "game:flint*16", "game:soil-medium-none*32", "game:packeddirt*64" };
-
-    public int MaxConcurrentPathRequestsPerColony = 4;
 
     /// <summary>Minutes between the reports the mod saves on its own (0.209.7: every colony, every 15 minutes; 0 turns them off). Set 1 for a quick test.</summary>
     public double TimedReportMinutes = 15;
@@ -871,6 +902,13 @@ public class ColonyConfig
     /// crafters too, not only the outdoor jobs. The colony's land stays loaded for it, which costs some speed in a big colony.
     /// </summary>
     public bool AllJobsWorkFarOut = true;
+    /// <summary>
+    /// B1.0.2 (review fix 13): at most this many settlers of a colony keep working far from every player at once, each
+    /// keeping the land around it loaded. Outdoor jobs (forester, farmer, guard, explorer...) come first. Others pause, as
+    /// the game pauses any creature no player is near, until a player comes back. 0 = no limit.
+    /// Each colony can also turn far-away work off with the "Work while away" switch on the Town Hall's Settings tab.
+    /// </summary>
+    public int FarWorkMaxSettlers = 12;
 
     // Guard
     /// <summary>How far around the settler it protects (or the Town Hall) a guard looks for monsters.</summary>

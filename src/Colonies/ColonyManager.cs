@@ -48,16 +48,8 @@ public partial class ColonyManager : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         sapi = api;
-        try
-        {
-            Config = api.LoadModConfig<ColonyConfig>(ColonyConfig.FileName) ?? new ColonyConfig();
-        }
-        catch (Exception e)
-        {
-            Mod.Logger.Error("Bad {0}, using defaults: {1}", ColonyConfig.FileName, e.Message);
-        }
-        UpgradeConfig(Config);
-        api.StoreModConfig(Config, ColonyConfig.FileName);
+        LoadConfig(api);
+        api.Event.PlayerNowPlaying += TellLoadWarnings;
         PathDebug = Config.PathDebug;
         PeatFirstOn = Config.PeatFirst;
 
@@ -994,13 +986,15 @@ public partial class ColonyManager : ModSystem
         _ = Blueprints; // finds the installed build packs before anything asks for one
         colonies.Clear();
         disbanded.Clear();
+        unreadableColonies.Clear();
         disbanded.UnionWith(sapi.WorldManager.SaveGame.GetData<List<string>>(DisbandedKey) ?? new List<string>());
         var ids = sapi.WorldManager.SaveGame.GetData<List<string>>(IndexKey) ?? new List<string>();
         foreach (string id in ids)
         {
+            byte[]? data = null;
             try
             {
-                byte[] data = sapi.WorldManager.SaveGame.GetData(ColonyKeyPrefix + id);
+                data = sapi.WorldManager.SaveGame.GetData(ColonyKeyPrefix + id);
                 if (data == null) continue;
                 var colony = SerializerUtil.Deserialize<Colony>(data);
                 MoveOffOldStyles(colony);
@@ -1008,8 +1002,15 @@ public partial class ColonyManager : ModSystem
             }
             catch (Exception e)
             {
-                // One corrupt colony must not take the others down with it.
+                // One corrupt colony must not take the others down with it. B1.0.2 (review fix 5): it also stays on the
+                // list of colonies, so a later version can still load it, and a copy of its data is kept aside.
                 Mod.Logger.Error("Failed to load colony {0}: {1}", id, e);
+                unreadableColonies.Add(id);
+                if (data != null && sapi.WorldManager.SaveGame.GetData(ColonyKeyPrefix + id + BackupSuffix) == null)
+                {
+                    sapi.WorldManager.SaveGame.StoreData(ColonyKeyPrefix + id + BackupSuffix, data);
+                }
+                loadWarnings.Add(("createacolony:load-warning-colony", new object[] { id }));
             }
         }
         Mod.Logger.Notification("Loaded {0} colonies", colonies.Count);
@@ -1039,9 +1040,15 @@ public partial class ColonyManager : ModSystem
     void OnGameWorldSave()
     {
         dirtyColonies.Clear();
-        foreach (var colony in colonies.Values) SaveColony(colony, saveIndex: false);
-        SaveIndex();
+        // B1.0.2 (review fix 8): each colony on its own, so an error in one does not stop the others or the list being saved.
+        foreach (var colony in colonies.Values.ToList()) SafeTimers.Run(sapi, "Saving colony " + colony.Name, () => SaveColony(colony, saveIndex: false));
+        SafeTimers.Run(sapi, "Saving the colony list", SaveIndex);
     }
+
+    /// <summary>Colonies in the save that could not be read (review fix 5): kept on the list so they are tried again next time.</summary>
+    readonly HashSet<string> unreadableColonies = new();
+    /// <summary>A copy of an unreadable colony's data is kept under its key plus this.</summary>
+    const string BackupSuffix = ":unreadable-copy";
 
     /// <summary>Colonies changed since they were last written to the save.</summary>
     readonly HashSet<string> dirtyColonies = new();
@@ -1058,7 +1065,7 @@ public partial class ColonyManager : ModSystem
         if (dirtyColonies.Count == 0) return;
         foreach (var id in dirtyColonies.ToList())
         {
-            if (colonies.TryGetValue(id, out var colony)) SaveColony(colony, saveIndex: false);
+            if (colonies.TryGetValue(id, out var colony)) SafeTimers.Run(sapi, "Saving colony " + colony.Name, () => SaveColony(colony, saveIndex: false));
         }
         dirtyColonies.Clear();
     }
@@ -1071,6 +1078,6 @@ public partial class ColonyManager : ModSystem
 
     void SaveIndex()
     {
-        sapi.WorldManager.SaveGame.StoreData(IndexKey, colonies.Keys.ToList());
+        sapi.WorldManager.SaveGame.StoreData(IndexKey, colonies.Keys.Concat(unreadableColonies).Distinct().ToList());
     }
 }

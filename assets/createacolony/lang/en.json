@@ -6757,5 +6757,8 @@
 	"book-for-colony": "the colony",
 	"event-request-cancelled": "{0} cancelled a request: {1} for {2}",
 	"quest-kingdom-q101": "The Shopping List",
-	"quest-kingdom-q101-desc": "The Colony Requests Book lists everything your colony is waiting for, wherever you are.<br><br><strong>How:</strong> Craft a Colony Requests Book: 2 leather and 8 parchment, the same as a normal book.<br><br><strong>Tip:</strong> Right-click it out in the world to see what to bring home. You can give from it, and officers can cancel stuck requests."
+	"quest-kingdom-q101-desc": "The Colony Requests Book lists everything your colony is waiting for, wherever you are.<br><br><strong>How:</strong> Craft a Colony Requests Book: 2 leather and 8 parchment, the same as a normal book.<br><br><strong>Tip:</strong> Right-click it out in the world to see what to bring home. You can give from it, and officers can cancel stuck requests.",
+	"load-warning-config": "Vintage Colonies: the settings file {0} could not be read. It was kept as {1} and the default settings are used for now.",
+	"load-warning-colony": "Vintage Colonies: colony {0} could not be loaded. Its saved data is kept, so a later fix can bring it back. Please send the server log.",
+	"load-warning-quests": "Vintage Colonies: your quest progress could not be loaded. A copy is kept in the save. Please send the server log."
 }

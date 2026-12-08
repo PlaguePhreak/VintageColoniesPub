@@ -51,7 +51,17 @@ public partial class ColonyManager
             if (data != null)
             {
                 try { progress = SerializerUtil.Deserialize<PlayerQuests>(data); }
-                catch (Exception e) { Mod.Logger.Error("Failed to load the quests of player {0}: {1}", playerUid, e.Message); }
+                catch (Exception e)
+                {
+                    // B1.0.2 (review fix 6): the unreadable progress is kept aside before a fresh book is saved over it.
+                    Mod.Logger.Error("Failed to load the quests of player {0}: {1}. A copy is kept; they start a fresh quest book.", playerUid, e.Message);
+                    string copy = PlayerQuestsKeyPrefix + playerUid + ":unreadable-copy";
+                    if (sapi.WorldManager.SaveGame.GetData(copy) == null) sapi.WorldManager.SaveGame.StoreData(copy, data);
+                    if (sapi.World.PlayerByUid(playerUid) is IServerPlayer player)
+                    {
+                        player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("createacolony:load-warning-quests"), EnumChatType.Notification);
+                    }
+                }
             }
             playerQuests[playerUid] = progress ??= new PlayerQuests();
         }
