@@ -36,8 +36,30 @@ public partial class ColonyManager
     /// </summary>
     bool KeepsWorkingFarOut(Colony colony, CitizenRecord citizen) =>
         WorksFarOut(citizen.JobCode)
-        || Config.AllJobsWorkFarOut && !string.IsNullOrEmpty(citizen.JobCode) && !citizen.IsChild && !citizen.Visitor
+        || AllJobsFarOut(colony) && !string.IsNullOrEmpty(citizen.JobCode) && !citizen.IsChild && !citizen.Visitor
         || colony.Teardowns.Any(t => t.BuilderCitizenId == citizen.CitizenId);
+
+    /// <summary>B1.0.2 (review fix 13): every job works far out only when the config allows it and the Town Hall switch is on.</summary>
+    bool AllJobsFarOut(Colony colony) => Config.AllJobsWorkFarOut && !colony.FarWorkOutdoorOnly;
+
+    /// <summary>
+    /// B1.0.2 (review fix 13, Q1): which of a colony's far-out settlers may keep working now: at most FarWorkMaxSettlers
+    /// (0 = no limit), outdoor jobs first, then by settler number so the same ones keep going from one second to the next.
+    /// Settlers near a player are not counted. The rest wait, as the game leaves any creature no player is near.
+    /// </summary>
+    HashSet<int> FarWorkAllowed(Colony colony, List<EntityPlayer> players)
+    {
+        var far = new List<CitizenRecord>();
+        foreach (var citizen in colony.Citizens)
+        {
+            if (!citizen.Alive || citizen.IsDowned || !KeepsWorkingFarOut(colony, citizen)) continue;
+            Vec3d? at = sapi.World.GetEntityById(citizen.EntityId) is EntitySettler { Alive: true } entity ? entity.Pos.XYZ : citizen.LastSeenPos;
+            if (at != null && FarFromPlayers(players, at, GlobalConstants.DefaultSimulationRange)) far.Add(citizen);
+        }
+        int cap = Config.FarWorkMaxSettlers;
+        var ordered = far.OrderBy(c => WorksFarOut(c.JobCode) ? 0 : 1).ThenBy(c => c.CitizenId);
+        return (cap > 0 ? ordered.Take(cap) : ordered).Select(c => c.CitizenId).ToHashSet();
+    }
 
     void OnFarWorkTick(float dt)
     {
@@ -51,7 +73,7 @@ public partial class ColonyManager
             {
                 // With every job working, the Town Hall and the Warehouse stay loaded too while the players are away:
                 // couriers, builders and crafters all go there.
-                if (Config.AllJobsWorkFarOut && colony.Citizens.Any(c => c.Alive && !string.IsNullOrEmpty(c.JobCode) && !c.Visitor))
+                if (AllJobsFarOut(colony) && colony.Citizens.Any(c => c.Alive && !string.IsNullOrEmpty(c.JobCode) && !c.Visitor))
                 {
                     if (FarFromPlayers(players, colony.TownHallPos.ToVec3d(), GlobalConstants.DefaultSimulationRange)) KeepAround(want, colony.TownHallPos.ToVec3d(), size);
                     foreach (var warehouse in WarehouseSpots(colony))
@@ -59,9 +81,18 @@ public partial class ColonyManager
                         if (FarFromPlayers(players, warehouse.ToVec3d(), GlobalConstants.DefaultSimulationRange)) KeepAround(want, warehouse.ToVec3d(), size);
                     }
                 }
+                var allowed = FarWorkAllowed(colony, players);
                 foreach (var citizen in colony.Citizens)
                 {
                     if (!citizen.Alive || citizen.IsDowned || !KeepsWorkingFarOut(colony, citizen)) continue;
+                    // Over the limit and far out: it waits, as before far work, and its land is let go.
+                    if (!allowed.Contains(citizen.CitizenId)
+                        && sapi.World.GetEntityById(citizen.EntityId) is var waiting
+                        && (waiting is not EntitySettler { Alive: true } || FarFromPlayers(players, waiting.Pos.XYZ, GlobalConstants.DefaultSimulationRange)))
+                    {
+                        if (waiting is EntitySettler { Alive: true, AlwaysActive: true } stop) stop.AlwaysActive = false;
+                        continue;
+                    }
                     // The worker plans every trip from its hut and takes what it gathered there, so a hut no player is
                     // near stays loaded too; without it the worker finds no hut storage and stops.
                     if (citizen.WorkplacePos is { } hutPos && FarFromPlayers(players, hutPos.ToVec3d(), GlobalConstants.DefaultSimulationRange))

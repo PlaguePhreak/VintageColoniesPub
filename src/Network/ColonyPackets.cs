@@ -881,6 +881,8 @@ public class ColonySnapshot
     [ProtoMember(5312)] public bool FastCrafting;
     [ProtoMember(5313)] public bool StartingHelp;
     [ProtoMember(5314)] public bool StartingHelpGiven;
+    /// <summary>B1.0.2: the "Everyone works while you are away" switch.</summary>
+    [ProtoMember(5315)] public bool FarWorkAll;
     [ProtoMember(4211)] public bool WinterPrepping;
     [ProtoMember(4212)] public int WinterFoodWorkers;
     [ProtoMember(4213)] public int WinterFoodDays;
@@ -1230,6 +1232,8 @@ public enum ColonyAction
     SetFastCrafting = 5312,
     /// <summary>0.218.3 starting help switch, "1" or "0"; officers. Turning it on puts the items in once.</summary>
     SetStartingHelp = 5313,
+    /// <summary>B1.0.2 "Everyone works while you are away" switch, "1" or "0"; officers.</summary>
+    SetFarWork = 5315,
     /// <summary>Gives the settler with CitizenId a part-time place at the hut with BuildingId (0.216.0).</summary>
     AddPartTime = 5400,
     /// <summary>Takes the settler with CitizenId's part-time place at the hut with BuildingId away.</summary>

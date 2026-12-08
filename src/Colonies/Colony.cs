@@ -1224,6 +1224,11 @@ public class Colony
     [ProtoMember(5313)] public bool StartingHelp;
     /// <summary>The starting help has been put in the Town Hall (once per colony).</summary>
     [ProtoMember(5314)] public bool StartingHelpGiven;
+    /// <summary>
+    /// B1.0.2 (review fix 13, Q1): the Town Hall's "Everyone works while you are away" switch is off: while no player is
+    /// near, only the outdoor jobs keep going (and keep their land loaded). False (the switch on) for every colony at first.
+    /// </summary>
+    [ProtoMember(5315)] public bool FarWorkOutdoorOnly;
     // 5330-5339: the Mayor's opening (0.220.0, ColonyManager.MayorOpening.cs).
     /// <summary>This colony starts with the Mayor's opening (all start buildings at once): set when it is founded, false on older saves.</summary>
     [ProtoMember(5330)] public bool MayorOpening;

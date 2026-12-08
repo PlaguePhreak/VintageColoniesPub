@@ -192,6 +192,7 @@ public class GuiDialogTownHall : GuiDialog
         SingleComposer.GetSwitch("startingfood")?.SetValue(snapshot.StartingFood);
         SingleComposer.GetSwitch("startinghelp")?.SetValue(snapshot.StartingHelp);
         SingleComposer.GetSwitch("fastcrafting")?.SetValue(snapshot.FastCrafting);
+        SingleComposer.GetSwitch("farwork")?.SetValue(snapshot.FarWorkAll);
         SingleComposer.GetSwitch("entermessages")?.SetValue(snapshot.EnterMessages);
         SingleComposer.GetSwitch("telloutsiders")?.SetValue(snapshot.TellOutsiders);
         SingleComposer.GetSwitch("settlersunhurt")?.SetValue(snapshot.SettlersUnhurt);
@@ -1741,6 +1742,8 @@ public class GuiDialogTownHall : GuiDialog
             on => SendText(ColonyAction.SetStartingHelp, on ? "1" : "0"), y);
         y = TownSwitch(composer, "fastcrafting", "createacolony:fastcrafting", "createacolony:fastcrafting-hint", snapshot.FastCrafting,
             on => SendText(ColonyAction.SetFastCrafting, on ? "1" : "0"), y);
+        y = TownSwitch(composer, "farwork", "createacolony:farwork", "createacolony:farwork-hint", snapshot.FarWorkAll,
+            on => SendText(ColonyAction.SetFarWork, on ? "1" : "0"), y);
     }
 
     /// <summary>Town settings, Testing page: the switches for test worlds.</summary>

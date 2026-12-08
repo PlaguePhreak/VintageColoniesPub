@@ -6534,6 +6534,8 @@
 	"startinghelp-given": "The starting help has been given. It is only given once.",
 	"fastcrafting": "Fast crafting",
 	"fastcrafting-hint": "Off: settlers smith, knap, shape clay and mend tools one strike at a time, like you do, and you can watch the piece take shape. On: the old quick way.",
+	"farwork": "Everyone works while you are away",
+	"farwork-hint": "On: while no player is near, every settler with a job keeps working, and the land around them stays loaded. Off: only outdoor workers (foresters, farmers, guards, miners and the like) keep going. At most 12 settlers work far out at once (FarWorkMaxSettlers in the settings). Turn it off if the game slows down while you explore.",
 	"entermessages": "Enter and leave messages",
 	"entermessages-hint": "Players see a message on screen when they walk into or out of the colony.",
 	"telloutsiders": "Tell members when outsiders come in",
