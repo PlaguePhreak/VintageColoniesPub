@@ -39,18 +39,25 @@ public partial class ColonyNetwork
         api.Event.PlayerNowPlaying += player =>
         {
             if (Manager.Quests.Edited) serverChannel!.SendPacket(new QuestLibraryPacket { Groups = Manager.Quests.ToJson() }, player);
+            lastQuestBook.Remove(player.PlayerUID);
         };
         SafeTimers.Every(api, "Quest book refresh", _ =>
         {
             foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>())
             {
                 if (player.ConnectionState != EnumClientState.Playing) continue;
-                Manager.NotifyReadyQuests(player);
-                // Open books refresh, and so does the tracked-quests panel on screen.
+                // Open books refresh, and so does the tracked-quests panel on screen. B1.0.2 (review fix 15): every quest
+                // is checked once for both the book and the "quest ready" pop-ups, and the book is only sent when
+                // something in it changed.
                 if (questViewers.Contains(player.PlayerUID) || Manager.QuestsOf(player.PlayerUID).Tracked.Count > 0)
                 {
-                    SendQuestBook(player, openWindow: false, periodic: true);
+                    var states = QuestStates(player, Manager.HomeColony(player.PlayerUID));
+                    var known = new Dictionary<string, QuestStatus>();
+                    foreach (var state in states) known[state.Code] = (QuestStatus)state.Status;
+                    Manager.NotifyReadyQuests(player, known);
+                    SendQuestBook(player, openWindow: false, periodic: true, states);
                 }
+                else Manager.NotifyReadyQuests(player);
             }
         }, 4000, 2000);
     }
@@ -64,7 +71,10 @@ public partial class ColonyNetwork
         SendQuestBook(player, openWindow: true, periodic: false);
     }
 
-    void SendQuestBook(IServerPlayer player, bool openWindow, bool periodic)
+    /// <summary>B1.0.2: a fingerprint of the last quest book sent to each player, so an unchanged book is not sent again.</summary>
+    readonly Dictionary<string, int> lastQuestBook = new();
+
+    void SendQuestBook(IServerPlayer player, bool openWindow, bool periodic, List<QuestStateView>? states = null)
     {
         var colony = Manager.HomeColony(player.PlayerUID);
         var snapshot = new QuestBookSnapshot
@@ -75,9 +85,36 @@ public partial class ColonyNetwork
             OpenWindow = openWindow,
             CanEdit = player.HasPrivilege(Privilege.controlserver),
             Periodic = periodic,
-            Quests = QuestStates(player, colony)
+            Quests = states ?? QuestStates(player, colony)
         };
+        int print = QuestBookPrint(snapshot);
+        if (periodic && lastQuestBook.TryGetValue(player.PlayerUID, out int last) && last == print) return;
+        lastQuestBook[player.PlayerUID] = print;
         serverChannel!.SendPacket(snapshot, player);
+    }
+
+    /// <summary>What the quest book shows, as one number: the colony, the role, and each quest's state as the book shows it.</summary>
+    static int QuestBookPrint(QuestBookSnapshot snapshot)
+    {
+        var hash = new HashCode();
+        hash.Add(snapshot.ColonyId);
+        hash.Add(snapshot.ColonyName);
+        hash.Add(snapshot.ViewerRole);
+        hash.Add(snapshot.CanEdit);
+        foreach (var q in snapshot.Quests)
+        {
+            hash.Add(q.Code);
+            hash.Add(q.Status);
+            hash.Add(q.Tracked);
+            hash.Add(q.Asker);
+            // The book shows whole days left; the Requests Book one tenth of a day.
+            hash.Add((int)Math.Ceiling(q.DaysLeft * 10));
+            foreach (int n in q.Progress) hash.Add(n);
+            hash.Add(-1);
+            foreach (int n in q.Needed) hash.Add(n);
+            hash.Add(-2);
+        }
+        return hash.ToHashCode();
     }
 
     /// <summary>Where every quest stands for a player, as the quest book and the Town Hall's Quests tab show it.</summary>

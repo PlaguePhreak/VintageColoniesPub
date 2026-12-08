@@ -587,11 +587,35 @@ public partial class ColonyManager : ModSystem
         .GroupBy(c => c.HomeBedPos!)
         .ToDictionary(g => g.Key, g => g.Count());
 
-    /// <summary>All loaded block entities of a type on the colony's land: the Town Hall's square and every hut's.</summary>
+    /// <summary>
+    /// All loaded block entities of a type on the colony's land: the Town Hall's square and every hut's. B1.0.2 (review
+    /// fix 14): the land is looked through at most once a second per colony and the list shared by every caller (food
+    /// count, beds, fires, the Mayor ...), instead of each walking every chunk again. One that was broken since is left out.
+    /// </summary>
     IEnumerable<T> FindBlockEntities<T>(Colony colony) where T : BlockEntity
     {
+        long ms = sapi.World.ElapsedMilliseconds;
+        if (!claimEntities.TryGetValue(colony.ColonyId, out var cached) || ms - cached.Ms > ClaimEntitiesCacheMs || ms < cached.Ms)
+        {
+            cached = (ms, ScanClaim(colony));
+            claimEntities[colony.ColonyId] = cached;
+        }
+        var accessor = sapi.World.BlockAccessor;
+        foreach (var be in cached.List)
+        {
+            if (be is T match && accessor.GetBlockEntity(be.Pos) == be) yield return match;
+        }
+    }
+
+    const int ClaimEntitiesCacheMs = 1000;
+    readonly Dictionary<string, (long Ms, List<BlockEntity> List)> claimEntities = new();
+
+    /// <summary>Every loaded block entity on the colony's land, looked up chunk by chunk.</summary>
+    List<BlockEntity> ScanClaim(Colony colony)
+    {
+        var found = new List<BlockEntity>();
         var claim = FindClaim(colony);
-        if (claim == null) yield break;
+        if (claim == null) return found;
         // Squares overlap, so each chunk is looked at once and each block entity checked against the whole claim.
         int size = GlobalConstants.ChunkSize;
         var chunks = new HashSet<(int, int, int)>();
@@ -610,9 +634,10 @@ public partial class ColonyManager : ModSystem
             if (chunk?.BlockEntities == null) continue;
             foreach (var be in chunk.BlockEntities.Values)
             {
-                if (be is T match && claim.PositionInside(be.Pos)) yield return match;
+                if (claim.PositionInside(be.Pos)) found.Add(be);
             }
         }
+        return found;
     }
 
     /// <summary>All loaded block entities of a type inside an area.</summary>
@@ -686,6 +711,7 @@ public partial class ColonyManager : ModSystem
             Step(colony, "TickUpkeep", () => TickUpkeep(colony));
             Step(colony, "TickLostSettlers", () => TickLostSettlers(colony, now));
             Step(colony, "TickFoodAndWatch", () => TickFoodAndWatch(colony, now));
+            Step(colony, "TrimOldLists", () => TrimOldLists(colony, now));
 
             foreach (var citizen in colony.Citizens.ToList())
             {

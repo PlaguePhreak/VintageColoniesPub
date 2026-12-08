@@ -484,14 +484,17 @@ public partial class ColonyManager
     /// Every few seconds, tells each online player once about each quest that has just become ready to
     /// claim, in chat. Called from the network system's tick, which also refreshes open quest books.
     /// </summary>
-    public void NotifyReadyQuests(IServerPlayer player)
+    public void NotifyReadyQuests(IServerPlayer player, IReadOnlyDictionary<string, QuestStatus>? known = null)
     {
         var colony = HomeColony(player.PlayerUID);
         foreach (var q in Quests.All)
         {
             var record = RecordOf(q, player.PlayerUID, colony);
             if (record?.Claimed == true || record?.Notified == true) continue;
-            if (Evaluate(player, colony, q, out _, out _) != QuestStatus.Complete) continue;
+            // B1.0.2 (review fix 15): where the quest book was just worked out for this player, its answer is used
+            // instead of checking every quest a second time.
+            var status = known != null && known.TryGetValue(q.Code, out var seen) ? seen : Evaluate(player, colony, q, out _, out _);
+            if (status != QuestStatus.Complete) continue;
             if (q.PerColony && colony == null) continue;
             record = EnsureRecord(q, player.PlayerUID, colony!);
             record.Notified = true;

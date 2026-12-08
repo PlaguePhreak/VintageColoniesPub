@@ -115,41 +115,72 @@ public partial class ColonyManager
 
     /// <summary>
     /// Where a farmer plants its next berry cutting (0.209.17, PlaguePhreak): in a row two blocks outside the edge of one of
-    /// its fields, every other block, nearest the hut first; with no free edge, around the Farmer's Hut. No limit on
-    /// bushes. Null when there is no spot.
+    /// its fields, every other block, nearest the hut first; with no free edge, around the Farmer's Hut. B1.0.2 (review
+    /// fix 17): BerryGardenSize now caps the bushes in those rows and around the hut (0 = no planting), as its setting
+    /// says. Null when there is no spot, or the garden is full.
     /// </summary>
     public BlockPos? FarmerBushSpot(Colony colony, Building hut, IEnumerable<FieldRecord> fields, System.Func<BlockPos, bool> skip)
     {
-        BlockPos? best = null;
-        double bestDist = double.MaxValue;
-        void Try(int x, int z, BlockPos near)
-        {
-            double d = hut.HutPos.DistanceSqTo(x, hut.HutPos.Y, z);
-            if (d >= bestDist || BushSpotAt(colony, x, z, near) is not { } spot || skip(spot)) return;
-            best = spot;
-            bestDist = d;
-        }
+        if (Config.BerryGardenSize <= 0) return null;
+        var spots = new List<(int X, int Z, BlockPos Near)>();
         foreach (var f in fields)
         {
             int ring = FieldHalf(f) + 2;
             for (int i = -ring; i <= ring; i += 2)
             {
-                Try(f.Pos.X + i, f.Pos.Z - ring, f.Pos);
-                Try(f.Pos.X + i, f.Pos.Z + ring, f.Pos);
-                Try(f.Pos.X - ring, f.Pos.Z + i, f.Pos);
-                Try(f.Pos.X + ring, f.Pos.Z + i, f.Pos);
+                spots.Add((f.Pos.X + i, f.Pos.Z - ring, f.Pos));
+                spots.Add((f.Pos.X + i, f.Pos.Z + ring, f.Pos));
+                spots.Add((f.Pos.X - ring, f.Pos.Z + i, f.Pos));
+                spots.Add((f.Pos.X + ring, f.Pos.Z + i, f.Pos));
             }
         }
-        if (best != null) return best;
+        int fieldSpots = spots.Count;
         int r = Math.Max(5, Config.BerryGardenRadius);
         for (int dx = -r; dx <= r; dx += 2)
         for (int dz = -r; dz <= r; dz += 2)
         {
             int d = dx * dx + dz * dz;
             if (d > r * r || d < 9) continue;
-            Try(hut.HutPos.X + dx, hut.HutPos.Z + dz, hut.HutPos);
+            spots.Add((hut.HutPos.X + dx, hut.HutPos.Z + dz, hut.HutPos));
+        }
+        var seen = new HashSet<(int, int)>();
+        int bushes = 0;
+        foreach (var (x, z, near) in spots)
+        {
+            if (seen.Add((x, z)) && BushAt(x, z, near)) bushes++;
+        }
+        if (bushes >= Config.BerryGardenSize) return null;
+
+        BlockPos? best = null;
+        double bestDist = double.MaxValue;
+        for (int i = 0; i < spots.Count; i++)
+        {
+            // The field rows first; the ground around the hut only when they have no free spot.
+            if (i == fieldSpots && best != null) break;
+            var (x, z, near) = spots[i];
+            double d = hut.HutPos.DistanceSqTo(x, hut.HutPos.Y, z);
+            if (d >= bestDist || BushSpotAt(colony, x, z, near) is not { } spot || skip(spot)) continue;
+            best = spot;
+            bestDist = d;
         }
         return best;
+    }
+
+    /// <summary>True when a berry bush, or a cutting growing into one, stands on this column's ground.</summary>
+    bool BushAt(int x, int z, BlockPos near)
+    {
+        var ba = sapi.World.BlockAccessor;
+        var pos = new BlockPos(x, near.Y, z, near.dimension);
+        if (ba.GetChunkAtBlockPos(pos) == null) return false;
+        pos.Y = ba.GetTerrainMapheightAt(pos);
+        for (int dy = 0; dy <= 1; dy++)
+        {
+            var block = ba.GetBlock(pos.UpCopy(dy));
+            if (block?.Code == null) continue;
+            if (block.Attributes?["cuttingBlockCode"].Exists == true) return true;
+            if (IsCutting(new ItemStack(block))) return true;
+        }
+        return false;
     }
 
     /// <summary>A chest with berry cuttings a farmer may take: the Warehouse first, then any Gatherer's Hut.</summary>

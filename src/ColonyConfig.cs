@@ -707,9 +707,9 @@ public class ColonyConfig
     public bool GathererTakesCuttings = true;
     /// <summary>How many cuttings of each bush the colony keeps (hut and warehouse) before the gatherer stops taking them.</summary>
     public int GathererCuttingsKeep = 4;
-    /// <summary>Berry gardens (0.205.0): the gatherer plants the cuttings it took near its hut, up to this many bushes (0 = never).</summary>
+    /// <summary>Berry gardens (0.205.0; B1.0.2 review fix 17): a farmer plants berry cuttings along its fields and around its hut, up to this many bushes per Farmer's Hut (0 = never).</summary>
     public int BerryGardenSize = 12;
-    /// <summary>How far from the Gatherer's Hut, in blocks, it plants its berry garden.</summary>
+    /// <summary>How far from the Farmer's Hut, in blocks, it plants berry bushes when its field rows are full.</summary>
     public int BerryGardenRadius = 14;
     /// <summary>Food counts as low below this many full bellies (SaturationMax) per settler in the colony's chests.</summary>
     public double GathererRootsFoodDays = 2;
