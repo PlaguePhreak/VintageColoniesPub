@@ -91,7 +91,7 @@ public class AiTaskSettlerSleep : SettlerTaskBase
     /// <summary>Keeps a sleeper in its place and facing along the bed, so a bedmate or passer-by does not push it askew.</summary>
     void HoldStill()
     {
-        var pos = entity.ServerPos;
+        var pos = entity.Pos;
         pos.Motion.Set(0, 0, 0);
         if (spot != null && pos.SquareDistanceTo(spot.X, spot.Y, spot.Z) > 0.01) pos.SetPos(spot);
         if (spotYaw is float yaw)

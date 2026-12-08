@@ -200,7 +200,7 @@ public partial class ColonyManager
     public static string PartRequestCode(CraftingRecipeIngredient part)
     {
         string code = part.Code.ToString();
-        if (!part.IsWildCard) return code;
+        if (part.MatchingType == EnumRecipeMatchType.Exact) return code;
         if (part.AllowedVariants is { Length: > 0 } allowed) return code.Replace("*", allowed[0]);
         return code;
     }

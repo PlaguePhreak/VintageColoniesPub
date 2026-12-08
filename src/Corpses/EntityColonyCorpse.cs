@@ -240,7 +240,7 @@ public class EntityColonyCorpse : EntityAgent
                 if (slot.Empty) continue;
                 if (!byPlayer.InventoryManager.TryGiveItemstack(slot.Itemstack))
                 {
-                    Api.World.SpawnItemEntity(slot.Itemstack, byPlayer.Entity.ServerPos.XYZ.AddCopy(0, 1, 0));
+                    Api.World.SpawnItemEntity(slot.Itemstack, byPlayer.Entity.Pos.XYZ.AddCopy(0, 1, 0));
                 }
                 slot.Itemstack = null;
                 slot.MarkDirty();
@@ -263,7 +263,7 @@ public class EntityColonyCorpse : EntityAgent
         if (reason == EnumDespawnReason.Death && Inventory != null)
         {
             Inventory.Api = Api;
-            Inventory.DropAll(SidedPos.XYZ.AddCopy(0, 1, 0));
+            Inventory.DropAll(Pos.XYZ.AddCopy(0, 1, 0));
         }
         if (Api.Side == EnumAppSide.Server) Corpses?.Log("{0} at {1} was removed, id {2}", GetName(), RelativePos(), EntityId);
         // A settler's body gone some other way than with the undertaker: there is nothing left to bury.
@@ -322,7 +322,7 @@ public class EntityColonyCorpse : EntityAgent
     public string RelativePos()
     {
         var spawn = Api.World.DefaultSpawnPosition?.XYZ ?? new Vec3d();
-        var pos = SidedPos.XYZ;
+        var pos = Pos.XYZ;
         return $"{(int)(pos.X - spawn.X)}, {(int)pos.Y}, {(int)(pos.Z - spawn.Z)}";
     }
 

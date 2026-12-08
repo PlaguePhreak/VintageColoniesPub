@@ -92,7 +92,7 @@ public class AiTaskSettlerUndertaker : AiTaskSettlerWorker
         }
         foreach (var body in bodies)
         {
-            var pos = body.ServerPos.AsBlockPos;
+            var pos = body.Pos.AsBlockPos;
             if (IsUnreachable(pos)) continue;
             m.ClaimBody(body, citizen);
             corpseId = body.EntityId;

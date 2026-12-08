@@ -153,7 +153,7 @@ public partial class ColonyManager
     /// <summary>The name of a recipe ingredient; for one like log-*, the name of the first thing that fits.</summary>
     string PartName(CraftingRecipeIngredient part)
     {
-        if (part.ResolvedItemStack != null && !part.IsWildCard) return part.ResolvedItemStack.GetName();
+        if (part.ResolvedItemStack != null && part.MatchingType == EnumRecipeMatchType.Exact) return part.ResolvedItemStack.GetName();
         // Parts matched by tag (any knife) share a code, so each is its own entry.
         string key = part.Type + ":" + part.Code + (part.Tags.IsEmpty ? "" : ":" + part.Tags.GetHashCode());
         if (partNames.TryGetValue(key, out var name)) return name;

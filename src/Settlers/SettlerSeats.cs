@@ -100,7 +100,7 @@ public static class SettlerSeats
         if (Facing(block) is { } facing)
         {
             float yaw = (float)Math.Atan2(facing.Normalf.X, facing.Normalf.Z);
-            entity.ServerPos.Yaw = entity.Pos.Yaw = yaw;
+            entity.Pos.Yaw = entity.Pos.Yaw = yaw;
             entity.BodyYaw = entity.BodyYawServer = yaw;
         }
         SettlerJump.To(entity, seat.X + 0.5, seat.Y + height, seat.Z + 0.5);

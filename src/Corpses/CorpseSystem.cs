@@ -129,7 +129,7 @@ public class CorpseSystem : ModSystem
     void OnPlayerDeath(IServerPlayer player)
     {
         if (player.Entity == null) return;
-        var corpse = CreateCorpse(player.Entity.ServerPos.AsBlockPos, player.PlayerName);
+        var corpse = CreateCorpse(player.Entity.Pos.AsBlockPos, player.PlayerName);
         if (corpse == null) return;
         corpse.OwnerUID = player.PlayerUID;
         corpse.Inventory = TakeContentFromPlayer(player);
@@ -201,7 +201,7 @@ public class CorpseSystem : ModSystem
 
         mapLayer.AddWaypoint(new Waypoint
         {
-            Position = player.Entity.ServerPos.AsBlockPos.ToVec3d(),
+            Position = player.Entity.Pos.AsBlockPos.ToVec3d(),
             Title = Lang.Get("createacolony:death-waypoint-name", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")),
             Pinned = Config!.PinWaypoint,
             Icon = Config.WaypointIcon,
@@ -236,7 +236,7 @@ public class CorpseSystem : ModSystem
         // A death's RIP marker stays.
         if (corpse.KnockedOut && sapi.ModLoader.GetModSystem<ColonyManager>() is { } manager && manager.GetById(corpse.ColonyId) is { } colony)
         {
-            manager.ClearFallen(colony, corpse.CitizenId, corpse.ServerPos.XYZ);
+            manager.ClearFallen(colony, corpse.CitizenId, corpse.Pos.XYZ);
         }
     }
 
@@ -253,7 +253,7 @@ public class CorpseSystem : ModSystem
         // With a Graveyard a settler who died always leaves a body, for the undertaker to bury.
         bool body = !knockedOut && manager != null && manager.HasGraveyard(colony);
         if (things.Count == 0 && !body) return null;
-        var corpse = CreateCorpse(settler.ServerPos.AsBlockPos, citizen.Name);
+        var corpse = CreateCorpse(settler.Pos.AsBlockPos, citizen.Name);
         if (corpse == null) return null;
         corpse.ColonyId = colony.ColonyId;
         corpse.CitizenId = citizen.CitizenId;
@@ -264,7 +264,7 @@ public class CorpseSystem : ModSystem
         sapi.World.SpawnEntity(corpse);
         Log("Created {0} at {1}, id {2}", corpse.GetName(), corpse.RelativePos(), corpse.EntityId);
         if (!knockedOut) manager?.OnBodyMade(colony, citizen);
-        return corpse.ServerPos.XYZ;
+        return corpse.Pos.XYZ;
     }
 
     // ---- Shared -----------------------------------------------------------------------------
@@ -286,7 +286,7 @@ public class CorpseSystem : ModSystem
 
         // Lie on the floor, centred on the block, so the corpse does not jitter or climb.
         var pos = FindFloor(deathPos).ToVec3d().Add(.5, 0, .5);
-        corpse.ServerPos.SetPos(pos);
+        corpse.Pos.SetPos(pos);
         corpse.Pos.SetPos(pos);
         corpse.World = sapi.World;
         return corpse;
@@ -374,7 +374,7 @@ public class CorpseSystem : ModSystem
             if (slot.Empty) continue;
             if (!giveTo.InventoryManager.TryGiveItemstack(slot.Itemstack))
             {
-                sapi.World.SpawnItemEntity(slot.Itemstack, giveTo.Entity.ServerPos.XYZ.AddCopy(0, 1, 0));
+                sapi.World.SpawnItemEntity(slot.Itemstack, giveTo.Entity.Pos.XYZ.AddCopy(0, 1, 0));
             }
             slot.Itemstack = null;
             slot.MarkDirty();

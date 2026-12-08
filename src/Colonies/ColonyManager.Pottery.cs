@@ -460,7 +460,7 @@ public partial class ColonyManager
             if (block.BlockMaterial is not (EnumBlockMaterial.Soil or EnumBlockMaterial.Gravel or EnumBlockMaterial.Sand)) return null;
             if (hut.FormPos != null && (ground.Equals(hut.FormPos) || ground.UpCopy().Equals(hut.FormPos))) return null;
             // Never in, under or in the walls of a pit already dug.
-            if (KilnsOf(hut).Any(k => ground.ManhattenDistance(k) <= 1)) return null;
+            if (KilnsOf(hut).Any(k => ground.ManhattanDistance(k) <= 1)) return null;
             return KilnWallsOk(ground) ? ground : null;
         });
     }

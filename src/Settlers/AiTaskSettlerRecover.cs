@@ -84,7 +84,7 @@ public class AiTaskSettlerRecover : SettlerTaskBase
     /// <summary>Keeps the settler in its place in bed, as the sleep task does.</summary>
     void HoldStill()
     {
-        var pos = entity.ServerPos;
+        var pos = entity.Pos;
         pos.Motion.Set(0, 0, 0);
         if (spot != null && pos.SquareDistanceTo(spot.X, spot.Y, spot.Z) > 0.01) pos.SetPos(spot);
         if (spotYaw is float yaw)

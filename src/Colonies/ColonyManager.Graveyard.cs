@@ -134,7 +134,7 @@ public partial class ColonyManager
         var c = hut.HutPos;
         return LoadedBodies()
             .Where(b => b.Alive && b.ColonyId == colony.ColonyId)
-            .Where(b => { double dx = b.ServerPos.X - c.X, dz = b.ServerPos.Z - c.Z; return dx * dx + dz * dz <= (double)range * range; })
+            .Where(b => { double dx = b.Pos.X - c.X, dz = b.Pos.Z - c.Z; return dx * dx + dz * dz <= (double)range * range; })
             .Where(b => !bodyClaims.TryGetValue(b.EntityId, out var claim) || claim.CitizenId == undertaker.CitizenId || claim.UntilMs < now)
             .Select(b => (Body: b, Dead: colony.Citizens.Find(x => x.CitizenId == b.CitizenId)))
             .Where(x => x.Dead == null || (!x.Dead.Alive && !x.Dead.Interred))
@@ -164,7 +164,7 @@ public partial class ColonyManager
         if (body.Inventory != null) foreach (var slot in body.Inventory) slot.Itemstack = null;
         body.WatchedAttributes.SetBool(UndertakenAttr, true);
         body.Die(EnumDespawnReason.Removed);
-        ClearFallen(colony, body.CitizenId, body.ServerPos.XYZ);
+        ClearFallen(colony, body.CitizenId, body.Pos.XYZ);
         LogEvent(colony, "event-undertaker-lifted", undertaker.Name, body.OwnerName);
         MarkDirty(colony);
         return true;
@@ -378,7 +378,7 @@ public partial class ColonyManager
             {
                 if (!c.Alive || c.IsDowned || c.JobCode == Jobs.Undertaker || c.Thoughts.Any(t => t.Code == "sawbody")) continue;
                 if (sapi.World.GetEntityById(c.EntityId) is not { Alive: true } settler) continue;
-                if (bodies.Any(b => b.ServerPos.XYZ.SquareDistanceTo(settler.Pos.XYZ) <= r * r)) AddThought(c, "sawbody");
+                if (bodies.Any(b => b.Pos.XYZ.SquareDistanceTo(settler.Pos.XYZ) <= r * r)) AddThought(c, "sawbody");
             }
         }
 

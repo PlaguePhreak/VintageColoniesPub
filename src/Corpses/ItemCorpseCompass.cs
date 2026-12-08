@@ -83,7 +83,7 @@ public class ItemCorpseCompass : Item
         if (api.Side != EnumAppSide.Client || target == null) return;
 
         var targetPos = new Vec3d(target.X + .5, target.Y, target.Z + .5);
-        var startPos = byEntity.SidedPos.AheadCopy(1).XYZ.Add(0, byEntity.LocalEyePos.Y, 0);
+        var startPos = byEntity.Pos.AheadCopy(1).XYZ.Add(0, byEntity.LocalEyePos.Y, 0);
         var toTarget = targetPos - startPos;
 
         particles.MinVelocity = toTarget.ToVec3f() / (particles.LifeLength * 3);
@@ -110,7 +110,7 @@ public class ItemCorpseCompass : Item
             return manager?.GetById(corpse.ColonyId) is { } colony && colony.RoleOf(uid) >= ColonyRole.Member;
         }
 
-        var nearest = CorpsesAround(sapi, byEntity.ServerPos.XYZInt)
+        var nearest = CorpsesAround(sapi, byEntity.Pos.XYZInt)
             .Where(IsMine)
             .OrderBy(c => byEntity.Pos.SquareDistanceTo(c.Pos))
             .FirstOrDefault();

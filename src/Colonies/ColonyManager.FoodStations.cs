@@ -124,7 +124,7 @@ public partial class ColonyManager
 
     /// <summary>A part the cook can carry: a resolved or wildcard solid, not a liquid.</summary>
     static bool StationPartOk(CraftingRecipeIngredient part) =>
-        part.Code != null && (part.ResolvedItemStack == null ? part.IsWildCard : !IsLiquid(part.ResolvedItemStack));
+        part.Code != null && (part.ResolvedItemStack == null ? part.MatchingType != EnumRecipeMatchType.Exact : !IsLiquid(part.ResolvedItemStack));
 
     static void AddStationRecipe(Dictionary<string, SawKind> kinds, SawRecipe recipe)
     {

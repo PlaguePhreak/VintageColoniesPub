@@ -89,7 +89,7 @@ public partial class ColonyManager
                         // so a player's screen drops the old one. Not mid-climb or mid-jump.
                         if (Config.ResendPositionNearPlayer && entity.OnGround && !entity.Teleporting)
                         {
-                            var p = entity.ServerPos;
+                            var p = entity.Pos;
                             entity.TeleportToDouble(p.X, p.Y, p.Z);
                         }
                         Mod.Logger.Notification("[createacolony] [land] {0} is back near a player at {1}: position and pose sent again", citizen.Name, entity.Pos.AsBlockPos.ToLocalPosition(sapi));

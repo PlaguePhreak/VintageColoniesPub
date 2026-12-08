@@ -324,7 +324,7 @@ public class EntityBehaviorColonyCitizen : EntityBehavior
     /// </summary>
     void StepApart(EntityAgent agent)
     {
-        var motion = agent.ServerPos.Motion;
+        var motion = agent.Pos.Motion;
         if (agent.MountedOn != null || agent.Swimming || agent.Controls.IsClimbing || motion.X * motion.X + motion.Z * motion.Z > 0.00001)
         {
             stillSeconds = 0;
@@ -335,9 +335,9 @@ public class EntityBehaviorColonyCitizen : EntityBehavior
         if (FindRecord() is not { IsDowned: false }) return;
         var tasks = agent.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager.ActiveTasksBySlot;
         if (tasks != null && tasks.Any(t => t is AiTaskSettlerSleep)) return;
-        var here = agent.ServerPos.XYZ;
+        var here = agent.Pos.XYZ;
         bool crowded = entity.World.GetEntitiesAround(here, 0.5f, 1f, e => e is EntitySettler && e.Alive && e.EntityId < entity.EntityId).Length > 0;
-        if (!crowded || manager!.OwnSpotNear(agent, agent.ServerPos.AsBlockPos, 2) is not { } spot) return;
+        if (!crowded || manager!.OwnSpotNear(agent, agent.Pos.AsBlockPos, 2) is not { } spot) return;
         SettlerJump.To(agent, spot.X, spot.Y, spot.Z);
     }
 
