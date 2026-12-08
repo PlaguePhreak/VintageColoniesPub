@@ -2,6 +2,13 @@
 
 Newest first. Releases are named Beta 1.0, Beta 1.1, Beta 2.0 and so on.
 
+## Beta 1.0.3 (1.0.3)
+- Settlers fight bears together. When a bear hurts a settler or walks onto colony land, every armed adult settler
+  within 64 blocks drops their work and fights it; the player counts as one of the fighters. A settler alone still
+  runs, and anyone under 30% health still breaks off and hides. Before, bears were on the "never fight" list, so
+  settlers only ran and got caught. Settings: GroupFightCodes, GroupFightRadius (64), GroupFightMinFighters (2).
+- The download is named createacolony_B1.0.3.zip.
+
 ## Beta 1.0.2 (1.0.2)
 Fixes from the deep code review of Beta 1.0. The download is named createacolony_B1.0.2.zip. It has the 1.0.1
 firewood recipes too.

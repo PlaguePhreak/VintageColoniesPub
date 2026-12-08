@@ -178,6 +178,7 @@ public partial class ColonyManager
         // comes ready to defend, and together they fight anything. Before that only small fights got help.
         if (!Config.SettlersFightAsGroup && TooStrongToFight(attacker)) return;
         double radius = Math.Max(Config.SupportAllyRadius, Config.SettlersFightAsGroup ? 32 : 0);
+        if (IsGroupFightFoe(attacker)) radius = Math.Max(radius, Config.GroupFightRadius);
         long until = sapi.World.ElapsedMilliseconds + (long)(Config.FleeSeconds * 1000);
         foreach (var other in colony.Citizens)
         {
@@ -220,6 +221,8 @@ public partial class ColonyManager
         if (IsSnake(foe) && !(settler != null && IsCornered(settler))) return true;
         // Test 9.1 bug 29: never what kills in 2-3 hits, not even together.
         if (Config.SettlersNeverFightDeadly && Deadly(foe, settler)) return true;
+        // B1.0.3 (Test World 11 bug 1): a bear only together, counting everyone armed within GroupFightRadius.
+        if (IsGroupFightFoe(foe)) return settler == null || !GroupFightReady(foe, settler);
         // Test 9 bug 8 (PlaguePhreak 13:31): together, settlers fight anything.
         if (settler != null && Config.SettlersFightAsGroup && FightersNear(settler) >= 2) return false;
         // Alone: anything but a bear or a group of attackers (two or more of the same kind that hit settlers lately).
@@ -246,6 +249,8 @@ public partial class ColonyManager
     /// </summary>
     public bool Deadly(Entity foe, Entity? settler)
     {
+        // B1.0.3 (Test World 11 bug 1): a bear with enough fighters near is fought together, however hard it hits.
+        if (settler != null && GroupFightReady(foe, settler)) return false;
         string code = foe.Code?.ToString() ?? "";
         if (Config.NeverFightCodes?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, code)) == true) return true;
         if (settler?.GetBehavior<EntityBehaviorHealth>() is { } hp && worstHitByKind.TryGetValue(code, out float worst)
@@ -332,6 +337,77 @@ public partial class ColonyManager
         && s.ColonyId != null && GetById(s.ColonyId) is { } c && c.Citizens.Find(x => x.EntityId == s.EntityId) is { IsChild: false, IsDowned: false } r
         && CivilianWeapon(r, Settlers.AiTaskSettlerEat.ToolInHand(s)) != null).Length;
 
+    /// <summary>B1.0.3 (Test World 11 bug 1): a creature settlers fight only together (GroupFightCodes: bears).</summary>
+    public bool IsGroupFightFoe(Entity? e)
+    {
+        string code = e?.Code?.ToString() ?? "";
+        return code.Length > 0 && Config.GroupFightCodes?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, code)) == true;
+    }
+
+    /// <summary>
+    /// B1.0.3 (Test World 11 bug 1): armed adult settlers within GroupFightRadius of the foe, plus players (not in creative or
+    /// spectator) that close. The settler asking counts when it is armed.
+    /// </summary>
+    public int GroupFighters(Entity foe)
+    {
+        double r = Math.Max(8, Config.GroupFightRadius);
+        int settlers = sapi.World.GetEntitiesAround(foe.Pos.XYZ, (float)r, 16, e => e is EntitySettler { Alive: true } s
+            && s.ColonyId != null && GetById(s.ColonyId) is { } c && c.Citizens.Find(x => x.EntityId == s.EntityId) is { IsChild: false, IsDowned: false, Visitor: false } rec
+            && CivilianWeapon(rec, Settlers.AiTaskSettlerEat.ToolInHand(s)) != null).Length;
+        int players = sapi.World.AllOnlinePlayers.Count(p => p.Entity is { Alive: true } pe
+            && (p.WorldData?.CurrentGameMode ?? EnumGameMode.Survival) is EnumGameMode.Survival or EnumGameMode.Guest
+            && pe.Pos.SquareDistanceTo(foe.Pos.XYZ) <= r * r);
+        return settlers + players;
+    }
+
+    /// <summary>B1.0.3: a group-fight creature (a bear) with at least GroupFightMinFighters near it, so this settler fights.</summary>
+    public bool GroupFightReady(Entity foe, Entity settler) =>
+        Config.SettlersFightAsGroup && IsGroupFightFoe(foe) && GroupFighters(foe) >= Math.Max(1, Config.GroupFightMinFighters);
+
+    /// <summary>Bears already announced, by entity id, so the colony event is written once per bear.</summary>
+    readonly HashSet<long> groupFightAnnounced = new();
+
+    /// <summary>
+    /// B1.0.3 (Test World 11 bug 1, PlaguePhreak 8 Dec 04:02): a bear on colony land, or near one of its settlers, with enough
+    /// fighters near: every armed adult settler within GroupFightRadius drops its work and fights it, before anyone is hurt.
+    /// Runs on the colony tick (every 10 s).
+    /// </summary>
+    void TickGroupFights(Colony colony)
+    {
+        if (!Config.SettlersFightAsGroup || Config.GroupFightCodes is not { Length: > 0 } || !SupportAllies(colony)) return;
+        double r = Math.Max(8, Config.GroupFightRadius);
+        var bodies = colony.Citizens.Where(c => c.Alive).Select(c => (Rec: c, Body: sapi.World.GetEntityById(c.EntityId) as EntitySettler))
+            .Where(x => x.Body is { Alive: true }).ToList();
+        if (bodies.Count == 0) return;
+        var foes = new Dictionary<long, Entity>();
+        foreach (var (_, body) in bodies)
+            foreach (var e in sapi.World.GetEntitiesAround(body!.Pos.XYZ, (float)r, 16, e => e.Alive && IsGroupFightFoe(e)))
+                foes[e.EntityId] = e;
+        if (foes.Count == 0) { groupFightAnnounced.Clear(); return; }
+        long until = sapi.World.ElapsedMilliseconds + (long)(Math.Max(5, Config.FleeSeconds) * 1000);
+        foreach (var foe in foes.Values)
+        {
+            // Only one on the colony's land, or close to a settler (within half the radius): a bear far off in the woods is left.
+            bool near = InClaim(colony, foe.Pos.AsBlockPos) || bodies.Any(x => x.Body!.Pos.SquareDistanceTo(foe.Pos.XYZ) <= r * r / 4);
+            if (!near || StormKeepsInside(colony, bodies[0].Body!) || GroupFighters(foe) < Math.Max(1, Config.GroupFightMinFighters)) continue;
+            int called = 0;
+            foreach (var (rec, body) in bodies)
+            {
+                if (body!.Pos.SquareDistanceTo(foe.Pos.XYZ) > r * r || FleeState(body) != null) continue;
+                if (DownInCave(body.Pos.XYZ, foe)) continue;
+                if (!FightsBack(colony, rec, body, helping: true)) continue;
+                fleeing[body.EntityId] = (foe.EntityId, until, 0);
+                called++;
+            }
+            if (called > 0 && groupFightAnnounced.Add(foe.EntityId))
+            {
+                Mod.Logger.Notification("[createacolony] [fight] {0}: {1} settler(s) gather to fight the {2} at {3}", colony.Name, called, foe.GetName(), foe.Pos.AsBlockPos.ToLocalPosition(sapi));
+                LogEvent(colony, "event-group-fight", foe.GetName(), called.ToString());
+            }
+        }
+        if (groupFightAnnounced.Count > 100) groupFightAnnounced.Clear();
+    }
+
     /// <summary>Test 9 bug 14: a swarm of bees (the game's bee mob), by config BeeSwarmCodes.</summary>
     public bool IsBeeSwarm(Entity? e)
     {
@@ -369,7 +445,7 @@ public partial class ColonyManager
         // a group of attackers no longer keeps the helpers away.
         bool together = helping && Config.SettlersFightAsGroup || IsCornered(settler);
         if (citizen.JobCode != Jobs.Hunter && !together && FleeingFrom(settler) is { } foe && TooStrongToFight(foe, settler)) return false;
-        if (together && FleeingFrom(settler) is { } bear && Config.SelfDefenceRunFrom?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, bear.Code?.ToString() ?? "")) == true) return false;
+        if (together && FleeingFrom(settler) is { } bear && !GroupFightReady(bear, settler) && Config.SelfDefenceRunFrom?.Any(p => Vintagestory.API.Util.WildcardUtil.Match(p, bear.Code?.ToString() ?? "")) == true) return false;
         // An armed hunter fights back whether a guard is near or not (0.209.6, PlaguePhreak).
         if (citizen.JobCode == Jobs.Hunter) return true;
         // Fresh start (0.214.0, PlaguePhreak): armed settlers fight back together, beside a guard too.

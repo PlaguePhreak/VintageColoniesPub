@@ -9,7 +9,7 @@ public class ColonyConfig
     /// <summary>B1.0.2 (review fix 18): the short file with the settings players change most. Its values win over this file's.</summary>
     public const string MainFileName = "createacolony-main.json";
     /// <summary>Bumped when a default changes in a way old config files should pick up; see ColonyManager.UpgradeConfig.</summary>
-    public const int CurrentConfigVersion = 44;
+    public const int CurrentConfigVersion = 45;
 
     /// <summary>A note at the top of the file for players who open it (B1.0.2).</summary>
     public string ReadMe = "Every setting of Vintage Colonies. The ones players change most are also in " + MainFileName
@@ -1139,7 +1139,15 @@ public class ColonyConfig
     /// <summary>Test 9.1 bug 29: settlers never fight creatures that kill in DeadlyHits hits, nor these (wildcards).</summary>
     public bool SettlersNeverFightDeadly = true;
     public int DeadlyHits = 3;
-    public string[] NeverFightCodes = { "*:bear-*", "*deepsplit*" };
+    public string[] NeverFightCodes = { "*deepsplit*" };
+    /// <summary>
+    /// B1.0.3 (Test World 11 bug 1, PlaguePhreak 8 Dec): creatures settlers only fight together (wildcards). When one hurts a
+    /// settler or walks onto colony land, every armed adult settler within GroupFightRadius drops its work and fights it,
+    /// with the player counting as a fighter. With fewer than GroupFightMinFighters near, they run as before.
+    /// </summary>
+    public string[] GroupFightCodes = { "game:bear-*", "*:bear-*" };
+    public float GroupFightRadius = 64f;
+    public int GroupFightMinFighters = 2;
     /// <summary>Test 9.1 bug 29: in a temporal storm settlers go inside a closed building and only fight what gets in.</summary>
     public bool StormSettlersStayInside = true;
     /// <summary>Test 9.1 bug 21: with no Hunter or Butcher, a settler with a knife cuts up dead animals in hut storage.</summary>

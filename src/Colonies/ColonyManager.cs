@@ -474,6 +474,12 @@ public partial class ColonyManager : ModSystem
             AddOutputs("craftsman", "primitivesurvival:cordage", "primitivesurvival:snare-*", "primitivesurvival:deadfall-*", "primitivesurvival:fishbasket-*", "primitivesurvival:stake-*");
             AddOutputs("potter", "primitivesurvival:irrigationvessel-*");
         }
+        if (config.ConfigVersion < 45)
+        {
+            // B1.0.3 (Test World 11 bug 1, PlaguePhreak): bears are fought together now, no longer never.
+            config.NeverFightCodes = (config.NeverFightCodes ?? System.Array.Empty<string>()).Where(c => !c.Contains("bear")).ToArray();
+            if (config.GroupFightRadius < 64) config.GroupFightRadius = 64;
+        }
         config.ConfigVersion = ColonyConfig.CurrentConfigVersion;
     }
 
@@ -711,6 +717,7 @@ public partial class ColonyManager : ModSystem
             Step(colony, "TickUpkeep", () => TickUpkeep(colony));
             Step(colony, "TickLostSettlers", () => TickLostSettlers(colony, now));
             Step(colony, "TickFoodAndWatch", () => TickFoodAndWatch(colony, now));
+            Step(colony, "TickGroupFights", () => TickGroupFights(colony));
             Step(colony, "TrimOldLists", () => TrimOldLists(colony, now));
 
             foreach (var citizen in colony.Citizens.ToList())

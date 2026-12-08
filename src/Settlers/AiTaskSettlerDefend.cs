@@ -49,7 +49,7 @@ public class AiTaskSettlerDefend : SettlerTaskBase
     bool InRange(Entity from)
     {
         double chase = manager!.Config.FightBackChaseDistance + (manager.Config.FightToTheKill ? 8 : 0);
-        if (Helping) chase += manager.Config.SupportAllyRadius;
+        if (Helping) chase += manager.IsGroupFightFoe(from) ? Math.Max(manager.Config.SupportAllyRadius, manager.Config.GroupFightRadius) : manager.Config.SupportAllyRadius;
         return entity.Pos.SquareDistanceTo(from.Pos.XYZ) <= chase * chase;
     }
 

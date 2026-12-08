@@ -982,6 +982,7 @@
 	"event-fire-nocan": "A fire is burning and nobody has a watering can, so settlers beat it out by hand or dig it out with a shovel. A watering can (clay, fired in a kiln) is quicker.",
 	"event-hunter-warns": "{0} warns of a {1} near {2}. No guard can come and {0} can't fight it, so keep clear.",
 	"event-fled": "{0} was attacked by {1} and ran for safety",
+	"event-group-fight": "{1} settlers gathered to fight the {0} together",
 	"event-fought-off": "{0} killed a {1}",
 	"event-tool-broke": "{0}'s {1} broke",
 	"event-tool-repaired": "{0} the blacksmith repaired a {1}",
